@@ -1,13 +1,16 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cure-medical-platform",
+  "main": "survey-worker.mjs",
   "compatibility_date": "2026-04-08",
   "observability": {
     "enabled": true
   },
   
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/survey", "/api/survey-contact"]
   },
   "compatibility_flags": [
     "nodejs_compat"

@@ -19,26 +19,35 @@
   <meta content="https://cureztyx.com/" property="og:url"/>
   <meta content="website" property="og:type"/>
   <meta content="summary_large_image" name="twitter:card"/>
+  <link href="https://cureztyx.com/" rel="canonical"/>
   <!-- Structured Data (Schema.org) -->
   <script type="application/ld+json">
    {
-
   "@context": "https://schema.org",
-  "@type": "MedicalOrganization",
+  "@type": "MedicalBusiness",
   "name": "منصة كيور للتمريض المنزلي (CURE Medical)",
   "url": "https://cureztyx.com/",
   "logo": "https://cureztyx.com/assets/images/icon.png",
   "image": "https://cureztyx.com/assets/images/CURE-premium-launch-hero.png",
+  "telephone": "+201070203636",
+  "priceRange": "$$",
+  "areaServed": [
+    {"@type": "Country", "name": "Egypt"},
+    {"@type": "City", "name": "الفيوم"},
+    {"@type": "City", "name": "القاهرة"},
+    {"@type": "City", "name": "الجيزة"},
+    {"@type": "City", "name": "الشيخ زايد"},
+    {"@type": "City", "name": "6 أكتوبر"},
+    {"@type": "City", "name": "القاهرة الجديدة"}
+  ],
   "contactPoint": {
     "@type": "ContactPoint",
-      "telephone": "+201070203636",
-      "contactType": "customer service",
-      "areaServed": "EG",
-      "availableLanguage": ["Arabic", "English"]
-  }
-
-  ,
-  "description": "أول وأسرع منصة ذكية معتمدة لخدمات التمريض المنزلي والرعاية الطبية الفورية في مصر والفيوم."
+    "telephone": "+201070203636",
+    "contactType": "customer service",
+    "areaServed": "EG",
+    "availableLanguage": ["Arabic", "English"]
+  },
+  "description": "أول وأسرع منصة ذكية معتمدة لخدمات التمريض المنزلي والرعاية الطبية الفورية في مصر ."
 }
   </script>
   <!-- Hail Elastic Typography (Authentic SakkType / Saif Abomar Typeface) -->
@@ -1430,7 +1439,8 @@ gtag('config', 'G-CUREZTYX26');
     </svg>
    </div>
   </section>
-  <section class="id-services-section" id="services" style="position: relative; background-color: #FAF9FE; background-image: url('assets/patterns/pattern-dots-grid.png'); background-repeat: repeat; padding: 95px 28px 110px; overflow: hidden;">
+  <section id="service-guides-entry" style="max-width:1120px;margin:28px auto;padding:24px;border:1px solid #ded9f5;border-radius:22px;background:#f0edff;text-align:center;color:#26213e"><h2 style="margin:0 0 8px;font-size:24px">دليل المريض لكل خدمة</h2><p style="margin:0 0 12px">٢٢ دليلًا: التحضير للزيارة، متابعة الأمان، المشكلات الشائعة وعلامات الخطر.</p><a href="service-guides.html" style="display:inline-block;background:#5146c7;color:white;padding:10px 22px;border-radius:12px;text-decoration:none">استكشف أدلة خدمات كيور ←</a></section>
+<section class="id-services-section" id="services" style="position: relative; background-color: #FAF9FE; background-image: url('assets/patterns/pattern-dots-grid.png'); background-repeat: repeat; padding: 95px 28px 110px; overflow: hidden;">
    <!-- Curves Watermark in Services -->
    <div aria-hidden="true" style="position: absolute; right: -80px; top: 12%; width: 550px; height: 550px; background-image: url('assets/patterns/pattern-curves-watermark.png'); background-size: contain; background-repeat: no-repeat; opacity: 0.08; pointer-events: none; z-index: 0;">
    </div>
@@ -1466,7 +1476,7 @@ gtag('config', 'G-CUREZTYX26');
      <div>
       <div class="id-card-top">
        <div class="id-card-icon-wrap">
-        <img alt="أيقونة إعطاء حقنة" loading="lazy" src="assets/icons/services/injection.png"/>
+        <a data-service-guide="injection" href="service-injection-at-home.html" aria-label="دليل إعطاء الحقن في المنزل"><img alt="أيقونة إعطاء حقنة" loading="lazy" src="assets/icons/services/injection.png"/></a>
        </div>
        <div class="id-card-meta">
         <span class="id-card-price-badge">
@@ -1478,7 +1488,7 @@ gtag('config', 'G-CUREZTYX26');
          إعطاء حقنة (عضل / وريد)
         </h3>
         <p class="id-card-desc">
-         إعطاء حقن عضل، بالوريد، وعمل اختبار الحساسية قبل المضادات الحيوية وفق أعلى اشتراطات الأمان والتعقيم لتجنب الألم والتورم.
+         إعطاء الحقن الموصوفة بعد مراجعة الدواء والحساسية وملاءمة الرعاية المنزلية، مع متابعة الاستجابة. تُقيّم الحاجة لاختبار الحساسية طبيًا، ولا يضمن الاختبار غياب التفاعلات.
         </p>
        </div>
       </div>
@@ -1497,7 +1507,7 @@ gtag('config', 'G-CUREZTYX26');
      <div>
       <div class="id-card-top">
        <div class="id-card-icon-wrap">
-        <img alt="أيقونة حقنة تحت الجلد" loading="lazy" src="assets/icons/services/subcutaneous_injection.png"/>
+        <a data-service-guide="subcutaneous_injection" href="service-subcutaneous-injection.html" aria-label="دليل الحقن تحت الجلد في المنزل"><img alt="أيقونة حقنة تحت الجلد" loading="lazy" src="assets/icons/services/subcutaneous_injection.png"/></a>
        </div>
        <div class="id-card-meta">
         <span class="id-card-price-badge">
@@ -1528,7 +1538,7 @@ gtag('config', 'G-CUREZTYX26');
      <div>
       <div class="id-card-top">
        <div class="id-card-icon-wrap">
-        <img alt="أيقونة تركيب كانيولا وريدية" loading="lazy" src="assets/icons/services/cannula.png"/>
+        <a data-service-guide="cannula" href="tarkib-kanyoula-fil-manzil.html" aria-label="دليل تركيب الكانيولا في المنزل"><img alt="أيقونة تركيب كانيولا وريدية" loading="lazy" src="assets/icons/services/cannula.png"/></a>
        </div>
        <div class="id-card-meta">
         <span class="id-card-price-badge">
@@ -1559,7 +1569,7 @@ gtag('config', 'G-CUREZTYX26');
      <div>
       <div class="id-card-top">
        <div class="id-card-icon-wrap">
-        <img alt="أيقونة تركيب محلول وريدي" loading="lazy" src="assets/icons/services/iv_infusion.png"/>
+        <a data-service-guide="iv_infusion" href="service-iv-infusion.html" aria-label="دليل المحاليل الوريدية في المنزل"><img alt="أيقونة تركيب محلول وريدي" loading="lazy" src="assets/icons/services/iv_infusion.png"/></a>
        </div>
        <div class="id-card-meta">
         <span class="id-card-price-badge">
@@ -1590,7 +1600,7 @@ gtag('config', 'G-CUREZTYX26');
      <div>
       <div class="id-card-top">
        <div class="id-card-icon-wrap">
-        <img alt="أيقونة محلول حديد بالوريد" loading="lazy" src="assets/icons/services/iron_infusion.png"/>
+        <a data-service-guide="iron_infusion" href="mahloul-hadid-waridee-fil-manzil.html" aria-label="دليل الحديد الوريدي: الاستعداد والأمان"><img alt="أيقونة محلول حديد بالوريد" loading="lazy" src="assets/icons/services/iron_infusion.png"/></a>
        </div>
        <div class="id-card-meta">
         <span class="id-card-price-badge">
@@ -1621,7 +1631,7 @@ gtag('config', 'G-CUREZTYX26');
      <div>
       <div class="id-card-top">
        <div class="id-card-icon-wrap">
-        <img alt="أيقونة قسطرة بولية" loading="lazy" src="assets/icons/services/catheter.png"/>
+        <a data-service-guide="catheter" href="alqastathra-albouliyya-fil-manzil.html" aria-label="دليل القسطرة البولية في المنزل"><img alt="أيقونة قسطرة بولية" loading="lazy" src="assets/icons/services/catheter.png"/></a>
        </div>
        <div class="id-card-meta">
         <span class="id-card-price-badge">
@@ -1652,7 +1662,7 @@ gtag('config', 'G-CUREZTYX26');
      <div>
       <div class="id-card-top">
        <div class="id-card-icon-wrap">
-        <img alt="أيقونة رايل التغذية" loading="lazy" src="assets/icons/services/ng_tube.png"/>
+        <a data-service-guide="ng_tube" href="service-nasogastric-tube.html" aria-label="دليل أنبوب التغذية الأنفي «الرايل»"><img alt="أيقونة رايل التغذية" loading="lazy" src="assets/icons/services/ng_tube.png"/></a>
        </div>
        <div class="id-card-meta">
         <span class="id-card-price-badge">
@@ -1683,7 +1693,7 @@ gtag('config', 'G-CUREZTYX26');
      <div>
       <div class="id-card-top">
        <div class="id-card-icon-wrap">
-        <img alt="أيقونة شفط البلغم" loading="lazy" src="assets/icons/services/respiratory_suction.png"/>
+        <a data-service-guide="respiratory_suction" href="service-respiratory-suction.html" aria-label="دليل شفط البلغم والإفرازات في المنزل"><img alt="أيقونة شفط البلغم" loading="lazy" src="assets/icons/services/respiratory_suction.png"/></a>
        </div>
        <div class="id-card-meta">
         <span class="id-card-price-badge">
@@ -1714,7 +1724,7 @@ gtag('config', 'G-CUREZTYX26');
      <div>
       <div class="id-card-top">
        <div class="id-card-icon-wrap">
-        <img alt="أيقونة غيار جروح معقم" loading="lazy" src="assets/icons/services/wound_care.png"/>
+        <a data-service-guide="wound_care" href="gheyar-aljorouh-fil-manzil.html" aria-label="دليل غيار الجروح في المنزل"><img alt="أيقونة غيار جروح معقم" loading="lazy" src="assets/icons/services/wound_care.png"/></a>
        </div>
        <div class="id-card-meta">
         <span class="id-card-price-badge">
@@ -1745,7 +1755,7 @@ gtag('config', 'G-CUREZTYX26');
      <div>
       <div class="id-card-top">
        <div class="id-card-icon-wrap">
-        <img alt="أيقونة غيار القدم السكري" loading="lazy" src="assets/icons/services/diabetic_foot.png"/>
+        <a data-service-guide="diabetic_foot" href="service-diabetic-foot-care.html" aria-label="دليل غيار القدم السكري ومتابعتها"><img alt="أيقونة غيار القدم السكري" loading="lazy" src="assets/icons/services/diabetic_foot.png"/></a>
        </div>
        <div class="id-card-meta">
         <span class="id-card-price-badge">
@@ -1776,7 +1786,7 @@ gtag('config', 'G-CUREZTYX26');
      <div>
       <div class="id-card-top">
        <div class="id-card-icon-wrap">
-        <img alt="أيقونة قياس ضغط الدم" loading="lazy" src="assets/icons/services/blood_pressure.png"/>
+        <a data-service-guide="blood_pressure" href="service-blood-pressure.html" aria-label="دليل قياس ضغط الدم في المنزل"><img alt="أيقونة قياس ضغط الدم" loading="lazy" src="assets/icons/services/blood_pressure.png"/></a>
        </div>
        <div class="id-card-meta">
         <span class="id-card-price-badge">
@@ -1807,7 +1817,7 @@ gtag('config', 'G-CUREZTYX26');
      <div>
       <div class="id-card-top">
        <div class="id-card-icon-wrap">
-        <img alt="أيقونة قياس سكر الدم" loading="lazy" src="assets/icons/services/blood_glucose.png"/>
+        <a data-service-guide="blood_glucose" href="service-blood-glucose.html" aria-label="دليل قياس سكر الدم في المنزل"><img alt="أيقونة قياس سكر الدم" loading="lazy" src="assets/icons/services/blood_glucose.png"/></a>
        </div>
        <div class="id-card-meta">
         <span class="id-card-price-badge">
@@ -1838,7 +1848,7 @@ gtag('config', 'G-CUREZTYX26');
      <div>
       <div class="id-card-top">
        <div class="id-card-icon-wrap">
-        <img alt="أيقونة فحص العلامات الحيوية" loading="lazy" src="assets/icons/services/vitals_check.png"/>
+        <a data-service-guide="vitals_check" href="service-vital-signs.html" aria-label="دليل قياس العلامات الحيوية في المنزل"><img alt="أيقونة فحص العلامات الحيوية" loading="lazy" src="assets/icons/services/vitals_check.png"/></a>
        </div>
        <div class="id-card-meta">
         <span class="id-card-price-badge">

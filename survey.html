@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Nursing Survey | CURE</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/pages/survey.css?v=5">
+  <script type="module" src="assets/js/survey.js?v=10"></script>
+</head>
+<body class="survey">
+  <header class="survey-header">
+    <a class="survey-logo" href="/" data-label="home" aria-label="CURE homepage"><img src="assets/images/icon.png" alt="" width="36" height="36"><span>CURE</span></a>
+    <div class="survey-header-actions">
+      <a href="/" data-copy="website">Back to website</a>
+      <div class="survey-languages" id="survey-languages" role="group" data-label="language" aria-label="Survey language" hidden>
+        <button type="button" lang="en" data-language="en" aria-pressed="true">English</button>
+        <button type="button" lang="ar" data-language="ar" aria-pressed="false">العربية</button>
+      </div>
+    </div>
+  </header>
+  <main class="survey-layout">
+    <aside class="survey-intro">
+      <h1 data-copy="headline">Tell us about your experience</h1>
+      <p data-copy="intro">Tell us what you’d look for in a home nursing visit for yourself or someone in your family.</p>
+      <p class="survey-meta" data-copy="meta">About 3–4 minutes · No name or phone number needed</p>
+    </aside>
+    <section class="survey-card" data-label="survey" aria-label="Survey">
+      <div id="progress" hidden>
+        <p id="step"></p>
+        <progress id="bar" data-label="progress" aria-label="Survey progress"></progress>
+      </div>
+      <h2 id="question" tabindex="-1">Share your thoughts</h2>
+      <p id="story" data-copy="story" hidden>CURE started when our founder, Eslam Hamada, struggled to find reliable home nursing for his grandmother, who lived with chronic illnesses. That experience inspired us to make care at home easier to access by connecting families with trusted medical services and supporting healthcare professionals with AI tools like NUR AI.</p>
+      <p id="hint">We’ll use your answers to understand what people need and improve CURE’s services. Taking part is optional.</p>
+      <form id="survey-form" aria-labelledby="question">
+        <div id="choices" role="group" aria-labelledby="question"></div>
+        <p id="feedback" role="status"></p>
+        <div class="survey-actions">
+          <button class="survey-back" type="button" id="back" data-copy="back" hidden>Previous question</button>
+          <button class="survey-next" id="next" disabled>Start survey</button>
+        </div>
+      </form>
+      <div id="help-choice" class="survey-actions" hidden>
+        <button type="button" class="survey-back" id="help-no" data-copy="no">No</button>
+        <button type="button" class="survey-next" id="help-yes" data-copy="yes">Yes</button>
+      </div>
+      <form id="help-form" class="survey-help-form" aria-labelledby="question" hidden>
+        <label class="survey-followup">
+          <span data-copy="contactName">Name (optional)</span>
+          <input id="help-name" name="name" type="text" autocomplete="name" dir="auto" maxlength="100">
+        </label>
+        <label class="survey-followup">
+          <span data-copy="contactPhone">Phone number</span>
+          <input id="help-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" maxlength="32" required>
+        </label>
+        <fieldset>
+          <legend data-copy="contactWork">Would you like to work with us or be considered for training?</legend>
+          <label class="survey-choice"><input type="radio" name="opportunity" value="yes" required><span data-copy="yes">Yes</span></label>
+          <label class="survey-choice"><input type="radio" name="opportunity" value="no"><span data-copy="no">No</span></label>
+        </fieldset>
+        <p id="help-feedback" role="status"></p>
+        <div class="survey-actions">
+          <button type="button" class="survey-back" id="help-back" data-copy="backHelp">Back</button>
+          <button type="submit" class="survey-next" id="help-send">Send</button>
+        </div>
+      </form>
+      <noscript>Enable JavaScript in your browser to take the survey.</noscript>
+    </section>
+  </main>
+  <footer class="survey-footer"><a href="/privacy.html" data-copy="privacy">Privacy policy</a></footer>
+</body>
+</html>

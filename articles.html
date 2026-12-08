@@ -354,7 +354,8 @@
       </div>
 
     </div>
-  </main>
+  <section id="service-guides-entry" style="max-width:1120px;margin:28px auto;padding:24px;border:1px solid #ded9f5;border-radius:22px;background:#f0edff;text-align:center;color:#26213e"><h2 style="margin:0 0 8px;font-size:24px">دليل المريض لكل خدمة</h2><p style="margin:0 0 12px">٢٢ دليلًا: التحضير للزيارة، متابعة الأمان، المشكلات الشائعة وعلامات الخطر.</p><a href="service-guides.html" style="display:inline-block;background:#5146c7;color:white;padding:10px 22px;border-radius:12px;text-decoration:none">استكشف أدلة خدمات كيور ←</a></section>
+</main>
 
   <!-- ═══════════════════════════════════════════════════════════════
        INDRIVE MINIMALIST KHAKI FOOTER (Matches ref_10 & ref_11)
@@ -540,7 +541,7 @@
         
         card.innerHTML = `
           <div class="art-img">
-            <img src="assets/img/articles/${art.image}" alt="${art.title}" onerror="this.src='assets/images/icon.png'; this.style.objectFit='contain'; this.style.padding='30px';" loading="lazy" decoding="async">
+            <img src="${art.image.startsWith('assets/') ? art.image : 'assets/img/articles/' + art.image}" alt="${art.title}" onerror="this.src='assets/images/icon.png'; this.style.objectFit='contain'; this.style.padding='30px';" loading="lazy" decoding="async">
           </div>
           <div class="art-body">
             <h3>${art.title}</h3>

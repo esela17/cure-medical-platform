@@ -1,0 +1,10 @@
+{
+  "pages": 23,
+  "unique_services": 22,
+  "broken_local_links": 0,
+  "checks": [
+    "375px: all 23 pages, no horizontal overflow; search, filters, checklist, FAQ passed",
+    "1440px: all 23 pages, no horizontal overflow; search, filters, checklist, FAQ passed",
+    "Print PDF, reduced motion and content without JavaScript passed"
+  ]
+}

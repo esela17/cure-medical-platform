@@ -27,6 +27,13 @@ function doPost(e) {
   try {
     const params   = e.parameter;
     const formType = params.form_type || 'general';
+    if (formType === 'market_survey' || formType === 'market_survey_contact') {
+      const token = PropertiesService.getScriptProperties().getProperty('SURVEY_INGEST_TOKEN');
+      if (!token || token !== params.token) return jsonResponse({ error: 'unauthorized' });
+      const survey = JSON.parse(params.survey_payload);
+      if (formType === 'market_survey_contact') return saveMarketSurveyContact(survey);
+      return survey.version === 'cure-market-2' ? saveMarketSurveyV2(survey) : saveMarketSurvey(params);
+    }
 
     // 1. حفظ البيانات في Google Sheets
     saveToSheet(formType, params);
