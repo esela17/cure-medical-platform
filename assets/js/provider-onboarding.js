@@ -1126,33 +1126,35 @@
 
   async function finishSubmission() {
     elNextBtn.disabled = true;
+    clearError();
     const record = buildRecord();
     lastSubmittedRecord = record;
 
-    // Save ops record locally WITHOUT raw base64 files
-    const localRecord = { ...record };
-    delete localRecord._files_for_upload;
-    saveSubmissionLocally(localRecord);
-    clearDraft();
+    // Send directly to CURE's Google Sheet via Cloudflare Worker (/api/provider-onboarding)
+    const endpoint = window.CURE_PROVIDER_CONFIG?.apiUrl || '/api/provider-onboarding';
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(record)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.saved) {
+        throw new Error(data.error || 'server_error');
+      }
+    } catch {
+      elNextBtn.disabled = false;
+      showError('تعذر إرسال البيانات إلى نظام التسجيل حالياً. من فضلك تأكد من الاتصال بالإنترنت وحاول مرة أخرى.');
+      return;
+    }
 
-    // Update UI
+    // Confirmed saved on server / Google Sheet
+    clearDraft();
     elStage.hidden = true;
     elStepper.hidden = true;
     elTopBar.style.width = '100%';
     elDone.hidden = false;
     elNextBtn.disabled = false;
-
-    // Sync to Google Sheets via the same Cloudflare Worker & Apps Script secrets used by the Survey
-    const endpoint = window.CURE_PROVIDER_CONFIG?.apiUrl || '/api/provider-onboarding';
-    try {
-      await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(record)
-      });
-    } catch {
-      /* kept locally in submissions queue */
-    }
   }
 
   // ── Excel (.xlsx) Multi-Sheet Export ──
