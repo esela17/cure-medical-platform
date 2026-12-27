@@ -35,6 +35,8 @@ function doPost(e) {
       return survey.version === 'cure-market-2' ? saveMarketSurveyV2(survey) : saveMarketSurvey(params);
     }
     if (formType === 'provider_onboarding') {
+      const token = PropertiesService.getScriptProperties().getProperty('SURVEY_INGEST_TOKEN');
+      if (!token || token !== params.token) return jsonResponse({ error: 'unauthorized' });
       return saveProviderOnboarding(params);
     }
 

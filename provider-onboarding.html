@@ -55,10 +55,6 @@
 
       <div class="po-header-meta">
         <span class="po-eta-pill"><i class="far fa-clock"></i> 5–7 دقائق</span>
-        <button type="button" class="po-admin-btn" id="poExportBtn" title="تصدير الطلبات المحفوظة إلى Excel">
-          <i class="fas fa-file-excel"></i>
-          <span>تصدير Excel</span>
-        </button>
         <a href="careers.html" class="po-exit-link">العودة للوظائف</a>
       </div>
     </div>
@@ -79,10 +75,6 @@
         <span>نظام القبول والتقييم — Provider Intelligence</span>
       </div>
       <h1>انضم إلى شبكة <span>كيور CURE</span> بخطوات سريعة</h1>
-      <p class="po-intro-sub">
-        نموذج تقديم ذكي يتكيف تلقائياً حسب تخصصك (ممرض/ممرضة أو مرافق رعاية غير طبي).
-        نجمع المعلومات اللازمة للتحقق، تحديد نطاق تغطيتك، وجدولة المقابلة والتفعيل.
-      </p>
 
       <div class="po-pipeline">
         <div class="po-pipe-item"><span>01</span><strong>التسجيل</strong><small>البيانات والموقع</small></div>
@@ -90,12 +82,6 @@
         <div class="po-pipe-item"><span>03</span><strong>التحقق</strong><small>الهوية والمستندات</small></div>
         <div class="po-pipe-item"><span>04</span><strong>التقييم</strong><small>الخبرة والجاهزية</small></div>
         <div class="po-pipe-item"><span>05</span><strong>التفعيل</strong><small>المقابلة والانطلاق</small></div>
-      </div>
-
-      <div class="po-intro-notes">
-        <div><i class="fas fa-bolt"></i> سؤال واحد في كل بطاقة — سريعة ومناسبة للموبايل.</div>
-        <div><i class="fas fa-lock"></i> مستندات التحقق مفصولة عن بيانات التشغيل ولا تُشارك إلا مع لجنة المراجعة.</div>
-        <div><i class="fas fa-file-excel"></i> تُحفظ كافة البيانات تلقائياً في شيت منظم (Excel / Google Sheets).</div>
       </div>
 
       <div class="po-resume-banner" id="poResumeBanner" hidden>
@@ -153,84 +139,19 @@
     <!-- Success / Completion Screen -->
     <section class="po-done-card" id="poDone" hidden>
       <div class="po-done-icon"><i class="fas fa-check"></i></div>
-      <span class="po-stage-chip">تم استلام الطلب بنجاح</span>
-      <h2>شكراً لتقديمك في كيور CURE</h2>
-      <p id="poDoneSummary">
-        تم تسجيل بياناتك بنجاح برقم مرجعي موحد وحالتك الآن: <strong>طلب جديد</strong>.
-        سيقوم فريق التحقق بمراجعة البيانات والتواصل معك خلال 24–48 ساعة لتحديد الخطوة التالية.
-      </p>
-
-      <div class="po-ref-box">
-        <div>
-          <small>رقم الطلب المرجعي</small>
-          <strong id="poRefId">CURE-XXXX</strong>
-        </div>
-        <div>
-          <small>المسار</small>
-          <strong id="poRefTrack">—</strong>
-        </div>
-        <div>
-          <small>حالة المراجعة</small>
-          <strong class="po-status-badge">طلب جديد</strong>
-        </div>
-        <div>
-          <small>حالة الحفظ في الشيت</small>
-          <strong id="poSyncStatus">جارٍ الحفظ...</strong>
-        </div>
-      </div>
-
-      <div class="po-next-steps">
-        <h3>ماذا يحدث الآن؟</h3>
-        <ol>
-          <li>مراجعة أولية للبيانات والتغطية الجغرافية.</li>
-          <li>التحقق من الهوية والمستندات (للتمريض) بواسطة لجنة المراجعة السرية.</li>
-          <li>تحديد موعد مقابلة قصيرة أو اختبار جاهزية مهنية عند الحاجة.</li>
-          <li>تفعيل الحساب وبدء استقبال الطلبات وقياس الأداء الفعلي.</li>
-        </ol>
-      </div>
-
-      <div class="po-done-actions">
-        <button type="button" class="po-btn-primary" id="poDownloadMineBtn">
-          <i class="fas fa-file-excel"></i>
-          <span>تحميل نسخة Excel للطلب</span>
-        </button>
+      <h2>تم التسجيل بنجاح</h2>
+      <div class="po-done-actions" style="margin-top: 22px;">
         <a href="https://wa.me/201070203636" target="_blank" rel="noopener" class="po-btn-wa">
           <i class="fab fa-whatsapp"></i>
-          <span>تواصل مع فريق الانضمام</span>
+          <span>تواصل معنا على واتساب</span>
         </a>
-        <a href="index.html" class="po-btn-ghost">العودة للرئيسية</a>
+        <a href="https://www.facebook.com/profile.php?id=61565639451844" target="_blank" rel="noopener" class="po-btn-primary" style="background: #1877F2;">
+          <i class="fab fa-facebook-f"></i>
+          <span>تابعنا على فيسبوك</span>
+        </a>
       </div>
     </section>
   </main>
-
-  <!-- Optional Export Modal for Admin (local queued submissions -> Excel) -->
-  <div class="po-modal-backdrop" id="poExportModal" hidden>
-    <div class="po-modal" role="dialog" aria-modal="true" aria-labelledby="poExportTitle">
-      <div class="po-modal-head">
-        <h3 id="poExportTitle"><i class="fas fa-file-excel"></i> تصدير بيانات مقدمي الخدمة (Excel)</h3>
-        <button type="button" class="po-modal-close" id="poExportClose" aria-label="إغلاق">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <p class="po-modal-desc">
-        يتم تصدير البيانات في ملف <strong>Excel (.xlsx)</strong> منظم بـ 3 شيتات منفصلة طبقاً لسياسة الفصل بين التشغيل والمستندات الحساسة:
-      </p>
-      <ul class="po-sheet-list">
-        <li><strong>Providers_Ops</strong> — بيانات الممرضين + المؤشرات الثمانية + حالة القبول (بدون صور المستندات).</li>
-        <li><strong>Caregivers_Ops</strong> — بيانات المرافقين غير الطبيين بتقييم منفصل عن الممرضين.</li>
-        <li><strong>Providers_Verification</strong> — بيانات المستندات المرفقة للجنة التحقق فقط.</li>
-      </ul>
-      <div class="po-modal-stat" id="poExportStat">عدد الطلبات المحفوظة محلياً: 0</div>
-      <div class="po-modal-actions">
-        <button type="button" class="po-btn-primary" id="poDownloadAllXlsx">
-          <i class="fas fa-download"></i> تحميل ملف Excel (.xlsx)
-        </button>
-        <button type="button" class="po-btn-ghost" id="poDownloadCsv">
-          <i class="fas fa-file-csv"></i> تحميل CSV عربي
-        </button>
-      </div>
-    </div>
-  </div>
 
   <footer class="po-footer">
     <p>© 2026 منصة كيور CURE — نظام قبول وتقييم مقدمي الخدمة · جميع البيانات مشفرة ومحمية وفق <a href="privacy.html">سياسة الخصوصية</a>.</p>
@@ -240,13 +161,12 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
-  <!-- Optional Live Google Apps Script Endpoint (set URL after deploying gas/ProviderOnboarding.gs) -->
+  <!-- Uses the same Cloudflare Worker + Google Apps Script secrets as the Survey -->
   <script>
     window.CURE_PROVIDER_CONFIG = {
-      appsScriptUrl: '', // ضع رابط Web App من Google Apps Script هنا لتفعيل المزامنة المباشرة مع Google Sheets
-      ingestToken: '',   // اختياري: إذا تم تفعيله عبر Worker وسيط
+      apiUrl: '/api/provider-onboarding',
     };
   </script>
-  <script src="assets/js/provider-onboarding.js?v=20261227_v2"></script>
+  <script src="assets/js/provider-onboarding.js?v=20261227_v4"></script>
 </body>
 </html>

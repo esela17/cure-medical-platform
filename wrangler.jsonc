@@ -10,7 +10,7 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/survey", "/api/survey-contact"]
+    "run_worker_first": ["/api/survey", "/api/survey-contact", "/api/provider-onboarding"]
   },
   "compatibility_flags": [
     "nodejs_compat"

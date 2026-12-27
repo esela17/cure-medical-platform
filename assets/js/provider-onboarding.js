@@ -644,7 +644,7 @@
     }
 
     elBackBtn.style.visibility = currentIndex === 0 ? 'hidden' : 'visible';
-    elNextLabel.textContent = currentIndex === qs.length - 1 ? 'إرسال الطلب' : 'التالي';
+    elNextLabel.textContent = currentIndex === qs.length - 1 ? 'سجل الآن' : 'التالي';
 
     // Destroy old map if leaving map card
     if (q.type !== 'map' && mapInstance) {
@@ -1140,32 +1140,18 @@
     elStepper.hidden = true;
     elTopBar.style.width = '100%';
     elDone.hidden = false;
-    $('poRefId').textContent = record.id;
-    $('poRefTrack').textContent = record.provider_type_label;
-    $('poSyncStatus').textContent = 'جارٍ المزامنة...';
     elNextBtn.disabled = false;
 
-    // Sync to Google Sheets (Apps Script Web App) if configured
-    const endpoint = window.CURE_PROVIDER_CONFIG?.appsScriptUrl || '';
-    if (!endpoint) {
-      $('poSyncStatus').textContent = 'محفوظ محلياً (جاهز للتحميل Excel)';
-      return;
-    }
-
+    // Sync to Google Sheets via the same Cloudflare Worker & Apps Script secrets used by the Survey
+    const endpoint = window.CURE_PROVIDER_CONFIG?.apiUrl || '/api/provider-onboarding';
     try {
-      const formBody = new URLSearchParams({
-        form_type: 'provider_onboarding',
-        token: window.CURE_PROVIDER_CONFIG?.ingestToken || '',
-        provider_payload: JSON.stringify(record)
+      await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(record)
       });
-      const res = await fetch(endpoint, { method: 'POST', body: formBody });
-      if (res.ok) {
-        $('poSyncStatus').textContent = 'تم الحفظ في Google Sheets ✓';
-      } else {
-        $('poSyncStatus').textContent = 'محفوظ محلياً — تعذر الاتصال بالشيت';
-      }
     } catch {
-      $('poSyncStatus').textContent = 'محفوظ محلياً — جاهز للتحميل Excel';
+      /* kept locally in submissions queue */
     }
   }
 
@@ -1372,26 +1358,6 @@
       }
     });
 
-    // Download current application
-    $('poDownloadMineBtn').addEventListener('click', () => {
-      if (lastSubmittedRecord) exportToExcel([lastSubmittedRecord], `CURE_Provider_${lastSubmittedRecord.id}.xlsx`);
-    });
-
-    // Admin Export Modal
-    const modal = $('poExportModal');
-    $('poExportBtn').addEventListener('click', () => {
-      const list = loadSubmissions();
-      $('poExportStat').textContent = `عدد الطلبات المحفوظة محلياً: ${list.length}`;
-      modal.hidden = false;
-    });
-    $('poExportClose').addEventListener('click', () => { modal.hidden = true; });
-    modal.addEventListener('click', e => { if (e.target === modal) modal.hidden = true; });
-    $('poDownloadAllXlsx').addEventListener('click', () => {
-      exportToExcel(loadSubmissions(), `CURE_Providers_All_${new Date().toISOString().slice(0, 10)}.xlsx`);
-    });
-    $('poDownloadCsv').addEventListener('click', () => {
-      exportToCsv(loadSubmissions());
-    });
   }
 
   init();

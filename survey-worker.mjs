@@ -65,26 +65,33 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const contact = url.pathname === '/api/survey-contact';
-    if (url.pathname !== '/api/survey' && !contact) return env.ASSETS.fetch(request);
+    const provider = url.pathname === '/api/provider-onboarding';
+    if (url.pathname !== '/api/survey' && !contact && !provider) return env.ASSETS.fetch(request);
     if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
     if (request.headers.get('Origin') !== url.origin) return Response.json({ error: 'origin' }, { status: 403 });
     const raw = await request.text();
-    if (raw.length > 8000) return Response.json({ error: 'size' }, { status: 413 });
+    if (raw.length > (provider ? 18000000 : 8000)) return Response.json({ error: 'size' }, { status: 413 });
     let payload;
     try {
       payload = JSON.parse(raw);
-      const next = payload?.version === 'cure-market-2';
-      const validPayload = contact ? payload && typeof payload.id === 'string' &&
-        /^[0-9a-f-]{36}$/.test(payload.id) && ['en', 'ar'].includes(payload.language) &&
-        ['yes', 'no'].includes(payload.opportunity) && typeof payload.name === 'string' &&
-        payload.name.length <= 100 && typeof payload.phone === 'string' && validPhone(payload.phone)
-        : next ? validNext(payload) : valid(payload);
-      if (!validPayload) {
-        return Response.json({ error: 'validation' }, { status: 400 });
-      }
-      if (!contact && next) {
-        payload.assignment = assignment(payload.answers, payload.arm, payload.revision);
-        if (payload.revision === 'universal-pricing') payload.assignment.pricing = pricingQuestion(payload.arm);
+      if (provider) {
+        if (!payload || typeof payload.id !== 'string' || !payload.answers || typeof payload.answers !== 'object') {
+          return Response.json({ error: 'validation' }, { status: 400 });
+        }
+      } else {
+        const next = payload?.version === 'cure-market-2';
+        const validPayload = contact ? payload && typeof payload.id === 'string' &&
+          /^[0-9a-f-]{36}$/.test(payload.id) && ['en', 'ar'].includes(payload.language) &&
+          ['yes', 'no'].includes(payload.opportunity) && typeof payload.name === 'string' &&
+          payload.name.length <= 100 && typeof payload.phone === 'string' && validPhone(payload.phone)
+          : next ? validNext(payload) : valid(payload);
+        if (!validPayload) {
+          return Response.json({ error: 'validation' }, { status: 400 });
+        }
+        if (!contact && next) {
+          payload.assignment = assignment(payload.answers, payload.arm, payload.revision);
+          if (payload.revision === 'universal-pricing') payload.assignment.pricing = pricingQuestion(payload.arm);
+        }
       }
     } catch {
       return Response.json({ error: 'validation' }, { status: 400 });
@@ -93,13 +100,20 @@ export default {
       return Response.json({ error: 'storage_unavailable' }, { status: 503 });
     }
     try {
+      const formFields = provider
+        ? {
+            form_type: 'provider_onboarding',
+            token: env.SURVEY_INGEST_TOKEN,
+            provider_payload: JSON.stringify(payload),
+          }
+        : {
+            form_type: contact ? 'market_survey_contact' : 'market_survey',
+            token: env.SURVEY_INGEST_TOKEN,
+            survey_payload: JSON.stringify(payload),
+          };
       const result = await fetch(env.SURVEY_APPS_SCRIPT_URL, {
         method: 'POST',
-        body: new URLSearchParams({
-          form_type: contact ? 'market_survey_contact' : 'market_survey',
-          token: env.SURVEY_INGEST_TOKEN,
-          survey_payload: JSON.stringify(payload),
-        }),
+        body: new URLSearchParams(formFields),
         signal: AbortSignal.timeout(20000),
       });
       const stored = await result.json();
