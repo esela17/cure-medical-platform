@@ -34,6 +34,9 @@ function doPost(e) {
       if (formType === 'market_survey_contact') return saveMarketSurveyContact(survey);
       return survey.version === 'cure-market-2' ? saveMarketSurveyV2(survey) : saveMarketSurvey(params);
     }
+    if (formType === 'provider_onboarding') {
+      return saveProviderOnboarding(params);
+    }
 
     // 1. حفظ البيانات في Google Sheets
     saveToSheet(formType, params);
