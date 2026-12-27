@@ -29,3 +29,5 @@ CURE_Business_Model_Canvas*.pdf
 *.bak
 outputs/
 outputs/**
+screens/
+screens/**

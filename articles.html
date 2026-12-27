@@ -53,7 +53,22 @@
   <link rel="stylesheet" href="assets/css/base.css?v=20261019_v1_pure_purple" />
   <link rel="stylesheet" href="assets/css/components.css?v=20261019_v1_pure_purple" />
   <link rel="stylesheet" href="assets/css/pages/indrive-layout.css?v=20261019" />
-  <link rel="stylesheet" href="assets/css/pages/articles.css?v=20261019_v1_pure_purple" />
+  <link rel="stylesheet" href="assets/css/pages/articles.css?v=20261209_editorial" />
+  <meta property="og:title" content="المقالات الطبية والموسوعة الصحية المنزلية | كيور CURE" />
+  <meta property="og:description" content="مقالات طبية متخصصة وموثوقة من أطباء وتمريض معتمدين — إرشادات الرعاية المنزلية في مصر والفيوم والقاهرة والجيزة." />
+  <meta property="og:image" content="https://cureztyx.com/assets/images/cure-home-pulse-care.webp" />
+  <meta property="og:url" content="https://cureztyx.com/articles.html" />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "موسوعة كيور الطبية والتمريض المنزلي",
+    "url": "https://cureztyx.com/articles.html",
+    "inLanguage": "ar-EG",
+    "isPartOf": {"@type": "WebSite", "name": "CURE", "url": "https://cureztyx.com/"}
+  }
+  </script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CUREZTYX26"></script>
@@ -309,53 +324,115 @@
     </div>
   </div>
 
-  <!-- Main Wrap -->
-  <main class="page-main-wrap" style="padding-top: 110px; min-height: 80vh;">
-    <div class="container">
-      <div class="hero-articles reveal">
-        <span class="badge" style="margin-bottom: 18px;">
-          <i class="fas fa-book-medical"></i> موسوعة كيور المعرفية
-        </span>
-        <h1 class="section-title">الثقافة الصحية <span class="text-brand">المتكاملة</span></h1>
-        <p style="font-size: 17px; color: var(--c-muted); max-width: 680px; margin: 0 auto 36px; line-height: 1.8;">
-          معلومات طبية موثوقة ومبسطة من أخصائيي كيور لمساعدتك في العناية بصحتك وبمن تحب من كبار السن والمرضى في المنزل.
-        </p>
-        
-        <div class="search-box">
-          <input type="text" id="articleSearch" placeholder="ابحث عن موضوع طبي (مثلاً: سكري، جروح، ضغط، حقن...)" aria-label="البحث في المقالات" />
-          <i class="fas fa-search"></i>
-        </div>
-      </div>
-
-      <div class="articles-grid reveal reveal-delay-1" id="articlesContainer">
-        <!-- Loaded dynamically via JS -->
-      </div>
-
-      <div class="empty-state" id="emptyState">
-        <i class="fas fa-search"></i>
-        <h3 style="font-family: var(--ff-head); font-size: 22px; color: var(--c-heading); margin-bottom: 8px;">عذراً، لم نجد مقالات تطابق بحثك</h3>
-        <p style="color: var(--c-muted);">حاول البحث بكلمات أخرى أو تصفح جميع المقالات المتاحة.</p>
-      </div>
-
-      <!-- App CTA Box -->
-      <div class="article-cta-box reveal reveal-delay-2">
-        <div class="cta-box-text">
-          <h3 style="font-size: 24px; font-weight: 800; color: #121124; margin-bottom: 12px;">هل تحتاج لممرض معتمد لزيارة منزلك الآن؟</h3>
-          <p style="font-size: 15px; color: #555e75; line-height: 1.7;">لا تنتظر — حمّل تطبيق كيور CURE واطلب أخصائي تمريض نقابي مرخص يصلك أينما كنت في الفيوم بأعلى معايير الأمان والتعقيم وبأسعار صريحة.</p>
-        </div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-          <a href="https://play.google.com/store/apps/details?id=com.cureztyx.app" class="id-btn-get-app" target="_blank" rel="noopener" style="padding:12px 24px; font-size:15px;">
-            <i class="fab fa-google-play"></i> تحميل تطبيق كيور
-          </a>
-          <a href="https://wa.me/201070203636?text=مرحباً،+أريد+طلب+زيارة+تمريضية+منزلية" target="_blank" rel="noopener" class="btn-primary" style="background:#5256eb; border-color:#5256eb; color:#ffffff; padding:12px 24px; font-weight:800; border-radius:999px; text-decoration:none;">
-            <i class="fab fa-whatsapp"></i> حجز عبر واتساب
-          </a>
-        </div>
-      </div>
-
+  <!-- Main Magazine Portal Wrap -->
+  <main class="mag-portal-wrap">
+    <h1 style="font-size: clamp(22px, 2.8vw, 30px); font-weight: 900; color: var(--c-heading); margin: 0 0 16px;">موسوعة كيور الطبية <span style="color: var(--c-brand);">والتمريض المنزلي</span></h1>
+    <!-- Top Search Bar (Reference 3) -->
+    <div class="mag-search-bar">
+      <input type="text" id="articleSearch" placeholder="ابحث عن مقال، منطقة، كمبوند، أو خدمة (مثلاً: مدينتي، أسعار، كانيولا، مسنين...)" aria-label="البحث في المقالات" />
+      <button type="button" class="mag-search-btn" onclick="document.getElementById('articlesContainer').scrollIntoView({behavior:'smooth'});">
+        <i class="fas fa-search"></i> بحث
+      </button>
     </div>
-  <section id="service-guides-entry" style="max-width:1120px;margin:28px auto;padding:24px;border:1px solid #ded9f5;border-radius:22px;background:#f0edff;text-align:center;color:#26213e"><h2 style="margin:0 0 8px;font-size:24px">دليل المريض لكل خدمة</h2><p style="margin:0 0 12px">٢٢ دليلًا: التحضير للزيارة، متابعة الأمان، المشكلات الشائعة وعلامات الخطر.</p><a href="service-guides.html" style="display:inline-block;background:#5146c7;color:white;padding:10px 22px;border-radius:12px;text-decoration:none">استكشف أدلة خدمات كيور ←</a></section>
-</main>
+
+    <!-- Bento Hero Grid (3 Featured Cards) -->
+    <section class="mag-bento" aria-label="المقالات الرئيسية">
+      <a class="mag-bento-card primary" href="article-booking-home-nurse.html">
+        <img src="assets/png/احجز موعدك مع كيور.webp" alt="كيف تحجز ممرضاً منزلياً في مصر خلال 3 دقائق" loading="eager" />
+        <div class="mag-bento-overlay"></div>
+        <div class="mag-bento-content">
+          <span class="mag-badge hot"><i class="fas fa-bolt"></i> الأكثر قراءة</span>
+          <h2>كيف تحجز ممرضاً منزلياً في مصر خلال 3 دقائق؟ دليل الخطوات الكامل</h2>
+          <span class="mag-read-pill">اقرأ المقال <i class="fas fa-arrow-left"></i></span>
+        </div>
+      </a>
+      <a class="mag-bento-card" href="article-home-nursing-prices-2026.html">
+        <img src="assets/png/شفافية أسعار الخدمات الطبية.webp" alt="أسعار التمريض المنزلي في مصر 2026" loading="eager" />
+        <div class="mag-bento-overlay"></div>
+        <div class="mag-bento-content">
+          <span class="mag-badge">شفافية الأسعار</span>
+          <h3>أسعار التمريض المنزلي في مصر 2026: ماذا تدفع ولماذا؟</h3>
+          <span class="mag-read-pill">اقرأ المقال <i class="fas fa-arrow-left"></i></span>
+        </div>
+      </a>
+      <a class="mag-bento-card" href="article-care-has-an-address.html">
+        <img src="assets/png/CURE_Design_07_Care_Has_an_Address.webp" alt="تغطية كيور في الفيوم والقاهرة والجيزة والكمبوندات" loading="eager" />
+        <div class="mag-bento-overlay"></div>
+        <div class="mag-bento-content">
+          <span class="mag-badge">التغطية والكمبوندات</span>
+          <h3>الرعاية لها عنوان: تغطية كيور في المحافظات والكمبوندات</h3>
+          <span class="mag-read-pill">اقرأ المقال <i class="fas fa-arrow-left"></i></span>
+        </div>
+      </a>
+    </section>
+
+    <!-- Quick Ticker Strip -->
+    <div class="mag-ticker">
+      <span class="mag-ticker-label"><i class="fas fa-bolt"></i> أدلة سريعة</span>
+      <div class="mag-ticker-links">
+        <a href="tamreed-manzili.html">تمريض منزلي في مصر</a>
+        <a href="emergency.html">ممرض طوارئ 24 ساعة</a>
+        <a href="pricing.html">جدول الأسعار الثابتة</a>
+        <a href="tamreed-manzili-sheikh-zayed.html">الشيخ زايد</a>
+        <a href="tamreed-manzili-6-october.html">6 أكتوبر</a>
+        <a href="tamreed-manzili-madinaty.html">مدينتي</a>
+        <a href="tamreed-manzili-fayoum.html">الفيوم</a>
+      </div>
+    </div>
+
+    <!-- Dark Split Spotlight Banner -->
+    <section class="mag-spotlight" aria-label="اختيار التحرير">
+      <div class="mag-spotlight-media">
+        <img src="assets/png/CURE_Design_04_Professional_Care_v2.webp" alt="كيف نختار ونتحقق من ممرضي كيور قبل دخولهم منزلك؟" loading="lazy" />
+      </div>
+      <div class="mag-spotlight-body">
+        <span class="mag-badge" style="align-self: flex-start;"><i class="fas fa-shield-alt"></i> اختيار التحرير</span>
+        <h2>كيف نختار ونتحقق من ممرضي كيور قبل دخولهم منزلك؟</h2>
+        <p>تعرف على مراحل التدقيق الخمس التي يخضع لها كل ممرض وممرضة في كيور—من ترخيص وزارة الصحة وكارنيه النقابة إلى فحص الهوية وبروتوكول التعقيم الكامل.</p>
+        <a class="mag-spotlight-cta" href="article-nurse-verification-eeat.html">اقرأ الدليل الكامل <i class="fas fa-arrow-left"></i></a>
+      </div>
+    </section>
+
+    <!-- In The Spotlight Section with Category Filter Tabs -->
+    <div class="mag-section-bar">
+      <h2>في دائرة الضوء <span style="font-size:15px; color:var(--c-muted); font-weight:600;" id="articlesCount"></span></h2>
+      <div class="mag-tabs" id="magTabs">
+        <button type="button" class="mag-tab active" data-cat="all">الكل</button>
+        <button type="button" class="mag-tab" data-cat="booking">الحجز والأسعار</button>
+        <button type="button" class="mag-tab" data-cat="elderly">رعاية المسنين</button>
+        <button type="button" class="mag-tab" data-cat="areas">الكمبوندات والمناطق</button>
+        <button type="button" class="mag-tab" data-cat="safety">الأمان والملف الطبي</button>
+      </div>
+    </div>
+
+    <div class="articles-grid" id="articlesContainer">
+      <!-- Loaded dynamically via JS -->
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <i class="fas fa-search"></i>
+      <h3 style="font-family: var(--ff-head); font-size: 22px; color: var(--c-heading); margin-bottom: 8px;">عذراً، لم نجد مقالات تطابق بحثك</h3>
+      <p style="color: var(--c-muted);">حاول البحث بكلمات أخرى أو اختر تصنيف «الكل».</p>
+    </div>
+
+    <section id="service-guides-entry" style="max-width:1240px;margin:28px auto;padding:24px;border:1px solid #ded9f5;border-radius:22px;background:#f0edff;text-align:center;color:#26213e"><h2 style="margin:0 0 8px;font-size:24px">دليل المريض لكل خدمة</h2><p style="margin:0 0 12px">٢٢ دليلًا: التحضير للزيارة، متابعة الأمان، المشكلات الشائعة وعلامات الخطر.</p><a href="service-guides.html" style="display:inline-block;background:#5146c7;color:white;padding:10px 22px;border-radius:12px;text-decoration:none">استكشف أدلة خدمات كيور ←</a></section>
+
+    <!-- App CTA Box -->
+    <div class="article-cta-box">
+      <div class="cta-box-text">
+        <h3 style="font-size: 24px; font-weight: 800; color: #121124; margin-bottom: 12px;">هل تحتاج لممرض معتمد لزيارة منزلك الآن؟</h3>
+        <p style="font-size: 15px; color: #555e75; line-height: 1.7;">لا تنتظر — حمّل تطبيق كيور CURE أو احجز عبر واتساب ليصلك ممرض نقابي مرخص في الفيوم والقاهرة والجيزة وزايد وأكتوبر بأعلى معايير الأمان وبأسعار صريحة.</p>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <a href="https://play.google.com/store/apps/details?id=com.cureztyx.app" class="id-btn-get-app" target="_blank" rel="noopener" style="padding:12px 24px; font-size:15px;">
+          <i class="fab fa-google-play"></i> تحميل تطبيق كيور
+        </a>
+        <a href="https://wa.me/201070203636?text=مرحباً،+أريد+طلب+زيارة+تمريضية+منزلية" target="_blank" rel="noopener" class="btn-primary" style="background:#5256eb; border-color:#5256eb; color:#ffffff; padding:12px 24px; font-weight:800; border-radius:999px; text-decoration:none;">
+          <i class="fab fa-whatsapp"></i> حجز عبر واتساب
+        </a>
+      </div>
+    </div>
+  </main>
 
   <!-- ═══════════════════════════════════════════════════════════════
        INDRIVE MINIMALIST KHAKI FOOTER (Matches ref_10 & ref_11)
@@ -499,46 +576,61 @@
 
   <script>
     let articles = [];
+    let currentCat = 'all';
+
+    function matchesCategory(art, cat) {
+      if (cat === 'all') return true;
+      const txt = (art.title + ' ' + art.desc + ' ' + art.slug).toLowerCase();
+      if (cat === 'booking') return /سعر|أسعار|حجز|مساومة|تكلفة|موعد|مواعيد|استفسر|تطبيق/.test(txt);
+      if (cat === 'elderly') return /كبار السن|مسن|جفاف|أدوية|زهايمر|نقاهة|إنسان|عائلة|أسرة/.test(txt);
+      if (cat === 'areas') return /فيوم|سنورس|إبشواي|طامية|إطسا|يوسف|قاهرة|جيزة|زايد|أكتوبر|كمبوند|عنوان|تغطية/.test(txt);
+      if (cat === 'safety') return /ثقة|أمان|تحقق|تعقيم|حقيبة|ملف|تذكير|فحص|فحوصات/.test(txt);
+      return true;
+    }
 
     async function loadArticles() {
       try {
         const response = await fetch('articles_catalog.json');
         articles = await response.json();
-        renderArticles(articles);
+        applyFilters();
       } catch (error) {
         console.error('Error loading articles:', error);
-        articles = [
-          { title: 'تمريض منزلي في الفيوم: دليلك الشامل لأفضل رعاية صحية', slug: 'tamreed-manzili-fayoum', desc: 'دليل شامل لأفضل خدمات التمريض المنزلي في الفيوم لعام 2026 وأهم المعايير لاختيار ممرض مرخص.', image: 'article1.png' },
-          { title: 'أعراض السكري النوع الثاني وكيفية السيطرة عليه منزلياً', slug: 'arad-marad-alsukkar-annoa-althani', desc: 'كيف تتعرف على أعراض السكري المبكرة وخطة المتابعة المنزلية لقياس السكر وضبط الجرعات.', image: 'article2.png' },
-          { title: 'تمريض منزلي في سنورس: سرعة استجابة ورعاية متكاملة', slug: 'tamreed-manzili-senouris', desc: 'خدمات التمريض المنزلي المعتمد في مركز وقرى سنورس بالفيوم بأسرع وقت.', image: 'article1.png' },
-          { title: 'تمريض منزلي في إبشواي: رعاية كبار السن ومرضى العمليات', slug: 'tamreed-manzili-ebshaway', desc: 'دليل التمريض المنزلي المحترف في مركز إبشواي والقرى التابعة لها على مدار الساعة.', image: 'article2.png' }
-        ];
-        renderArticles(articles);
       }
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById('articleSearch')?.value || '').toLowerCase().trim();
+      const filtered = articles.filter(art => {
+        const matchQ = !q || art.title.toLowerCase().includes(q) || art.desc.toLowerCase().includes(q);
+        return matchQ && matchesCategory(art, currentCat);
+      });
+      renderArticles(filtered);
     }
 
     function renderArticles(list) {
       const container = document.getElementById('articlesContainer');
       const emptyState = document.getElementById('emptyState');
+      const countEl = document.getElementById('articlesCount');
       if (!container) return;
-      
+
+      if (countEl) countEl.textContent = `(${list.length} مقال)`;
       container.innerHTML = '';
-      
+
       if (list.length === 0) {
         if (emptyState) emptyState.style.display = 'block';
         return;
       }
-      
+
       if (emptyState) emptyState.style.display = 'none';
-      
+
       list.forEach((art, index) => {
         const card = document.createElement('a');
         card.className = 'art-card';
         card.href = `${art.slug}.html`;
         card.style.opacity = '0';
-        card.style.transform = 'translateY(20px)';
-        card.style.transitionDelay = `${(index % 6) * 0.08}s`;
-        
+        card.style.transform = 'translateY(16px)';
+        card.style.transitionDelay = `${(index % 6) * 0.05}s`;
+
         card.innerHTML = `
           <div class="art-img">
             <img src="${art.image.startsWith('assets/') ? art.image : 'assets/img/articles/' + art.image}" alt="${art.title}" onerror="this.src='assets/images/icon.png'; this.style.objectFit='contain'; this.style.padding='30px';" loading="lazy" decoding="async">
@@ -551,27 +643,27 @@
             </div>
           </div>
         `;
-        
+
         container.appendChild(card);
-        
+
         setTimeout(() => {
           card.style.opacity = '1';
           card.style.transform = 'translateY(0)';
-        }, 40);
+        }, 30);
       });
     }
 
-    document.getElementById('articleSearch').addEventListener('input', (e) => {
-      const query = e.target.value.toLowerCase().trim();
-      const filtered = articles.filter(art => 
-        art.title.toLowerCase().includes(query) || 
-        art.desc.toLowerCase().includes(query)
-      );
-      renderArticles(filtered);
+    document.getElementById('articleSearch').addEventListener('input', applyFilters);
+    document.querySelectorAll('#magTabs .mag-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#magTabs .mag-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCat = btn.dataset.cat;
+        applyFilters();
+      });
     });
 
     window.onload = loadArticles;
   </script>
-  <script src="assets/js/main.js?v=20261019"></script>
 </body>
 </html>

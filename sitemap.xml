@@ -1,493 +1,1359 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://cureztyx.com/</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/images/cure-home-pulse-care.webp</image:loc>
+      <image:title>كيور CURE — أول وأفضل تمريض منزلي ورعاية صحية آمنة في مصر والفيوم</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/aiktiaab-mabead-alwilada.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article3.webp</image:loc>
+      <image:title>اكتئاب ما بعد الولادة — الأعراض والعلاج وكيف تدعم الأم | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/alaiktiaab-walqalaq-masr.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article2.webp</image:loc>
+      <image:title>الاكتئاب والقلق في مصر: الأعراض والعلاج والدعم | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/alghaseel-alkalawi-mata-wahow.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article1.webp</image:loc>
+      <image:title>الغسيل الكلوي — ما هو ومتى يحتاجه مريض الكلى؟ | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/aljafaf-3nd-kibar-alsen.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article5.webp</image:loc>
+      <image:title>الجفاف عند كبار السن — خطر خفي أكثر مما تتصور | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/aljaltta-aldimaghiyya-arad-weliqaya.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article1.webp</image:loc>
+      <image:title>الجلطة الدماغية — الأعراض والإسعافات الأولية وطرق الوقاية | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/alqastathra-albouliyya-fil-manzil.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/catheter.png</image:loc>
+      <image:title>القسطرة البولية في المنزل: دليل المريض للأمان والمتابعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/alrabo-3nd-alatfal-reaya-manziliyya.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article5.webp</image:loc>
+      <image:title>الربو عند الأطفال — الأعراض والمحفزات والرعاية المنزلية | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/arad-alkolesterol-almurtafaa.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article6.webp</image:loc>
+      <image:title>أعراض الكوليسترول المرتفع — 8 علامات تحذيرية لا تتجاهلها | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/arad-marad-alsukkar-annoa-althani.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article2.webp</image:loc>
+      <image:title>أعراض مرض السكري النوع الثاني — متى تراجع الطبيب فوراً؟ | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/arad-qosour-alghudda-aldaraqiyya.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article2.webp</image:loc>
+      <image:title>أعراض قصور الغدة الدرقية — 12 علامة شائعة تُشير إليه | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/articles.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/images/cure-home-pulse-care.webp</image:loc>
+      <image:title>المقالات الطبية والموسوعة الصحية المنزلية | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/careers.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/images/cure-clinical-team-care.webp</image:loc>
+      <image:title>الوظائف والتدريب وانضمام الكوادر الطبية — كيور CURE | الفيوم</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/ertifaa-daght-alddam-arad-welaj.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article3.webp</image:loc>
+      <image:title>ارتفاع ضغط الدم: الأعراض والعلاج والوقاية 2026 | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/faq.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/images/CURE-premium-launch-hero.png</image:loc>
+      <image:title>الأسئلة الشائعة حول التمريض المنزلي 2026 | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/gheyar-aljorouh-fil-manzil.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/wound_care.png</image:loc>
+      <image:title>غيار الجروح في المنزل: دليل المريض للأمان والمتابعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/hishasha-alizaam-weliqaya.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article4.webp</image:loc>
+      <image:title>هشاشة العظام — من المصاب بها وكيف تمنعها قبل الكسر؟ | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/ilaj-alanemia-asbab-welaj.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article3.webp</image:loc>
+      <image:title>علاج الأنيميا — الأسباب والأعراض والحلول الطبيعية والطبية | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/iltial-alkalya-alsukari-oqaya.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article1.webp</image:loc>
+      <image:title>اعتلال الكلى السكري — كيف تحمي كليتيك من السكر؟ | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/iltihab-almafasil-alroumatoidee.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article4.webp</image:loc>
+      <image:title>التهاب المفاصل الروماتويدي — كيف تعيش بجودة رغم الألم؟ | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/inqas-alwazn-bil-sahha-toroq-mjraaba.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article3.webp</image:loc>
+      <image:title>إنقاص الوزن بشكل صحي — 10 طرق مجربة علمياً للمصريين | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/mahloul-hadid-waridee-fil-manzil.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/iron_infusion.png</image:loc>
+      <image:title>الحديد الوريدي في المنزل: الاستعداد والأمان | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/motabaaat-marid-alsukkar-fil-manzil.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article2.webp</image:loc>
+      <image:title>كيف تتابع مريض السكري في المنزل — دليل الأسرة الكامل | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/naks-alhadid-3nd-alnisaa.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article6.webp</image:loc>
+      <image:title>نقص الحديد عند المرأة — لماذا أنتِ الأكثر عرضة؟ | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/naks-vitameen-d-arad-welaj.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article6.webp</image:loc>
+      <image:title>فيتامين د والنقص — أعراضه وأسبابه وأفضل طرق العلاج | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/pricing.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/images/CURE-premium-launch-hero.png</image:loc>
+      <image:title>جدول أسعار التمريض المنزلي 2026 — شفافية تامة 100% | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/privacy.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/images/cure-home-pulse-care.webp</image:loc>
+      <image:title>سياسة الخصوصية وحماية البيانات | منصة CURE للتمريض المنزلي</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/reayat-kibar-alsen-fil-manzil.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article5.webp</image:loc>
+      <image:title>رعاية كبار السن في المنزل — دليل الأسرة الشامل 2025 | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/tamreed-manzili-ebshaway.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article1.webp</image:loc>
+      <image:title>تمريض منزلي في إبشواي — ممرضون معتمدون في أسرع وقت | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/tamreed-manzili-fayoum.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_07_Care_Has_an_Address.webp</image:loc>
+      <image:title>تمريض منزلي في الفيوم — ممرضون مرخصون 24 ساعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/tamreed-manzili-senouris.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article2.webp</image:loc>
+      <image:title>تمريض منزلي في سنورس — ممرض معتمد في أسرع وقت | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/taqweyat-almunaaah-turuq-ilmiyya.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/img/articles/article6.webp</image:loc>
+      <image:title>تقوية المناعة — 12 طريقة علمية مجربة في 2025 | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/tarkib-kanyoula-fil-manzil.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/cannula.png</image:loc>
+      <image:title>تركيب الكانيولا في المنزل: دليل المريض للأمان والمتابعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/terms.html</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/images/cure-home-pulse-care.webp</image:loc>
+      <image:title>شروط الاستخدام والأحكام العامة | منصة كيور CURE للتمريض المنزلي</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/tamreed-manzili.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.9</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Smart%20Healthcare%2C%20Closer%20to%20Home.webp</image:loc>
+      <image:title>تمريض منزلي في مصر — الدليل الشامل 2026 | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/emergency.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.9</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_01_The_First_Question_v3.webp</image:loc>
+      <image:title>ممرض طوارئ منزلي 24 ساعة في مصر | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/tamreed-manzili-cairo.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.9</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_07_Care_Has_an_Address.webp</image:loc>
+      <image:title>تمريض منزلي في القاهرة — ممرضون مرخصون 24 ساعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/tamreed-manzili-giza.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.9</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_07_Care_Has_an_Address.webp</image:loc>
+      <image:title>تمريض منزلي في الجيزة — ممرضون مرخصون 24 ساعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/tamreed-manzili-sheikh-zayed.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.9</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_07_Care_Has_an_Address.webp</image:loc>
+      <image:title>تمريض منزلي في الشيخ زايد — ممرضون مرخصون 24 ساعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/tamreed-manzili-6-october.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.9</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_07_Care_Has_an_Address.webp</image:loc>
+      <image:title>تمريض منزلي في 6 أكتوبر — ممرضون مرخصون 24 ساعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/tamreed-manzili-new-cairo.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.9</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_07_Care_Has_an_Address.webp</image:loc>
+      <image:title>تمريض منزلي في القاهرة الجديدة والتجمع 24 ساعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/tamreed-manzili-madinaty.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.9</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Kiur%20Home%20Care%20Entrance%20Poster.webp</image:loc>
+      <image:title>تمريض منزلي في كمبوند مدينتي (القاهرة الجديدة) | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/tamreed-manzili-rehab.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.9</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Kiur%20Home%20Care%20Entrance%20Poster.webp</image:loc>
+      <image:title>تمريض منزلي في كمبوند الرحاب (القاهرة الجديدة) | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/tamreed-manzili-beverly-hills.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.9</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Kiur%20Home%20Care%20Entrance%20Poster.webp</image:loc>
+      <image:title>تمريض منزلي في كمبوند بيفرلي هيلز (الشيخ زايد) | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/tamreed-manzili-palm-hills-october.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.9</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Kiur%20Home%20Care%20Entrance%20Poster.webp</image:loc>
+      <image:title>تمريض منزلي في كمبوند بالم هيلز أكتوبر (6 أكتوبر) | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/tamreed-manzili-mivida.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.9</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Kiur%20Home%20Care%20Entrance%20Poster.webp</image:loc>
+      <image:title>تمريض منزلي في كمبوند ميفيدا (التجمع الخامس) | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/tamreed-manzili-allegria.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.9</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Kiur%20Home%20Care%20Entrance%20Poster.webp</image:loc>
+      <image:title>تمريض منزلي في كمبوند أليجريا (الشيخ زايد) | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-booking-home-nurse.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/%D8%A7%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%D9%83%20%D9%85%D8%B9%20%D9%83%D9%8A%D9%88%D8%B1.webp</image:loc>
+      <image:title>كيف تحجز ممرضاً منزلياً في مصر خلال 3 دقائق؟ | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-home-nursing-prices-2026.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/%D8%B4%D9%81%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9.webp</image:loc>
+      <image:title>أسعار التمريض المنزلي في مصر 2026: ماذا تدفع ولماذا؟ | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-care-has-an-address.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_07_Care_Has_an_Address.webp</image:loc>
+      <image:title>خريطة تغطية كيور في المحافظات والكمبوندات | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-digital-medical-file.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Your%20Medical%20File%20in%20One%20Place.webp</image:loc>
+      <image:title>الملف الطبي الرقمي لمتابعة الأمراض المزمنة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-pill-organiser-elderly.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Purple%20Pill%20Organiser%20Reminder.webp</image:loc>
+      <image:title>تنظيم أدوية كبار السن في المنزل: دليل الأسرة لتجنب الأخطاء | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-nurse-kit-at-door.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Purple%20Care%20Kit%20at%20Your%20Door.webp</image:loc>
+      <image:title>ماذا يحمل ممرض كيور في حقيبته الطبية عند زيارة منزلك؟ | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-nurse-verification-eeat.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_04_Professional_Care_v2.webp</image:loc>
+      <image:title>كيف نختار ونتحقق من ممرضي كيور قبل دخولهم منزلك؟ | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-family-health-app.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Family%20Health%2C%20All%20in%20One%20Place.webp</image:loc>
+      <image:title>إدارة صحة الأسرة كلها من مكان واحد عبر تطبيق كيور | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-cure-quality-medal.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Arabic%20Cure%20Medal%20Poster.webp</image:loc>
+      <image:title>ليه كيور مش مجرد مكتب تمريض؟ سر شارة الجودة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-caring-app-experience.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Caring%20Doctor%20App%20Promotional%20Poster.webp</image:loc>
+      <image:title>هل تطبيقات التمريض المنزلي آمنة؟ تجربة كيور | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-meet-cure-egypt.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_02_Meet_CURE.webp</image:loc>
+      <image:title>ما هي منصة كيور (CURE) للتمريض المنزلي في مصر؟ | كيور</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-human-side-home-care.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_03_The_Human_Side_v2.webp</image:loc>
+      <image:title>الجانب الإنساني في التمريض المنزلي وسرعة التعافي | كيور</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-no-haggling-healthcare.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_05_Transparent_Pricing.webp</image:loc>
+      <image:title>كيف قضت كيور على المساومة في أسعار التمريض؟ | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-trust-is-designed.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_10_Trust_Is_Designed.webp</image:loc>
+      <image:title>5 تفاصيل في كيور تطمنك قبل دخول الممرض بيتك | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-human-connection-elderly.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_11_Human_Connection.webp</image:loc>
+      <image:title>التواصل الإنساني وأثره في رعاية كبار السن | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-simple-health-tech.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_12_Technology_Made_Simple.webp</image:loc>
+      <image:title>احجز ممرضاً لوالدك في ثوانٍ عبر التطبيق أو واتساب | كيور</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-calm-recovery-at-home.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Cushioned%20Calm%20in%20Purple%20Light.webp</image:loc>
+      <image:title>لماذا يختار المرضى التعافي في البيت بدل المستشفى؟ | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-nursing-careers-cure.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Find%20Your%20Nearest%20Opportunity-2.webp</image:loc>
+      <image:title>وظائف التمريض المنزلي للممرضين المرخصين | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-level-up-healthcare.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Level%20Up%20Your%20Healthcare%20Journey.webp</image:loc>
+      <image:title>6 عادات رعاية منزلية توفر تكاليف الطوارئ | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-smart-medicine-reminder.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Purple%203D%20Medicine%20Reminder%20App%20Promo.webp</image:loc>
+      <image:title>ميزة تذكير الدواء الذكي لمرضى الضغط والسكر | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-why-download-cure-app.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Purple%20Cure%20Health%20App%20Advertisement.webp</image:loc>
+      <image:title>لماذا يجب وجود تطبيق كيور على موبايل كل بيت؟ | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-compare-hospital-vs-home-cost.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Transparent%20Service%20Pricing%20Poster.webp</image:loc>
+      <image:title>تكلفة المستشفى مقابل التمريض المنزلي بالأرقام | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-health-in-your-pocket.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Your%20health%20in%20your%20pocket.webp</image:loc>
+      <image:title>صحتك في جيبك: متابعة السكر والضغط من موبايلك | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-portable-medical-history.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Your%20Medical%20File%2C%20Always%20With%20You.webp</image:loc>
+      <image:title>ملفك الطبي المحمول: كيف ينقذك في الطوارئ؟ | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-ask-cure-easily.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%A8%D8%B3%D9%87%D9%88%D9%84%D8%A9%20%D9%85%D8%B9%20%D9%83%D9%8A%D9%88%D8%B1.webp</image:loc>
+      <image:title>استفسر بسهولة مع فريق كيور قبل حجز أي خدمة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-know-your-health-journey.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/%D8%A7%D8%B9%D8%B1%D9%81%20%D8%B5%D8%AD%D8%AA%D9%83%20%D8%A3%D9%83%D8%AB%D8%B1_%20%D8%B1%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D8%B9%D8%A7%D9%81%D9%8A%D8%A9.webp</image:loc>
+      <image:title>الفحوصات المنزلية الدورية لكشف الأمراض مبكراً | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-easy-home-care-booking.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/%D8%AD%D8%AC%D8%B2%20%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9%20%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9%20%D8%A8%D8%B3%D9%87%D9%88%D9%84%D8%A9.webp</image:loc>
+      <image:title>حجز الرعاية المنزلية في الكمبوندات والمدن الجديدة | كيور</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-trust-has-a-signature.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/%D9%83%D9%8A%D9%88%D8%B1_%20%D8%A7%D9%84%D8%AB%D9%82%D8%A9%20%D9%84%D9%8A%D9%87%D8%A7%20%D8%A8%D8%B5%D9%85%D8%A9.webp</image:loc>
+      <image:title>كيور.. الثقة ليها بصمة في التمريض المنزلي | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/article-all-appointments-one-place.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%D9%83%20%D9%81%D9%8A%20%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D8%AD%D8%AF-1.webp</image:loc>
+      <image:title>مواعيدك التمريضية والطبية في مكان واحد | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-guides.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/wound_care.png</image:loc>
+      <image:title>أدلة خدمات الرعاية المنزلية: ٢٢ دليلًا للمريض والأسرة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-injection-at-home.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/injection.png</image:loc>
+      <image:title>إعطاء الحقن في المنزل: دليل المريض للأمان والمتابعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-subcutaneous-injection.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/subcutaneous_injection.png</image:loc>
+      <image:title>الحقن تحت الجلد في المنزل: دليل المريض للأمان والمتابعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-iv-infusion.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/iv_infusion.png</image:loc>
+      <image:title>المحاليل الوريدية في المنزل: دليل المريض للأمان والمتابعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-nasogastric-tube.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/ng_tube.png</image:loc>
+      <image:title>أنبوب التغذية الأنفي «الرايل» بالمنزل | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-respiratory-suction.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/respiratory_suction.png</image:loc>
+      <image:title>شفط البلغم والإفرازات في المنزل بأمان | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-diabetic-foot-care.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/diabetic_foot.png</image:loc>
+      <image:title>غيار القدم السكري ومتابعتها: دليل المريض للأمان والمتابعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-blood-pressure.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/blood_pressure.png</image:loc>
+      <image:title>قياس ضغط الدم في المنزل: دليل المريض للأمان والمتابعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-blood-glucose.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/blood_glucose.png</image:loc>
+      <image:title>قياس سكر الدم في المنزل: دليل المريض للأمان والمتابعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-vital-signs.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/vitals_check.png</image:loc>
+      <image:title>قياس العلامات الحيوية في المنزل: دليل المريض | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-home-lab-sampling.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/lab_sampling.png</image:loc>
+      <image:title>سحب عينات التحاليل من المنزل: دليل المريض للأمان والمتابعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-home-ecg.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/ecg_home.png</image:loc>
+      <image:title>رسم القلب في المنزل: دليل المريض للأمان والمتابعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-home-echocardiogram.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/echo_cardiogram.png</image:loc>
+      <image:title>إيكو القلب في المنزل: دليل المريض للأمان والمتابعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-nursing-shifts.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/shift_nursing.png</image:loc>
+      <image:title>شفت التمريض المنزلي: دليل المريض للأمان والمتابعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-advanced-home-care.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/home_icu_24h.png</image:loc>
+      <image:title>الرعاية المنزلية المكثفة: الشروط والأمان | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-home-physiotherapy.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/physiotherapy.png</image:loc>
+      <image:title>العلاج الطبيعي في المنزل: دليل المريض للأمان والمتابعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-home-doctor.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/doctor_visit.png</image:loc>
+      <image:title>كشف الطبيب في المنزل: دليل المريض للأمان والمتابعة | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-home-oxygen-concentrator.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/rent_o2_concentrator.png</image:loc>
+      <image:title>مولد الأكسجين المنزلي: الاستخدام الآمن | كيور CURE</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://cureztyx.com/service-patient-monitor.html</loc>
     <lastmod>2026-12-09</lastmod>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/icons/services/rent_patient_monitor.png</image:loc>
+      <image:title>مونيتور مراقبة المريض في المنزل: دليل الأمان | كيور CURE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/article-north-coast-home-care.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/%D9%83%D9%8A%D9%88%D8%B1_%20%D8%B1%D8%B9%D8%A7%D9%8A%D8%AA%D9%83%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B3%D8%A7%D8%AD%D9%84.webp</image:loc>
+      <image:title>رعايتك الصحية على الساحل وفي السفر مع كيور | كيور CURE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/about.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/images/cure-home-pulse-care.webp</image:loc>
+      <image:title>عن منصة كيور للتمريض المنزلي | الإنسان أولاً.. والتكنولوجيا في خدمتك</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/contact.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/images/cure-home-pulse-care.webp</image:loc>
+      <image:title>الدعم والتواصل المباشر 24 ساعة | منصة كيور CURE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/safety.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/images/cure-home-pulse-care.webp</image:loc>
+      <image:title>ميثاق ومعايير الأمان الأربعة في التمريض المنزلي | كيور CURE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/services-icons.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/images/cure-home-pulse-care.webp</image:loc>
+      <image:title>معرض أيقونات خدمات كيور CURE — Glassmorphism Edition 2026</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/jalasat-nebulizer-fil-manzil.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/images/cure-home-pulse-care.webp</image:loc>
+      <image:title>جلسات نيبولايزر واستنشاق ورعاية تنفسية بالمنزل | كيور CURE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-atsa.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/images/cure-home-pulse-care.webp</image:loc>
+      <image:title>تمريض منزلي في إطسا — ممرض معتمد وفحص شامل | كيور CURE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-tamiya.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/images/cure-home-pulse-care.webp</image:loc>
+      <image:title>تمريض منزلي في طامية — ممرض معتمد حتى باب بيتك | كيور CURE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-youssef-elseddik.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/images/cure-home-pulse-care.webp</image:loc>
+      <image:title>تمريض منزلي في يوسف الصديق وقارون — رعاية فورية | كيور CURE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-nasr-city.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_07_Care_Has_an_Address.webp</image:loc>
+      <image:title>تمريض منزلي في مدينة نصر — ممرضون مرخصون 24 ساعة | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-heliopolis.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_07_Care_Has_an_Address.webp</image:loc>
+      <image:title>تمريض منزلي في مصر الجديدة — ممرضون مرخصون 24 ساعة | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-maadi.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_07_Care_Has_an_Address.webp</image:loc>
+      <image:title>تمريض منزلي في المعادي — ممرضون مرخصون 24 ساعة | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-dokki-mohandessin.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_07_Care_Has_an_Address.webp</image:loc>
+      <image:title>تمريض منزلي في الدقي والمهندسين — ممرضون مرخصون 24 ساعة | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-hadayek-ahram.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_07_Care_Has_an_Address.webp</image:loc>
+      <image:title>تمريض منزلي في حدائق الأهرام والهرم — ممرضون مرخصون 24 ساعة | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-fifth-settlement.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_07_Care_Has_an_Address.webp</image:loc>
+      <image:title>تمريض منزلي في التجمع الخامس — ممرضون مرخصون 24 ساعة | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-hadayek-october.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_07_Care_Has_an_Address.webp</image:loc>
+      <image:title>تمريض منزلي في حدائق أكتوبر — ممرضون مرخصون 24 ساعة | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-motamayez-october.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_07_Care_Has_an_Address.webp</image:loc>
+      <image:title>تمريض منزلي في الحي المتميز والحصري — ممرضون مرخصون 24 ساعة | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-fayoum-new.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_07_Care_Has_an_Address.webp</image:loc>
+      <image:title>تمريض منزلي في الفيوم الجديدة — ممرضون مرخصون 24 ساعة | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-westown.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Kiur%20Home%20Care%20Entrance%20Poster.webp</image:loc>
+      <image:title>تمريض منزلي في كمبوند ويست تاون (Westown) (الشيخ زايد) | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-casa-zayed.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Kiur%20Home%20Care%20Entrance%20Poster.webp</image:loc>
+      <image:title>تمريض منزلي في كمبوند كازا (Casa) (الشيخ زايد) | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-zayed-dunes.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Kiur%20Home%20Care%20Entrance%20Poster.webp</image:loc>
+      <image:title>تمريض منزلي في كمبوند زايد ديونز (Zayed Dunes) (الشيخ زايد) | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-hyde-park.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Kiur%20Home%20Care%20Entrance%20Poster.webp</image:loc>
+      <image:title>تمريض منزلي في كمبوند هايد بارك (Hyde Park) (التجمع الخامس) | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-katameya-heights.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Kiur%20Home%20Care%20Entrance%20Poster.webp</image:loc>
+      <image:title>تمريض منزلي في كمبوند قطامية هايتس (القاهرة الجديدة) | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-dreamland.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Kiur%20Home%20Care%20Entrance%20Poster.webp</image:loc>
+      <image:title>تمريض منزلي في كمبوند دريم لاند (Dreamland) (6 أكتوبر) | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-icity-october.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Kiur%20Home%20Care%20Entrance%20Poster.webp</image:loc>
+      <image:title>تمريض منزلي في كمبوند ماونتن فيو آي سيتي (6 أكتوبر) | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-o-west.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Kiur%20Home%20Care%20Entrance%20Poster.webp</image:loc>
+      <image:title>تمريض منزلي في كمبوند أو ويست (O West) (6 أكتوبر) | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/tamreed-manzili-badya.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Kiur%20Home%20Care%20Entrance%20Poster.webp</image:loc>
+      <image:title>تمريض منزلي في كمبوند بادية (Badya) (أكتوبر الجديدة) | كيور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/kanyoula-sheikh-zayed.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Purple%20Care%20Kit%20at%20Your%20Door.webp</image:loc>
+      <image:title>تركيب كانيولا ومحاليل في المنزل في الشيخ زايد | كيور CURE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/kanyoula-6-october.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Purple%20Care%20Kit%20at%20Your%20Door.webp</image:loc>
+      <image:title>تركيب كانيولا ومحاليل في المنزل في 6 أكتوبر | كيور CURE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/kanyoula-new-cairo.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Purple%20Care%20Kit%20at%20Your%20Door.webp</image:loc>
+      <image:title>تركيب كانيولا ومحاليل في المنزل في القاهرة الجديدة والتجمع | كيور C</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/kanyoula-cairo.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/Purple%20Care%20Kit%20at%20Your%20Door.webp</image:loc>
+      <image:title>تركيب كانيولا ومحاليل في المنزل في القاهرة | كيور CURE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/gheyar-jorouh-sheikh-zayed.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_04_Professional_Care_v2.webp</image:loc>
+      <image:title>غيار جروح وقدم سكري في المنزل في الشيخ زايد | كيور CURE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/gheyar-jorouh-6-october.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_04_Professional_Care_v2.webp</image:loc>
+      <image:title>غيار جروح وقدم سكري في المنزل في 6 أكتوبر | كيور CURE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/gheyar-jorouh-new-cairo.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_04_Professional_Care_v2.webp</image:loc>
+      <image:title>غيار جروح وقدم سكري في المنزل في القاهرة الجديدة والتجمع | كيور CUR</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/gheyar-jorouh-fayoum.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_04_Professional_Care_v2.webp</image:loc>
+      <image:title>غيار جروح وقدم سكري في المنزل في الفيوم | كيور CURE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/reayat-moseneen-sheikh-zayed.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_11_Human_Connection.webp</image:loc>
+      <image:title>رعاية كبار السن في المنزل في الشيخ زايد | كيور CURE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/reayat-moseneen-6-october.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_11_Human_Connection.webp</image:loc>
+      <image:title>رعاية كبار السن في المنزل في 6 أكتوبر | كيور CURE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/reayat-moseneen-new-cairo.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_11_Human_Connection.webp</image:loc>
+      <image:title>رعاية كبار السن في المنزل في القاهرة الجديدة والتجمع | كيور CURE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cureztyx.com/reayat-moseneen-cairo.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  
+    <image:image>
+      <image:loc>https://cureztyx.com/assets/png/CURE_Design_11_Human_Connection.webp</image:loc>
+      <image:title>رعاية كبار السن في المنزل في القاهرة | كيور CURE</image:title>
+    </image:image>
   </url>
 </urlset>

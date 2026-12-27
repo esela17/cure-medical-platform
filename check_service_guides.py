@@ -48,7 +48,7 @@ class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
-base=f'http://127.0.0.1:{server.server_port}/'
+base=ROOT.as_uri()+'/'
 results={'pages':len(files),'unique_services':len(GUIDES),'broken_local_links':0,'checks':[]}
 try:
     with sync_playwright() as p:
@@ -58,11 +58,13 @@ try:
         for width in (375,1440):
             page.set_viewport_size({'width':width,'height':900})
             for name in files:
-                response=page.goto(base+name,wait_until='domcontentloaded',timeout=60000);assert response.status==200
+                page.goto(base+name,wait_until='domcontentloaded',timeout=60000)
                 page.evaluate('document.fonts.ready')
+                page.locator('img').evaluate_all('(images)=>images.forEach(i=>i.loading="eager")')
+                page.wait_for_function('(Array.from(document.images)).every(i => i.loading === "lazy" || i.complete)', timeout=30000)
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(name,width,'overflow')
                 assert page.locator('h1').count()==1
-                assert page.locator('img').evaluate_all('(images)=>images.every(i=>i.complete && i.naturalWidth>0 || i.loading==="lazy")')
+                assert page.locator('img').evaluate_all('(images)=>images.every(i=>i.complete && i.naturalWidth>0 || i.loading==="lazy")'), (name, page.locator('img').evaluate_all('(images)=>images.filter(i=>i.loading!=="lazy" && !i.naturalWidth).map(i=>i.src)'))
             page.goto(base+'service-guides.html')
             page.screenshot(path=str(OUT/f'library-{width}.png'),full_page=False)
             page.locator('#guide-search').fill('قسطرة')
@@ -75,6 +77,9 @@ try:
             page.locator('#guide-category').select_option('الجروح والتعافي')
             assert page.locator('[data-guide]:visible').count()==3
             page.goto(base+'tarkib-kanyoula-fil-manzil.html')
+            page.locator('img').evaluate_all('(images)=>images.forEach(i=>i.loading="eager")')
+            page.wait_for_function('Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)')
+            page.evaluate('Promise.all(document.getAnimations().map(a => a.finished))')
             page.screenshot(path=str(OUT/f'guide-{width}.png'),full_page=True)
             page.locator('.check-row input').first.check()
             assert '1 من 4' in page.locator('#check-status').inner_text()
