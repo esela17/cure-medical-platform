@@ -1,12 +1,12 @@
 /* ═══════════════════════════════════════════════════════════════
-   CURE — Provider Onboarding Engine (Uber-style Quick Cards)
-   6 Dynamic Applicant Stages + Hidden Stage 7 Intelligence Scoring
-   Dual Persistence: Google Apps Script (3 Sheets) + Local .xlsx
+   CURE — Provider Onboarding Engine (7-Section Clinical Onboarding)
+   Matches full 7-section Nurse Onboarding spec + Caregiver track
+   Dual Persistence: Google Apps Script (Google Sheets) + .xlsx
    ═══════════════════════════════════════════════════════════════ */
 (() => {
   'use strict';
 
-  const DRAFT_KEY = 'cure_provider_draft_v1';
+  const DRAFT_KEY = 'cure_provider_draft_v2';
   const SUBMISSIONS_KEY = 'cure_provider_submissions_v1';
 
   const EGYPT_GOVS = [
@@ -31,6 +31,13 @@
       label: 'ممرض / ممرضة – خبرة سنتين إلى أقل من 4 سنوات',
       sub: 'يتطلب مؤهل تمريض ومراجعة قيد/ترخيص ومستندات الهوية',
       icon: 'fa-stethoscope'
+    },
+    {
+      value: 'nurse_junior',
+      track: 'nurse',
+      label: 'ممرض / ممرضة – حديث التخرج أو خبرة أقل من سنتين',
+      sub: 'يتطلب شهادة التخرج، الامتياز، الترخيص، وكارنيه النقابة',
+      icon: 'fa-user-doctor'
     },
     {
       value: 'caregiver_elderly',
@@ -59,258 +66,390 @@
   ];
 
   const STAGES_META = {
-    '01': { chip: '01 · Identity', short: 'البيانات الشخصية' },
-    '02': { chip: '02 · Provider Type', short: 'التصنيف' },
-    '03': { chip: '03 · Qualifications', short: 'المؤهلات والخبرة' },
-    '04': { chip: '04 · Availability', short: 'التوفر والتغطية' },
-    '05': { chip: '05 · Readiness', short: 'الجاهزية المهنية' },
-    '06': { chip: '06 · Caregiver Profile', short: 'ملف المرافق' },
+    '01': { chip: 'القسم 1 · المعلومات الشخصية', short: 'المعلومات الشخصية' },
+    '02': { chip: 'القسم 2 · المؤهل والأوراق القانونية', short: 'المؤهل والأوراق' },
+    '03': { chip: 'القسم 3 · الخبرة المهنية', short: 'الخبرة المهنية' },
+    '04': { chip: 'القسم 4 · التمريض المنزلي', short: 'التمريض المنزلي' },
+    '05': { chip: 'القسم 5 · التوافر ومناطق الخدمة', short: 'التوافر والمناطق' },
+    '06': { chip: 'القسم 6 · التقييم والموثوقية', short: 'التقييم والموثوقية' },
+    '07': { chip: 'القسم 7 · الانضمام إلى CURE', short: 'الانضمام لـ CURE' },
+    'CG': { chip: 'ملف المرافق (غير طبي)', short: 'ملف المرافق' },
   };
 
-  // Helper: check track
-  function getProviderMeta(answers) {
-    return PROVIDER_TYPES.find(t => t.value === answers.provider_type) || null;
+  function getProviderMeta(a) {
+    return PROVIDER_TYPES.find(t => t.value === a.provider_type) || null;
   }
-  function isNurse(answers) {
-    return getProviderMeta(answers)?.track === 'nurse';
+  function isNurse(a) {
+    return !a.provider_type || getProviderMeta(a)?.track === 'nurse';
   }
-  function isCaregiver(answers) {
-    return getProviderMeta(answers)?.track === 'caregiver';
+  function isCaregiver(a) {
+    return getProviderMeta(a)?.track === 'caregiver';
   }
-  function caregiverSub(answers) {
-    return getProviderMeta(answers)?.subType || null;
+  function caregiverSub(a) {
+    return getProviderMeta(a)?.subType || null;
   }
 
-  // Dynamic Question Bank (Quick Cards)
   const ALL_QUESTIONS = [
-    // ── Stage 01: Identity ──
+    // ── القسم الأول: المعلومات الشخصية (Personal Information) ──
+    {
+      id: 'provider_type',
+      stage: '01',
+      type: 'single',
+      title: 'اختر التخصص / المسار الذي تتقدم له',
+      hint: 'يتكيف النموذج تلقائياً حسب مسارك الطبي أو التمريضي.',
+      required: true,
+      autoAdvance: true,
+      options: PROVIDER_TYPES
+    },
     {
       id: 'identity_basics',
       stage: '01',
       type: 'group',
-      title: 'خلينا نبدأ بالبيانات الأساسية كما في البطاقة',
-      hint: 'نستخدم هذه البيانات للتحقق من الهوية والتواصل السريع معك.',
+      title: 'المعلومات الشخصية الأساسية',
+      hint: 'أدخل الاسم والسن والنوع كما في بطاقة الرقم القومي.',
       fields: [
-        { key: 'full_name', label: 'الاسم بالكامل كما هو في البطاقة', type: 'text', placeholder: 'مثال: محمد أحمد علي حسن', required: true, minLen: 6 },
-        { key: 'phone_primary', label: 'رقم الهاتف الأساسي (واتساب مفضّل)', type: 'tel', placeholder: '01XXXXXXXXX', required: true, pattern: /^(\+?2)?01[0125]\d{8}$/, patternMsg: 'من فضلك أدخل رقم موبايل مصري صحيح (11 رقم).' },
-        { key: 'phone_emergency', label: 'رقم هاتف بديل للطوارئ', type: 'tel', placeholder: '01XXXXXXXXX', required: false, optionalLabel: '(اختياري)', pattern: /^(\+?2)?01[0125]\d{8}$/, patternMsg: 'رقم الطوارئ غير صحيح، اتركه فارغاً أو أدخل رقماً مصرياً صحيحاً.' },
-      ]
-    },
-    {
-      id: 'identity_demo',
-      stage: '01',
-      type: 'group',
-      title: 'تاريخ الميلاد والنوع',
-      hint: 'تُستخدم لمطابقة تفضيلات المرضى (ممرض / ممرضة) ومتطلبات السلامة.',
-      fields: [
-        { key: 'dob', label: 'تاريخ الميلاد', type: 'date', required: true },
+        { key: 'full_name', label: 'الاسم بالكامل', type: 'text', placeholder: 'الاسم رباعي كما في البطاقة', required: true, minLen: 5 },
+        { key: 'age', label: 'السن', type: 'number', placeholder: 'مثال: 26', required: true },
         {
           key: 'gender',
           label: 'النوع',
           type: 'radio_cards',
           required: true,
           options: [
-            { value: 'male', label: 'ذكر', icon: 'fa-mars' },
-            { value: 'female', label: 'أنثى', icon: 'fa-venus' }
+            { value: 'ذكر', label: 'ذكر', icon: 'fa-mars' },
+            { value: 'أنثى', label: 'أنثى', icon: 'fa-venus' }
           ]
         }
+      ]
+    },
+    {
+      id: 'identity_phones',
+      stage: '01',
+      type: 'group',
+      title: 'أرقام التواصل',
+      fields: [
+        { key: 'phone_primary', label: 'رقم الهاتف الأساسي', type: 'tel', placeholder: '01XXXXXXXXX', required: true, pattern: /^(\+?2)?01[0125]\d{8}$/, patternMsg: 'من فضلك أدخل رقم موبايل مصري صحيح (11 رقم).' },
+        { key: 'phone_whatsapp', label: 'رقم واتساب', type: 'tel', placeholder: '01XXXXXXXXX', required: true, pattern: /^(\+?2)?01[0125]\d{8}$/, patternMsg: 'من فضلك أدخل رقم واتساب مصري صحيح (11 رقم).' }
       ]
     },
     {
       id: 'identity_address',
       stage: '01',
       type: 'group',
-      title: 'عنوان السكن الأساسي',
-      hint: 'نعتمد على موقعك لحساب أقرب الطلبات إليك تلقائياً مثل نظام Uber.',
+      title: 'العنوان الحالي بالتفصيل والمواصلات',
       fields: [
         { key: 'governorate', label: 'المحافظة', type: 'select', required: true, options: EGYPT_GOVS },
-        { key: 'city_center', label: 'المدينة أو المركز', type: 'text', placeholder: 'مثال: سنورس / الشيخ زايد / التجمع الخامس', required: true },
-        { key: 'district', label: 'المنطقة أو الحي', type: 'text', placeholder: 'مثال: المسلة / الحي المتميز', required: true },
-        { key: 'address_detail', label: 'العنوان بالتفصيل', type: 'text', placeholder: 'الشارع، رقم العمارة، علامة مميزة', required: true }
+        { key: 'city_center', label: 'المدينة / المركز', type: 'text', placeholder: 'مثال: 6 أكتوبر / الشيخ زايد / الفيوم / مدينة نصر', required: true },
+        { key: 'district', label: 'المنطقة / الحي', type: 'text', placeholder: 'مثال: الحي المتميز / الحادقة / التجمع الخامس', required: true },
+        { key: 'address_detail', label: 'العنوان الحالي بالتفصيل', type: 'text', placeholder: 'الشارع، رقم العمارة، الدور، علامة مميزة', required: true },
+        {
+          key: 'has_transport',
+          label: 'هل لديك وسيلة مواصلات خاصة؟',
+          type: 'radio_cards',
+          required: true,
+          options: [
+            { value: 'سيارة', label: 'سيارة.' },
+            { value: 'دراجة نارية', label: 'دراجة نارية.' },
+            { value: 'المواصلات العامة', label: 'لا، أعتمد على المواصلات العامة.' },
+            { value: 'أخرى', label: 'أخرى.' }
+          ]
+        }
       ]
     },
     {
       id: 'home_location',
       stage: '01',
       type: 'map',
-      title: 'حدد موقع السكن على الخريطة',
-      hint: 'اضغط على الخريطة أو استخدم GPS لتثبيت موقعك بدقة لتقليل زمن الوصول للعملاء.',
+      title: 'تحديد موقعك على الخريطة (اختياري)',
+      hint: 'يساعدنا على ترشيح أقرب الطلبات إليك وتقليل زمن الوصول.',
       required: false
     },
-
-    // ── Stage 02: Provider Type ──
     {
-      id: 'provider_type',
-      stage: '02',
-      type: 'single',
-      title: 'ما نوع الخدمة التي ترغب في تقديمها؟',
-      hint: 'تتغير الأسئلة التالية تلقائياً حسب اختيارك، ولن نسألك عن أشياء غير مرتبطة بدورك.',
-      required: true,
-      autoAdvance: true,
-      options: PROVIDER_TYPES
-    },
-
-    // ── Stage 03: Qualifications (Nurses ONLY) ──
-    {
-      id: 'education_degree',
-      stage: '03',
-      when: isNurse,
-      type: 'single',
-      title: 'ما مؤهلك الدراسي في مجال التمريض؟',
-      required: true,
-      autoAdvance: true,
-      options: [
-        { value: 'bsc_nursing', label: 'بكالوريوس تمريض', icon: 'fa-graduation-cap' },
-        { value: 'technical_institute', label: 'معهد فني تمريض', icon: 'fa-building-columns' },
-        { value: 'nursing_diploma', label: 'دبلوم تمريض', icon: 'fa-certificate' },
-        { value: 'other', label: 'مؤهل آخر', icon: 'fa-file-lines' }
+      id: 'personal_docs',
+      stage: '01',
+      type: 'uploads',
+      title: 'المستندات الشخصية (الصورة الشخصية والبطاقة)',
+      hint: 'تُحفظ المستندات بشكل آمن ومشفر للتحقق من الهوية فقط.',
+      uploads: [
+        { key: 'doc_personal_photo', label: 'إرفاق صورة شخصية حديثة', sub: 'صورة واضحة للوجه (حتى 5MB)', icon: 'fa-camera' },
+        { key: 'doc_national_id_front', label: 'إرفاق صورة بطاقة الرقم القومي (الأمام)', sub: 'صورة واضحة أو PDF (حتى 5MB)', icon: 'fa-id-card' },
+        { key: 'doc_national_id_back', label: 'إرفاق صورة بطاقة الرقم القومي (الخلف)', sub: 'صورة واضحة أو PDF (حتى 5MB)', icon: 'fa-id-card' }
       ]
     },
+
+    // ── القسم الثاني: المؤهل والأوراق القانونية (Education & Legal Documents) ──
     {
-      id: 'syndicate_and_license',
-      stage: '03',
+      id: 'education_and_legal',
+      stage: '02',
       when: isNurse,
       type: 'group',
-      title: 'القيد النقابي وترخيص مزاولة المهنة',
-      hint: 'معلومات أساسية للتحقق السريري وتحديد جاهزية التفعيل.',
+      title: 'المؤهل الدراسي والتراخيص القانونية',
       fields: [
         {
-          key: 'syndicate_member',
-          label: 'هل أنت مقيد بنقابة التمريض؟',
+          key: 'education_degree',
+          label: 'المؤهل الدراسي',
           type: 'radio_cards',
           required: true,
           options: [
-            { value: 'yes', label: 'نعم', icon: 'fa-circle-check' },
-            { value: 'no', label: 'لا', icon: 'fa-circle-xmark' }
+            { value: 'بكالوريوس تمريض', label: 'بكالوريوس تمريض' },
+            { value: 'معهد فني تمريض', label: 'معهد فني تمريض' },
+            { value: 'دبلوم تمريض', label: 'دبلوم تمريض' },
+            { value: 'أخرى', label: 'أخرى' }
           ]
         },
         {
           key: 'license_status',
-          label: 'هل تمتلك ترخيص مزاولة مهنة سارياً؟',
+          label: 'ترخيص مزاولة مهنة التمريض من وزارة الصحة',
           type: 'radio_cards',
           required: true,
           options: [
-            { value: 'valid', label: 'نعم — سارٍ', icon: 'fa-shield-check' },
-            { value: 'needs_renewal', label: 'يحتاج تجديد', icon: 'fa-rotate' },
-            { value: 'no', label: 'لا', icon: 'fa-circle-xmark' }
+            { value: 'سارٍ', label: 'سارٍ وموجود' },
+            { value: 'يحتاج تجديد', label: 'يحتاج تجديد' },
+            { value: 'غير متوفر', label: 'غير متوفر' }
+          ]
+        },
+        {
+          key: 'syndicate_member',
+          label: 'كارنيه نقابة التمريض',
+          type: 'radio_cards',
+          required: true,
+          options: [
+            { value: 'نعم', label: 'نعم، مقيد ومعي الكارنيه' },
+            { value: 'لا', label: 'لا' }
           ]
         }
       ]
     },
     {
-      id: 'years_experience',
-      stage: '03',
+      id: 'legal_docs_uploads',
+      stage: '02',
       when: isNurse,
-      type: 'single',
-      title: 'كم سنة خبرة عملية فعلية لديك؟',
-      hint: 'نعتمد على سنوات الخبرة الفعلية وليس مجرد تصنيف الفئة.',
-      required: true,
-      autoAdvance: true,
-      options: [
-        { value: 'lt_1', label: 'أقل من سنة' },
-        { value: '1_2', label: '1–2 سنة' },
-        { value: '2_4', label: '2–4 سنوات' },
-        { value: '4_6', label: '4–6 سنوات' },
-        { value: 'gt_6', label: 'أكثر من 6 سنوات' }
-      ]
-    },
-    {
-      id: 'previous_workplaces',
-      stage: '03',
-      when: isNurse,
-      type: 'multi',
-      title: 'أين عملت سابقاً؟',
-      hint: 'يمكنك اختيار أكثر من جهة.',
-      required: true,
-      options: [
-        { value: 'gov_hospital', label: 'مستشفى حكومي' },
-        { value: 'private_hospital', label: 'مستشفى خاص' },
-        { value: 'medical_center', label: 'مركز طبي' },
-        { value: 'home_care', label: 'رعاية منزلية' },
-        { value: 'freelance', label: 'عمل حر' },
-        { value: 'other', label: 'أخرى' }
-      ]
-    },
-    {
-      id: 'currently_employed',
-      stage: '03',
-      when: isNurse,
-      type: 'single',
-      title: 'هل تعمل حالياً في جهة أخرى؟',
-      hint: 'يساعدنا ذلك في تنسيق الشفتات وأوقات التوفر بدقة.',
-      required: true,
-      autoAdvance: true,
-      options: [
-        { value: 'yes_full', label: 'نعم — دوام كامل' },
-        { value: 'yes_part', label: 'نعم — دوام جزئي / شفتات' },
-        { value: 'no', label: 'لا — متفرغ حالياً' }
-      ]
-    },
-    {
-      id: 'nurse_services',
-      stage: '03',
-      when: isNurse,
-      type: 'multi',
-      title: 'ما الخدمات التي تستطيع تقديمها بالفعل؟',
-      hint: 'اختر الخدمات التي تتقنها عملياً وبدون تردد.',
-      required: true,
-      options: [
-        { value: 'injections', label: 'الحقن' },
-        { value: 'cannula', label: 'تركيب الكانيولا' },
-        { value: 'iv_fluids', label: 'المحاليل الوريدية' },
-        { value: 'catheter', label: 'القسطرة البولية' },
-        { value: 'ng_tube', label: 'التغذية الأنبوبية' },
-        { value: 'wound_care', label: 'الغيارات والجروح' },
-        { value: 'ecg', label: 'رسم القلب ECG' },
-        { value: 'vitals', label: 'متابعة العلامات الحيوية' },
-        { value: 'post_op', label: 'رعاية ما بعد العمليات' },
-        { value: 'chronic_care', label: 'رعاية الحالات المزمنة' },
-        { value: 'other', label: 'خدمات أخرى' }
+      type: 'uploads',
+      title: 'إرفاق المؤهل والأوراق القانونية',
+      hint: 'يمكنك إرفاق الأوراق المتوفرة الآن (والفيش الجنائي يمكن تقديمه فيما بعد).',
+      uploads: [
+        { key: 'doc_degree', label: 'أصل شهادة التخرج', sub: 'صورة واضحة أو PDF', icon: 'fa-graduation-cap' },
+        { key: 'doc_internship', label: 'شهادة إتمام سنة الامتياز', sub: 'صورة واضحة أو PDF', icon: 'fa-certificate' },
+        { key: 'doc_license', label: 'ترخيص مزاولة مهنة التمريض من وزارة الصحة', sub: 'صورة واضحة أو PDF', icon: 'fa-shield-halved' },
+        { key: 'doc_syndicate', label: 'كارنيه نقابة التمريض', sub: 'صورة واضحة أو PDF', icon: 'fa-id-badge' },
+        { key: 'doc_criminal_record', label: 'فيش جنائي حديث (يمكن تقديمه فيما بعد)', sub: 'اختياري الآن — مطلوب قبل التفعيل النهائي', icon: 'fa-file-shield' }
       ]
     },
     {
       id: 'training_certs',
-      stage: '03',
+      stage: '02',
       when: isNurse,
       type: 'group',
-      title: 'هل لديك شهادات تدريب أو دورات تخصصية؟',
+      title: 'الشهادات التدريبية التخصصية',
       fields: [
         {
           key: 'has_certs',
-          label: 'وجود شهادات أو دورات (BLS / طوارئ / عناية مركزة...)',
+          label: 'هل لديك شهادات تدريب تخصصية أخرى؟',
           type: 'radio_cards',
           required: true,
           options: [
-            { value: 'yes', label: 'نعم، لديّ شهادات' },
-            { value: 'no', label: 'لا يوجد حالياً' }
+            { value: 'نعم', label: 'نعم' },
+            { value: 'لا', label: 'لا' }
           ]
         },
-        { key: 'certs_detail', label: 'اذكر أسماء الدورات باختصار', type: 'textarea', placeholder: 'مثال: BLS معتمد، دورة مكافحة عدوى، رعاية قدم سكري...', required: false, optionalLabel: '(اختياري)' }
-      ]
-    },
-    {
-      id: 'verification_docs',
-      stage: '03',
-      when: isNurse,
-      type: 'uploads',
-      title: 'مستندات التحقق والمراجعة',
-      hint: 'تُحفظ هذه المستندات بشكل منفصل وسري للجنة التحقق فقط، ولا تظهر لموظفي التشغيل.',
-      notice: 'ملاحظة أمان: رفع المستندات اختياري أثناء التسجيل السريع لتسهيل التقديم، لكنه إلزامي قبل التفعيل النهائي في شيت لجنة التحقق.',
-      uploads: [
-        { key: 'doc_degree', label: 'صورة المؤهل الدراسي', sub: 'صورة واضحة أو PDF (حتى 5MB)', icon: 'fa-graduation-cap' },
-        { key: 'doc_license', label: 'إثبات القيد النقابي أو ترخيص مزاولة المهنة', sub: 'كارنيه النقابة أو الترخيص (حتى 5MB)', icon: 'fa-id-badge' },
-        { key: 'doc_national_id', label: 'صورة بطاقة الرقم القومي', sub: 'لأغراض التحقق من الهوية فقط (حتى 5MB)', icon: 'fa-id-card' }
+        { key: 'certs_detail', label: 'إذا كانت الإجابة نعم، يرجى ذكرها بالتفصيل', type: 'textarea', placeholder: 'مثال: BLS، ALS، مكافحة عدوى، عناية مركزة، طوارئ...', required: false, optionalLabel: '(اختياري)' }
       ]
     },
 
-    // ── Stage 06: Caregiver Profile (Caregivers ONLY) ──
+    // ── القسم الثالث: الخبرة المهنية (Professional Experience) ──
+    {
+      id: 'prof_exp_basics',
+      stage: '03',
+      when: isNurse,
+      type: 'group',
+      title: 'الخبرة العملية والوضع الوظيفي الحالي',
+      fields: [
+        {
+          key: 'years_experience',
+          label: 'كم عدد سنوات خبرتك العملية في مجال التمريض؟',
+          type: 'radio_cards',
+          required: true,
+          options: [
+            { value: 'حديث التخرج', label: 'حديث التخرج.' },
+            { value: 'أقل من سنة', label: 'أقل من سنة.' },
+            { value: 'من سنة إلى 3 سنوات', label: 'من سنة إلى 3 سنوات.' },
+            { value: 'من 3 إلى 5 سنوات', label: 'من 3 إلى 5 سنوات.' },
+            { value: 'أكثر من 5 سنوات', label: 'أكثر من 5 سنوات.' }
+          ]
+        },
+        {
+          key: 'currently_employed',
+          label: 'هل تعمل حالياً في مستشفى أو مركز طبي؟',
+          type: 'radio_cards',
+          required: true,
+          options: [
+            { value: 'نعم، دوام كامل', label: 'نعم، دوام كامل.' },
+            { value: 'نعم، دوام جزئي', label: 'نعم، دوام جزئي.' },
+            { value: 'لا، متفرغ للعمل الحر', label: 'لا، متفرغ للعمل الحر.' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'worked_departments',
+      stage: '03',
+      when: isNurse,
+      type: 'multi',
+      title: 'ما الأقسام التي سبق لك العمل بها؟',
+      hint: 'يمكن اختيار أكثر من إجابة.',
+      required: true,
+      options: [
+        { value: 'ICU – العناية المركزة', label: 'ICU – العناية المركزة.' },
+        { value: 'ER – الطوارئ', label: 'ER – الطوارئ.' },
+        { value: 'NICU – عناية حديثي الولادة', label: 'NICU – عناية حديثي الولادة.' },
+        { value: 'العمليات', label: 'العمليات.' },
+        { value: 'الأقسام الداخلية', label: 'الأقسام الداخلية.' },
+        { value: 'الغسيل الكلوي', label: 'الغسيل الكلوي.' },
+        { value: 'الأطفال', label: 'الأطفال.' },
+        { value: 'الباطنة', label: 'الباطنة.' },
+        { value: 'أخرى', label: 'أخرى.' }
+      ]
+    },
+    {
+      id: 'prof_hospitals_and_certs',
+      stage: '03',
+      when: isNurse,
+      type: 'group',
+      title: 'جهات العمل السابقة وشهادات الخبرة',
+      fields: [
+        { key: 'previous_hospital_names', label: 'ما أسماء المستشفيات أو المراكز الطبية التي سبق لك العمل بها؟', type: 'textarea', placeholder: 'اكتب أسماء المستشفيات أو المراكز الطبية ومدة العمل إن أمكن...', required: true },
+        {
+          key: 'has_experience_certs',
+          label: 'هل لديك شهادات خبرة موثقة؟',
+          type: 'radio_cards',
+          required: true,
+          options: [
+            { value: 'نعم', label: 'نعم.' },
+            { value: 'لا', label: 'لا.' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'prof_docs_uploads',
+      stage: '03',
+      when: isNurse,
+      type: 'uploads',
+      title: 'إرفاق شهادات الخبرة والسيرة الذاتية (CV)',
+      hint: 'ارفق شهادات الخبرة (إن وجدت) والسيرة الذاتية بصيغة صورة أو PDF.',
+      uploads: [
+        { key: 'doc_experience_certs', label: 'إرفاق شهادات الخبرة', sub: 'صورة واضحة أو PDF', icon: 'fa-award' },
+        { key: 'doc_cv', label: 'إرفاق السيرة الذاتية (CV)', sub: 'ملف PDF أو صورة واضحة', icon: 'fa-file-lines' }
+      ]
+    },
+
+    // ── القسم الرابع: الخبرة في التمريض المنزلي (Home Healthcare Experience) ──
+    {
+      id: 'home_care_exp',
+      stage: '04',
+      when: isNurse,
+      type: 'single',
+      title: 'هل سبق لك العمل في تقديم خدمات التمريض المنزلي؟',
+      required: true,
+      autoAdvance: true,
+      options: [
+        { value: 'نعم، بشكل مستمر', label: 'نعم، بشكل مستمر.' },
+        { value: 'نعم، من حين لآخر', label: 'نعم، من حين لآخر.' },
+        { value: 'لا، ولدي استعداد', label: 'لا، ولكن لدي استعداد للعمل في هذا المجال.' }
+      ]
+    },
+    {
+      id: 'home_care_areas',
+      stage: '04',
+      when: isNurse,
+      type: 'multi',
+      title: 'في أي مناطق سبق لك تقديم خدمات التمريض المنزلي؟',
+      hint: 'يمكن اختيار أكثر من إجابة.',
+      required: true,
+      options: [
+        { value: 'مدينة 6 أكتوبر', label: 'مدينة 6 أكتوبر.' },
+        { value: 'الشيخ زايد', label: 'الشيخ زايد.' },
+        { value: 'مدينة نصر', label: 'مدينة نصر.' },
+        { value: 'الجيزة', label: 'الجيزة.' },
+        { value: 'الفيوم', label: 'الفيوم.' },
+        { value: 'القاهرة الجديدة / التجمع', label: 'القاهرة الجديدة / التجمع.' },
+        { value: 'أخرى', label: 'أخرى (أو لم يسبق لي العمل المنزلي).' }
+      ]
+    },
+    {
+      id: 'home_care_problems',
+      stage: '04',
+      when: isNurse,
+      type: 'multi',
+      title: 'ما أكثر المشاكل التي تواجهك أثناء تقديم خدمات التمريض المنزلي؟',
+      hint: 'يمكن اختيار أكثر من إجابة — تساعدنا إجابتك في تحسين تجربة الممرضين على المنصة.',
+      required: true,
+      options: [
+        { value: 'عدم مناسبة سعر الخدمة', label: 'عدم مناسبة سعر الخدمة.' },
+        { value: 'صعوبة التفاوض مع المرضى أو ذويهم', label: 'صعوبة التفاوض مع المرضى أو ذويهم.' },
+        { value: 'صعوبة الوصول إلى المرضى والحصول على طلبات', label: 'صعوبة الوصول إلى المرضى والحصول على طلبات.' },
+        { value: 'بُعد المسافة', label: 'بُعد المسافة.' },
+        { value: 'إلغاء الطلبات بعد الاتفاق', label: 'إلغاء الطلبات بعد الاتفاق.' },
+        { value: 'تأخر المريض أو ذويه في الدفع', label: 'تأخر المريض أو ذويه في الدفع.' },
+        { value: 'أخرى', label: 'أخرى.' }
+      ]
+    },
+    {
+      id: 'nurse_services',
+      stage: '04',
+      when: isNurse,
+      type: 'multi',
+      title: 'ما الخدمات التمريضية التي تستطيع تقديمها بكفاءة؟',
+      hint: 'يمكن اختيار أكثر من إجابة.',
+      required: true,
+      options: [
+        { value: 'قياس ضغط الدم والسكر والحرارة والنبض', label: 'قياس ضغط الدم والسكر والحرارة والنبض.' },
+        { value: 'تركيب المحاليل الوريدية (IV Cannulation)', label: 'تركيب المحاليل الوريدية (IV Cannulation).' },
+        { value: 'إعطاء الحقن العضلية والوريدية وتحت الجلد', label: 'إعطاء الحقن العضلية والوريدية وتحت الجلد.' },
+        { value: 'تركيب القسطرة البولية', label: 'تركيب القسطرة البولية.' },
+        { value: 'تغيير الغيارات والعناية بالجروح', label: 'تغيير الغيارات والعناية بالجروح.' },
+        { value: 'سحب عينات الدم', label: 'سحب عينات الدم.' },
+        { value: 'تركيب وإزالة الكانيولا', label: 'تركيب وإزالة الكانيولا.' },
+        { value: 'التعامل مع قرح الفراش', label: 'التعامل مع قرح الفراش.' },
+        { value: 'رعاية كبار السن', label: 'رعاية كبار السن.' },
+        { value: 'رعاية مرضى ما بعد العمليات', label: 'رعاية مرضى ما بعد العمليات.' },
+        { value: 'رعاية مرضى الأمراض المزمنة', label: 'رعاية مرضى الأمراض المزمنة.' },
+        { value: 'التعامل مع أنابيب التغذية', label: 'التعامل مع أنابيب التغذية.' },
+        { value: 'رعاية الأطفال وحديثي الولادة', label: 'رعاية الأطفال وحديثي الولادة.' },
+        { value: 'متابعة الحالات التي تحتاج إلى رعاية تمريضية مستمرة', label: 'متابعة الحالات التي تحتاج إلى رعاية تمريضية مستمرة.' },
+        { value: 'أخرى', label: 'أخرى.' }
+      ]
+    },
+    {
+      id: 'home_care_skill_and_freq',
+      stage: '04',
+      when: isNurse,
+      type: 'group',
+      title: 'مستوى الخبرة والخدمات الأكثر طلباً',
+      fields: [
+        {
+          key: 'services_skill_level',
+          label: 'ما مستوى خبرتك في الخدمات التمريضية التي اخترتها؟',
+          type: 'radio_cards',
+          required: true,
+          options: [
+            { value: 'خبرة عملية واسعة', label: 'خبرة عملية واسعة.' },
+            { value: 'خبرة متوسطة', label: 'خبرة متوسطة.' },
+            { value: 'خبرة محدودة وأحتاج إلى تدريب إضافي', label: 'خبرة محدودة وأحتاج إلى تدريب إضافي.' }
+          ]
+        },
+        { key: 'most_requested_services', label: 'ما أكثر الخدمات التمريضية التي يتم طلبها منك بشكل متكرر؟', type: 'textarea', placeholder: 'مثال: تركيب كانيولا ومحاليل، غيار جروح وقدم سكري، حقن، رعاية مسنين...', required: true }
+      ]
+    },
+
+    // ── مسار المرافق (Caregivers ONLY) ──
     {
       id: 'cg_elderly',
-      stage: '06',
+      stage: 'CG',
       when: a => isCaregiver(a) && caregiverSub(a) === 'elderly',
       type: 'group',
       title: 'ملف مرافق كبار السن (غير طبي)',
-      notice: 'تنويه مهم: وظيفة مرافق كبار السن هي وظيفة غير طبية ولا تسمح بممارسة أي إجراء طبي (مثل الحقن أو الكانيولا أو تغيير المحاليل).',
+      notice: 'تنويه مهم: وظيفة مرافق كبار السن هي وظيفة غير طبية ولا تسمح بممارسة أي إجراء طبي.',
       fields: [
         { key: 'cg_elderly_exp', label: 'هل لديك خبرة سابقة في رعاية كبار السن؟', type: 'radio_cards', required: true, options: [{ value: 'yes', label: 'نعم' }, { value: 'no', label: 'لا' }] },
         { key: 'cg_elderly_mobility_pts', label: 'هل تعاملت مع مرضى محدودي الحركة؟', type: 'radio_cards', required: true, options: [{ value: 'yes', label: 'نعم' }, { value: 'no', label: 'لا' }] },
@@ -321,7 +460,7 @@
     },
     {
       id: 'cg_child',
-      stage: '06',
+      stage: 'CG',
       when: a => isCaregiver(a) && caregiverSub(a) === 'child',
       type: 'group',
       title: 'ملف مرافق الأطفال (غير طبي)',
@@ -335,7 +474,7 @@
     },
     {
       id: 'cg_rehab',
-      stage: '06',
+      stage: 'CG',
       when: a => isCaregiver(a) && caregiverSub(a) === 'rehab',
       type: 'group',
       title: 'ملف مرافق التأهيل (غير طبي)',
@@ -349,180 +488,216 @@
       ]
     },
 
-    // ── Stage 04: Availability (Uber Operational Core) ──
+    // ── القسم الخامس: التوافر ومناطق تقديم الخدمة (Availability & Service Areas) ──
     {
-      id: 'work_mode',
-      stage: '04',
+      id: 'availability_frequency',
+      stage: '05',
       type: 'single',
-      title: 'ما نظام العمل المناسب لك؟',
+      title: 'ما مدى توافرك لاستقبال طلبات التمريض المنزلي؟',
       required: true,
       autoAdvance: true,
       options: [
-        { value: 'full_time', label: 'دوام كامل', icon: 'fa-briefcase' },
-        { value: 'part_time', label: 'دوام جزئي', icon: 'fa-clock' },
-        { value: 'on_demand', label: 'حسب الطلب (مثل Uber)', icon: 'fa-bolt' }
+        { value: 'متاح يومياً', label: 'متاح يومياً.', icon: 'fa-calendar-check' },
+        { value: 'متاح في أيام محددة', label: 'متاح في أيام محددة.', icon: 'fa-calendar-day' },
+        { value: 'متاح في الإجازات فقط', label: 'متاح في الإجازات فقط.', icon: 'fa-umbrella-beach' },
+        { value: 'حسب ظروف العمل', label: 'حسب ظروف العمل.', icon: 'fa-clock' }
       ]
     },
     {
       id: 'available_days',
-      stage: '04',
+      stage: '05',
       type: 'multi',
-      title: 'ما الأيام المتاحة للعمل؟',
+      title: 'ما أيام الأسبوع المناسبة لك للعمل؟',
       hint: 'اختر كل الأيام التي يمكنك قبول طلبات فيها.',
       required: true,
       options: [
-        { value: 'sat', label: 'السبت' },
-        { value: 'sun', label: 'الأحد' },
-        { value: 'mon', label: 'الاثنين' },
-        { value: 'tue', label: 'الثلاثاء' },
-        { value: 'wed', label: 'الأربعاء' },
-        { value: 'thu', label: 'الخميس' },
-        { value: 'fri', label: 'الجمعة' }
+        { value: 'السبت', label: 'السبت' },
+        { value: 'الأحد', label: 'الأحد' },
+        { value: 'الاثنين', label: 'الاثنين' },
+        { value: 'الثلاثاء', label: 'الثلاثاء' },
+        { value: 'الأربعاء', label: 'الأربعاء' },
+        { value: 'الخميس', label: 'الخميس' },
+        { value: 'الجمعة', label: 'الجمعة' }
       ]
     },
     {
-      id: 'available_shifts',
-      stage: '04',
-      type: 'multi',
-      title: 'ما الفترات المتاحة لك؟',
-      required: true,
-      options: [
-        { value: 'morning', label: 'صباحًا' },
-        { value: 'afternoon', label: 'ظهرًا' },
-        { value: 'evening', label: 'مساءً' },
-        { value: 'night', label: 'ليلًا' },
-        { value: '24h', label: '24 ساعة حسب الاتفاق' }
-      ]
-    },
-    {
-      id: 'coverage_radius',
-      stage: '04',
+      id: 'shifts_and_emergency',
+      stage: '05',
       type: 'group',
-      title: 'التغطية الجغرافية والاستجابة للطوارئ',
+      title: 'الفترات المناسبة والطلبات الطارئة',
       fields: [
+        {
+          key: 'available_shifts',
+          label: 'ما الفترات المناسبة لك لاستقبال الطلبات؟',
+          type: 'chips_multi',
+          required: true,
+          options: [
+            { value: 'صباحاً', label: 'صباحاً.' },
+            { value: 'مساءً', label: 'مساءً.' },
+            { value: 'حسب الاتفاق', label: 'حسب الاتفاق.' }
+          ]
+        },
         {
           key: 'emergency_requests',
-          label: 'هل تستطيع استقبال طلبات طارئة؟',
+          label: 'هل تستطيع قبول الطلبات الطارئة؟',
           type: 'radio_cards',
           required: true,
           options: [
-            { value: 'yes', label: 'نعم، أستقبل طوارئ' },
-            { value: 'no', label: 'لا، طلبات مجدولة فقط' }
-          ]
-        },
-        {
-          key: 'max_distance',
-          label: 'ما أقصى مسافة يمكنك الانتقال إليها؟',
-          type: 'select',
-          required: true,
-          options: ['3 كم', '5 كم', '10 كم', '15 كم', '20 كم', 'أكثر من 20 كم']
-        },
-        {
-          key: 'outside_area',
-          label: 'هل تستطيع الانتقال خارج منطقتك؟',
-          type: 'radio_cards',
-          required: true,
-          options: [
-            { value: 'yes', label: 'نعم' },
-            { value: 'maybe', label: 'حسب المسافة' },
-            { value: 'no', label: 'لا' }
-          ]
-        }
-      ]
-    },
-    {
-      id: 'arrival_and_transport',
-      stage: '04',
-      type: 'group',
-      title: 'سرعة الوصول ووسيلة الانتقال',
-      fields: [
-        {
-          key: 'arrival_time',
-          label: 'كم الوقت الذي تحتاجه عادة للوصول إلى العميل؟',
-          type: 'radio_cards',
-          required: true,
-          options: [
-            { value: 'lt_30', label: 'أقل من 30 دقيقة' },
-            { value: '30_60', label: '30–60 دقيقة' },
-            { value: '60_120', label: '1–2 ساعة' },
-            { value: 'depends', label: 'حسب المسافة' }
-          ]
-        },
-        {
-          key: 'has_transport',
-          label: 'هل تمتلك وسيلة انتقال؟',
-          type: 'radio_cards',
-          required: true,
-          options: [
-            { value: 'car', label: 'سيارة' },
-            { value: 'motorcycle', label: 'موتوسيكل / سكوتر' },
-            { value: 'public', label: 'مواصلات عامة' },
-            { value: 'none', label: 'لا' }
+            { value: 'نعم', label: 'نعم' },
+            { value: 'لا', label: 'لا' },
+            { value: 'حسب التوقيت والموقع', label: 'حسب التوقيت والموقع' }
           ]
         }
       ]
     },
 
-    // ── Stage 05: Professional Readiness (Streamlined — 2 Fast Cards) ──
+    // ── القسم السادس: التقييم والموثوقية (Performance & Reliability) ──
     {
-      id: 'readiness_quick',
-      stage: '05',
+      id: 'self_eval_ratings',
+      stage: '06',
       type: 'group',
-      title: 'جاهزيتك المهنية والتصرف في الطوارئ',
-      hint: 'سؤالان سريعان فقط — وتُناقش المواقف التفصيلية في المقابلة القصيرة.',
+      title: 'التقييم الذاتي ورضا المرضى',
       fields: [
         {
-          key: 'readiness_home_exp',
-          label: 'هل سبق لك تقديم خدمات رعاية منزلية؟',
+          key: 'self_rating_competence',
+          label: 'ما تقييمك لمستوى خبرتك وكفاءتك في تقديم الخدمات التمريضية؟',
           type: 'radio_cards',
           required: true,
           options: [
-            { value: 'yes_frequent', label: 'نعم، بشكل مستمر' },
-            { value: 'yes_some', label: 'نعم، حالات محدودة' },
-            { value: 'no', label: 'لا، أول مرة' }
+            { value: '5 – ممتاز', label: '5 – ممتاز.' },
+            { value: '4 – جيد جداً', label: '4 – جيد جداً.' },
+            { value: '3 – جيد', label: '3 – جيد.' },
+            { value: '2 – مقبول', label: '2 – مقبول.' },
+            { value: '1 – أحتاج إلى التدريب والتطوير', label: '1 – أحتاج إلى التدريب والتطوير.' }
           ]
         },
         {
-          key: 'handle_deterioration',
-          label: 'إذا لاحظت تدهوراً مفاجئاً في حالة المريض، ماذا تفعل؟',
+          key: 'patient_satisfaction_rating',
+          label: 'ما مدى رضا المرضى الذين سبق لك تقديم خدمات الرعاية التمريضية لهم، سواء في المستشفى أو المنزل؟',
           type: 'radio_cards',
           required: true,
           options: [
-            { value: 'protocol_123', label: 'أقيّم العلامات الحيوية وأتواصل فوراً بالطوارئ (123) والمشرف الطبي والأسرة' },
-            { value: 'call_family_wait', label: 'أبلغ الأسرة فقط وأنتظر قرارهم' },
-            { value: 'give_meds', label: 'أعطي دواء من تلقاء نفسي دون استشارة' }
+            { value: '5 – راضٍ جداً', label: '5 – راضٍ جداً.' },
+            { value: '4 – راضٍ', label: '4 – راضٍ.' },
+            { value: '3 – محايد', label: '3 – محايد.' },
+            { value: '2 – غير راضٍ', label: '2 – غير راضٍ.' },
+            { value: '1 – غير راضٍ على الإطلاق', label: '1 – غير راضٍ على الإطلاق.' }
           ]
         }
       ]
     },
     {
-      id: 'readiness_commitments',
-      stage: '05',
-      type: 'single_consent',
-      title: 'ميثاق الالتزام والجودة في كيور',
-      hint: 'اطلع على البنود التالية ثم وافق عليها بعلامة واحدة لإتمام التقديم.',
-      required: true,
-      terms: [
-        'الالتزام التام بموعد الزيارة المحدد.',
-        'التعامل باحترام ومهنية مع أسرة المريض.',
-        'توثيق بداية ونهاية الزيارة وإثبات الوصول للموقع.',
-        'الموافقة على نظام تقييم العملاء بعد كل زيارة.',
-        'حماية خصوصية وبيانات المرضى.',
-        'الالتزام بنطاق الخدمة وعدم تنفيذ إجراءات خارج اختصاصي.'
-      ],
-      consentLabel: 'أوافق على جميع بنود ميثاق الالتزام والجودة والخصوصية ونطاق الخدمة في كيور.'
+      id: 'reliability_history',
+      stage: '06',
+      type: 'group',
+      title: 'سجل الموثوقية والالتزام بالمواعيد',
+      fields: [
+        {
+          key: 'prior_complaint',
+          label: 'هل سبق أن تلقيت شكوى من مريض أو أحد ذويه بسبب الخدمة المقدمة؟',
+          type: 'radio_cards',
+          required: true,
+          options: [
+            { value: 'لا', label: 'لا.' },
+            { value: 'نعم، وتم حل المشكلة', label: 'نعم، وتم حل المشكلة.' },
+            { value: 'نعم، ولم يتم حل المشكلة', label: 'نعم، ولم يتم حل المشكلة.' }
+          ]
+        },
+        {
+          key: 'nurse_cancelled_before',
+          label: 'هل سبق أن ألغيت طلب خدمة بعد تأكيد قبولك له؟',
+          type: 'radio_cards',
+          required: true,
+          options: [
+            { value: 'لا', label: 'لا.' },
+            { value: 'نعم، في حالات نادرة', label: 'نعم، في حالات نادرة.' },
+            { value: 'نعم، بشكل متكرر', label: 'نعم، بشكل متكرر.' }
+          ]
+        },
+        {
+          key: 'patient_cancelled_before',
+          label: 'هل سبق أن تم إلغاء طلب خدمة من المريض بعد الاتفاق معك؟',
+          type: 'radio_cards',
+          required: true,
+          options: [
+            { value: 'لا', label: 'لا.' },
+            { value: 'نعم، أحياناً', label: 'نعم، أحياناً.' },
+            { value: 'نعم، بشكل متكرر', label: 'نعم، بشكل متكرر.' }
+          ]
+        },
+        { key: 'professional_reference', label: 'هل يمكنك تقديم بيانات شخص أو جهة عمل سابقة كمرجع مهني (Professional Reference)؟', type: 'textarea', placeholder: 'اسم المشرف / المستشفى / رقم التواصل (اختياري)', required: false, optionalLabel: '(اختياري)' }
+      ]
+    },
+
+    // ── القسم السابع: الانضمام إلى CURE (CURE Onboarding) ──
+    {
+      id: 'cure_onboarding_info',
+      stage: '07',
+      type: 'group',
+      title: 'الانضمام إلى CURE',
+      fields: [
+        {
+          key: 'referral_source',
+          label: 'كيف تعرفت على CURE؟',
+          type: 'radio_cards',
+          required: true,
+          options: [
+            { value: 'Facebook', label: 'Facebook.' },
+            { value: 'Instagram', label: 'Instagram.' },
+            { value: 'ترشيح من صديق', label: 'ترشيح من صديق.' },
+            { value: 'إعلان توظيف', label: 'إعلان توظيف.' },
+            { value: 'أخرى', label: 'أخرى.' }
+          ]
+        },
+        { key: 'why_join_cure', label: 'لماذا ترغب في الانضمام إلى CURE؟', type: 'textarea', placeholder: 'اكتب دافعك وأهدافك من الانضمام لمنظومة كيور...', required: true },
+        {
+          key: 'used_digital_platform',
+          label: 'هل سبق لك العمل من خلال تطبيق أو منصة رقمية لتقديم الخدمات الطبية؟',
+          type: 'radio_cards',
+          required: true,
+          options: [{ value: 'نعم', label: 'نعم.' }, { value: 'لا', label: 'لا.' }]
+        },
+        {
+          key: 'has_smartphone_internet',
+          label: 'هل لديك هاتف ذكي واتصال دائم بالإنترنت؟',
+          type: 'radio_cards',
+          required: true,
+          options: [{ value: 'نعم', label: 'نعم.' }, { value: 'لا', label: 'لا.' }]
+        }
+      ]
+    },
+    {
+      id: 'cure_policies_and_notes',
+      stage: '07',
+      type: 'group',
+      title: 'الموافقات والملاحظات النهائية',
+      fields: [
+        {
+          key: 'agree_gps_tracking',
+          label: 'هل توافق على مشاركة موقعك الجغرافي أثناء تنفيذ طلبات الخدمة، بالقدر اللازم لتنسيق الزيارات؟',
+          type: 'radio_cards',
+          required: true,
+          options: [{ value: 'نعم', label: 'نعم.' }, { value: 'لا', label: 'لا.' }]
+        },
+        {
+          key: 'readiness_commitments',
+          label: 'هل توافق على الالتزام بسياسات CURE المهنية ومعايير سلامة المرضى وآلية قبول الطلبات وإلغائها؟',
+          type: 'radio_cards',
+          required: true,
+          options: [{ value: 'نعم', label: 'نعم.' }, { value: 'لا', label: 'لا.' }]
+        },
+        { key: 'additional_notes', label: 'هل لديك أي معلومات أو ملاحظات إضافية ترغب في مشاركتها معنا؟', type: 'textarea', placeholder: 'أي ملاحظات أو أسئلة تود مشاركتها مع فريق كيور...', required: false, optionalLabel: '(اختياري)' }
+      ]
     }
   ];
 
   // State
   let answers = {};
-  let docs = {}; // Separated sensitive docs metadata (NOT stored inside main ops record!)
+  let docs = {};
   let currentIndex = 0;
   let mapInstance = null;
   let mapMarker = null;
-  let lastSubmittedRecord = null;
 
-  // DOM
   const $ = id => document.getElementById(id);
   const elIntro = $('poIntro');
   const elStage = $('poStage');
@@ -549,7 +724,7 @@
   function saveDraft() {
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify({ answers, currentIndex, updatedAt: new Date().toISOString() }));
-    } catch { /* ignore quota */ }
+    } catch { /* ignore */ }
   }
 
   function loadDraft() {
@@ -565,22 +740,6 @@
 
   function clearDraft() {
     localStorage.removeItem(DRAFT_KEY);
-  }
-
-  function loadSubmissions() {
-    try {
-      return JSON.parse(localStorage.getItem(SUBMISSIONS_KEY) || '[]');
-    } catch {
-      return [];
-    }
-  }
-
-  function saveSubmissionLocally(record) {
-    const list = loadSubmissions();
-    list.unshift(record);
-    try {
-      localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(list.slice(0, 200)));
-    } catch { /* ignore */ }
   }
 
   function showError(msg) {
@@ -607,6 +766,39 @@
     elStepper.hidden = false;
   }
 
+  function compressImageIfNeeded(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('read_error'));
+      reader.onload = () => {
+        if (!file.type || !file.type.startsWith('image/')) {
+          resolve({ name: file.name, mimeType: file.type || 'application/pdf', size: file.size, dataUrl: reader.result });
+          return;
+        }
+        const img = new Image();
+        img.onerror = () => resolve({ name: file.name, mimeType: file.type, size: file.size, dataUrl: reader.result });
+        img.onload = () => {
+          const maxDim = 1200;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+            else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.76);
+          resolve({ name: file.name, mimeType: 'image/jpeg', size: Math.round(dataUrl.length * 0.75), dataUrl });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   function renderCurrentQuestion() {
     clearError();
     const qs = activeQuestions();
@@ -617,12 +809,10 @@
     if (currentIndex < 0) currentIndex = 0;
     const q = qs[currentIndex];
 
-    // Animate card
     elCard.classList.remove('po-anim-enter');
     void elCard.offsetWidth;
     elCard.classList.add('po-anim-enter');
 
-    // Progress & header
     const pct = Math.round(((currentIndex + 1) / qs.length) * 100);
     elTopBar.style.width = `${pct}%`;
     renderStepper(qs, q);
@@ -644,9 +834,8 @@
     }
 
     elBackBtn.style.visibility = currentIndex === 0 ? 'hidden' : 'visible';
-    elNextLabel.textContent = currentIndex === qs.length - 1 ? 'سجل الآن' : 'التالي';
+    elNextLabel.textContent = currentIndex === qs.length - 1 ? 'إرسال الطلب' : 'التالي';
 
-    // Destroy old map if leaving map card
     if (q.type !== 'map' && mapInstance) {
       mapInstance.remove();
       mapInstance = null;
@@ -675,9 +864,7 @@
           saveDraft();
           grid.querySelectorAll('.po-choice').forEach(c => c.classList.remove('selected'));
           label.classList.add('selected');
-          if (q.autoAdvance) {
-            setTimeout(() => goNext(), 160);
-          }
+          if (q.autoAdvance) setTimeout(() => goNext(), 160);
         });
         grid.appendChild(label);
       });
@@ -736,12 +923,13 @@
             const checked = answers[f.key] === opt.value;
             const lbl = document.createElement('label');
             lbl.className = f.options.length <= 3 ? 'po-chip' : `po-choice${checked ? ' selected' : ''}`;
-            lbl.innerHTML = `
-              <input type="radio" name="fld_${f.key}" value="${opt.value}" ${checked ? 'checked' : ''} />
-              <span>${opt.label}</span>
-            `;
+            lbl.innerHTML = `<input type="radio" name="fld_${f.key}" value="${opt.value}" ${checked ? 'checked' : ''} /><span>${opt.label}</span>`;
             lbl.querySelector('input').addEventListener('change', () => {
               answers[f.key] = opt.value;
+              if (f.options.length > 3) {
+                rwrap.querySelectorAll('.po-choice').forEach(c => c.classList.remove('selected'));
+                lbl.classList.add('selected');
+              }
               saveDraft();
             });
             rwrap.appendChild(lbl);
@@ -773,30 +961,13 @@
           inp.placeholder = f.placeholder || '';
           inp.value = answers[f.key] || '';
           if (f.type === 'tel') inp.dir = 'ltr';
+          if (f.key === 'age') { inp.min = '18'; inp.max = '65'; }
           inp.addEventListener('input', () => { answers[f.key] = inp.value; saveDraft(); });
           box.appendChild(inp);
         }
         grp.appendChild(box);
       });
       elInputArea.appendChild(grp);
-    } else if (q.type === 'single_consent') {
-      const termsBox = document.createElement('div');
-      termsBox.className = 'po-terms-box';
-      termsBox.innerHTML = `<ul class="po-terms-list">${q.terms.map(t => `<li>${t}</li>`).join('')}</ul>`;
-      elInputArea.appendChild(termsBox);
-
-      const checked = answers[q.id] === true || answers[q.id] === 'yes';
-      const consent = document.createElement('label');
-      consent.className = 'po-consent-check';
-      consent.innerHTML = `
-        <input type="checkbox" id="chk_${q.id}" ${checked ? 'checked' : ''} />
-        <strong>${q.consentLabel}</strong>
-      `;
-      consent.querySelector('input').addEventListener('change', e => {
-        answers[q.id] = e.target.checked;
-        saveDraft();
-      });
-      elInputArea.appendChild(consent);
     } else if (q.type === 'map') {
       const wrap = document.createElement('div');
       wrap.className = 'po-map-wrap';
@@ -850,28 +1021,24 @@
           <span class="po-upload-badge" id="bdg_${u.key}">${existing ? 'تم الرفع ✓' : 'اختر ملف'}</span>
           <input type="file" accept="image/*,.pdf" />
         `;
-        lbl.querySelector('input').addEventListener('change', e => {
+        lbl.querySelector('input').addEventListener('change', async e => {
           const file = e.target.files?.[0];
           if (!file) return;
-          if (file.size > 5 * 1024 * 1024) {
-            showError('حجم الملف يتجاوز 5 ميجابايت، يرجى اختيار صورة أصغر.');
+          if (file.size > 6 * 1024 * 1024) {
+            showError('حجم الملف يتجاوز 6 ميجابايت، يرجى اختيار ملف أصغر.');
             return;
           }
           clearError();
-          const reader = new FileReader();
-          reader.onload = () => {
-            docs[u.key] = {
-              name: file.name,
-              mimeType: file.type || 'application/octet-stream',
-              size: file.size,
-              dataUrl: reader.result
-            };
+          try {
+            const processed = await compressImageIfNeeded(file);
+            docs[u.key] = processed;
             lbl.classList.add('has-file');
             lbl.querySelector('.po-upload-icon').innerHTML = '<i class="fas fa-check"></i>';
-            document.getElementById(`sub_${u.key}`).textContent = `تم اختيار: ${file.name} (${Math.round(file.size / 1024)} KB)`;
+            document.getElementById(`sub_${u.key}`).textContent = `تم اختيار: ${processed.name} (${Math.round(processed.size / 1024)} KB)`;
             document.getElementById(`bdg_${u.key}`).textContent = 'تم الرفع ✓';
-          };
-          reader.readAsDataURL(file);
+          } catch {
+            showError('تعذر قراءة الملف، يرجى المحاولة بملف آخر.');
+          }
         });
         grid.appendChild(lbl);
       });
@@ -880,8 +1047,8 @@
   }
 
   function initMapPicker() {
-    const defaultLat = Number(answers.home_lat) || 29.3084; // Fayoum default
-    const defaultLng = Number(answers.home_lng) || 30.8428;
+    const defaultLat = Number(answers.home_lat) || 30.0444;
+    const defaultLng = Number(answers.home_lng) || 31.2357;
     const readout = $('poCoordsReadout');
 
     if (typeof L === 'undefined') {
@@ -893,12 +1060,8 @@
       const mapEl = $('poMap');
       if (!mapEl) return;
       try {
-        mapInstance = L.map(mapEl, { zoomControl: true }).setView([defaultLat, defaultLng], answers.home_lat ? 14 : 11);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          attribution: '© OpenStreetMap'
-        }).addTo(mapInstance);
-
-        // Fix rendering inside animated/hidden card containers
+        mapInstance = L.map(mapEl, { zoomControl: true }).setView([defaultLat, defaultLng], answers.home_lat ? 14 : 10);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(mapInstance);
         setTimeout(() => { if (mapInstance) mapInstance.invalidateSize(); }, 250);
         setTimeout(() => { if (mapInstance) mapInstance.invalidateSize(); }, 600);
 
@@ -942,7 +1105,7 @@
             }, () => {
               gpsBtn.disabled = false;
               gpsBtn.innerHTML = '<i class="fas fa-location-crosshairs"></i> إعادة المحاولة';
-              showError('تعذر الوصول للـ GPS (تأكد من تفعيل الموقع أو السماح للمتصفح) — اضغط على الخريطة أو الصق رابط جوجل بالأسفل.');
+              showError('تعذر الوصول للـ GPS — اضغط على الخريطة أو الصق رابط جوجل بالأسفل.');
             }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 });
           });
         }
@@ -955,14 +1118,9 @@
   function validateCurrent(q) {
     if (q.type === 'single') {
       if (q.required && !answers[q.id]) return 'من فضلك اختر إجابة واحدة للمتابعة.';
-    } else if (q.type === 'single_consent') {
-      if (q.required && answers[q.id] !== true && answers[q.id] !== 'yes') {
-        return 'من فضلك ضع علامة الموافقة على الشروط وميثاق الالتزام لإتمام التقديم.';
-      }
     } else if (q.type === 'multi') {
       const val = Array.isArray(answers[q.id]) ? answers[q.id] : [];
       if (q.required && val.length === 0) return 'من فضلك اختر خياراً واحداً على الأقل.';
-      if (q.requireAll && val.length < q.options.length) return 'لإتمام التقديم، يلزم الموافقة على جميع بنود الالتزام والجودة.';
     } else if (q.type === 'group') {
       for (const f of q.fields) {
         const v = answers[f.key];
@@ -999,35 +1157,32 @@
     }
   }
 
-  // ── Hidden Stage 7: Internal Intelligence Scoring (NOT shown to applicant) ──
   function computeInternalScores(a, docsObj, meta) {
     const isN = meta?.track === 'nurse';
-    const identityScore = (a.full_name && a.phone_primary && a.dob && a.address_detail ? 70 : 40)
-      + (a.home_lat && a.home_lng ? 15 : 0)
-      + (docsObj.doc_national_id ? 15 : 0);
+    const identityScore = (a.full_name && a.phone_primary && a.age && a.address_detail ? 70 : 40)
+      + (docsObj.doc_personal_photo ? 10 : 0)
+      + (docsObj.doc_national_id_front && docsObj.doc_national_id_back ? 20 : 0);
 
     let qualificationScore = 0;
     let experienceScore = 0;
     let serviceCapability = 0;
 
     if (isN) {
-      const degMap = { bsc_nursing: 50, technical_institute: 40, nursing_diploma: 32, other: 20 };
+      const degMap = { 'بكالوريوس تمريض': 50, 'معهد فني تمريض': 42, 'دبلوم تمريض': 32, 'أخرى': 20 };
       qualificationScore = (degMap[a.education_degree] || 0)
-        + (a.syndicate_member === 'yes' ? 20 : 0)
-        + (a.license_status === 'valid' ? 20 : a.license_status === 'needs_renewal' ? 10 : 0)
+        + (a.syndicate_member === 'نعم' ? 20 : 0)
+        + (a.license_status === 'سارٍ' ? 20 : a.license_status === 'يحتاج تجديد' ? 10 : 0)
         + (docsObj.doc_degree ? 5 : 0)
         + (docsObj.doc_license ? 5 : 0);
 
-      const expMap = { lt_1: 20, '1_2': 40, '2_4': 65, '4_6': 85, gt_6: 100 };
+      const expMap = { 'حديث التخرج': 25, 'أقل من سنة': 40, 'من سنة إلى 3 سنوات': 65, 'من 3 إلى 5 سنوات': 85, 'أكثر من 5 سنوات': 100 };
       experienceScore = expMap[a.years_experience] || 0;
 
       const svcCount = Array.isArray(a.nurse_services) ? a.nurse_services.length : 0;
-      serviceCapability = Math.min(100, svcCount * 10 + (a.has_certs === 'yes' ? 10 : 0));
+      serviceCapability = Math.min(100, svcCount * 8 + (a.has_certs === 'نعم' ? 10 : 0));
     } else {
-      // Caregiver separate rubric (NO mixing with nurse medical scoring!)
       qualificationScore = a.cg_rehab_training === 'yes' ? 80 : 60;
-      const yesCount = Object.entries(a)
-        .filter(([k, v]) => k.startsWith('cg_') && v === 'yes').length;
+      const yesCount = Object.entries(a).filter(([k, v]) => k.startsWith('cg_') && v === 'yes').length;
       experienceScore = Math.min(100, yesCount * 22);
       serviceCapability = Math.min(100, 50 + (Array.isArray(a.cg_child_ages) ? a.cg_child_ages.length * 12 : 25));
     }
@@ -1035,35 +1190,22 @@
     const days = Array.isArray(a.available_days) ? a.available_days.length : 0;
     const shifts = Array.isArray(a.available_shifts) ? a.available_shifts.length : 0;
     const availabilityScore = Math.min(100,
-      days * 8 + shifts * 8 + (a.emergency_requests === 'yes' ? 16 : 0) + (a.work_mode === 'full_time' || a.work_mode === 'on_demand' ? 10 : 6)
+      days * 10 + shifts * 10 + (a.emergency_requests === 'نعم' ? 20 : a.emergency_requests === 'حسب التوقيت والموقع' ? 12 : 0)
     );
-
-    const distMap = { '3 كم': 40, '5 كم': 55, '10 كم': 75, '15 كم': 85, '20 كم': 95, 'أكثر من 20 كم': 100 };
-    const geoScore = Math.min(100, (distMap[a.max_distance] || 50) + (a.has_transport === 'car' || a.has_transport === 'motorcycle' ? 10 : 0));
-
-    const readinessScore = Math.min(100,
-      (a.readiness_home_exp === 'yes_frequent' ? 50 : a.readiness_home_exp === 'yes_some' ? 35 : 20)
-      + (a.handle_deterioration === 'protocol_123' ? 50 : a.handle_deterioration === 'call_family_wait' ? 25 : 0)
-    );
-
-    const consented = a.readiness_commitments === true || a.readiness_commitments === 'yes';
-    const reliabilityInitial = (consented ? 75 : 30)
-      + (a.arrival_time === 'lt_30' ? 20 : a.arrival_time === '30_60' ? 15 : 10);
+    const geoScore = a.has_transport === 'سيارة' ? 95 : a.has_transport === 'دراجة نارية' ? 85 : 65;
+    const readinessScore = (a.home_care_exp === 'نعم، بشكل مستمر' ? 95 : a.home_care_exp === 'نعم، من حين لآخر' ? 75 : 55);
+    const reliabilityInitial = (a.readiness_commitments === 'نعم' && a.agree_gps_tracking === 'نعم' ? 90 : 40)
+      + (a.prior_complaint === 'لا' && a.nurse_cancelled_before === 'لا' ? 10 : 0);
 
     const total = Math.round(
-      identityScore * 0.12 +
-      qualificationScore * 0.18 +
-      experienceScore * 0.15 +
-      serviceCapability * 0.12 +
-      availabilityScore * 0.15 +
-      geoScore * 0.08 +
-      readinessScore * 0.12 +
-      reliabilityInitial * 0.08
+      identityScore * 0.12 + qualificationScore * 0.18 + experienceScore * 0.15 +
+      serviceCapability * 0.12 + availabilityScore * 0.15 + geoScore * 0.08 +
+      readinessScore * 0.10 + reliabilityInitial * 0.10
     );
 
     let recommendedStatus = 'طلب جديد';
-    if (isN && a.license_status === 'no') recommendedStatus = 'مستندات ناقصة';
-    else if (a.handle_deterioration === 'give_meds') recommendedStatus = 'يحتاج مراجعة وتدريب';
+    if (isN && a.license_status === 'غير متوفر') recommendedStatus = 'مستندات ناقصة';
+    else if (a.readiness_commitments !== 'نعم') recommendedStatus = 'غير موافق على السياسات';
     else if (total >= 80) recommendedStatus = 'طلب جديد (أولوية مراجعة عالية)';
 
     return {
@@ -1081,29 +1223,38 @@
     };
   }
 
-  function joinVal(v) {
-    return Array.isArray(v) ? v.join(' | ') : (v ?? '');
-  }
-
   function buildRecord() {
     const meta = getProviderMeta(answers);
     const id = 'CURE-' + Date.now().toString(36).toUpperCase().slice(-6);
     const submittedAt = new Date().toISOString();
     const scores = computeInternalScores(answers, docs, meta);
 
-    // Separated verification payload (sensitive metadata only!)
     const verification = {
       application_id: id,
       submitted_at: submittedAt,
       full_name: answers.full_name || '',
       phone_primary: answers.phone_primary || '',
-      track: meta?.track || '',
+      track: meta?.track || 'nurse',
+      doc_personal_photo_uploaded: Boolean(docs.doc_personal_photo),
+      doc_personal_photo_name: docs.doc_personal_photo?.name || '',
+      doc_national_id_front_uploaded: Boolean(docs.doc_national_id_front),
+      doc_national_id_front_name: docs.doc_national_id_front?.name || '',
+      doc_national_id_back_uploaded: Boolean(docs.doc_national_id_back),
+      doc_national_id_back_name: docs.doc_national_id_back?.name || '',
       doc_degree_uploaded: Boolean(docs.doc_degree),
       doc_degree_name: docs.doc_degree?.name || '',
+      doc_internship_uploaded: Boolean(docs.doc_internship),
+      doc_internship_name: docs.doc_internship?.name || '',
       doc_license_uploaded: Boolean(docs.doc_license),
       doc_license_name: docs.doc_license?.name || '',
-      doc_national_id_uploaded: Boolean(docs.doc_national_id),
-      doc_national_id_name: docs.doc_national_id?.name || '',
+      doc_syndicate_uploaded: Boolean(docs.doc_syndicate),
+      doc_syndicate_name: docs.doc_syndicate?.name || '',
+      doc_criminal_record_uploaded: Boolean(docs.doc_criminal_record),
+      doc_criminal_record_name: docs.doc_criminal_record?.name || '',
+      doc_experience_certs_uploaded: Boolean(docs.doc_experience_certs),
+      doc_experience_certs_name: docs.doc_experience_certs?.name || '',
+      doc_cv_uploaded: Boolean(docs.doc_cv),
+      doc_cv_name: docs.doc_cv?.name || '',
       verification_status: 'قيد مراجعة البيانات',
       reviewer_notes: ''
     };
@@ -1117,7 +1268,6 @@
       answers: { ...answers },
       scores,
       verification,
-      // Include raw base64 ONLY for live Apps Script Drive upload (never saved in local ops list!)
       _files_for_upload: Object.entries(docs).map(([k, v]) => ({
         key: k, name: v.name, mimeType: v.mimeType, dataUrl: v.dataUrl
       }))
@@ -1128,9 +1278,7 @@
     elNextBtn.disabled = true;
     clearError();
     const record = buildRecord();
-    lastSubmittedRecord = record;
 
-    // Send directly to CURE's Google Sheet via Cloudflare Worker (/api/provider-onboarding)
     const endpoint = window.CURE_PROVIDER_CONFIG?.apiUrl || '/api/provider-onboarding';
     try {
       const res = await fetch(endpoint, {
@@ -1144,11 +1292,10 @@
       }
     } catch {
       elNextBtn.disabled = false;
-      showError('تعذر إرسال البيانات إلى نظام التسجيل حالياً. من فضلك تأكد من الاتصال بالإنترنت وحاول مرة أخرى.');
+      showError('تعذر إرسال البيانات إلى جوجل شيت حالياً. من فضلك تأكد من الاتصال بالإنترنت وحاول مرة أخرى.');
       return;
     }
 
-    // Confirmed saved on server / Google Sheet
     clearDraft();
     elStage.hidden = true;
     elStepper.hidden = true;
@@ -1157,168 +1304,6 @@
     elNextBtn.disabled = false;
   }
 
-  // ── Excel (.xlsx) Multi-Sheet Export ──
-  function toNurseRow(r) {
-    const a = r.answers || {};
-    const s = r.scores || {};
-    return {
-      'رقم الطلب': r.id,
-      'تاريخ التقديم': r.submitted_at,
-      'حالة القبول': s.review_status || 'طلب جديد',
-      'التوصية الداخلية': s.internal_recommendation || '',
-      'الاسم بالكامل': a.full_name || '',
-      'الهاتف الأساسي': a.phone_primary || '',
-      'هاتف الطوارئ': a.phone_emergency || '',
-      'تاريخ الميلاد': a.dob || '',
-      'النوع': a.gender || '',
-      'المحافظة': a.governorate || '',
-      'المدينة / المركز': a.city_center || '',
-      'المنطقة / الحي': a.district || '',
-      'العنوان التفصيلي': a.address_detail || '',
-      'Lat': a.home_lat || '',
-      'Lng': a.home_lng || '',
-      'التصنيف': r.provider_type_label || '',
-      'المؤهل الدراسي': a.education_degree || '',
-      'مقيد بالنقابة': a.syndicate_member || '',
-      'حالة الترخيص': a.license_status || '',
-      'سنوات الخبرة': a.years_experience || '',
-      'جهات العمل السابقة': joinVal(a.previous_workplaces),
-      'يعمل حالياً بجهة أخرى': a.currently_employed || '',
-      'الخدمات المتقنة': joinVal(a.nurse_services),
-      'شهادات/دورات': a.has_certs || '',
-      'تفاصيل الدورات': a.certs_detail || '',
-      'نظام العمل': a.work_mode || '',
-      'الأيام المتاحة': joinVal(a.available_days),
-      'الفترات المتاحة': joinVal(a.available_shifts),
-      'يستقبل طوارئ': a.emergency_requests || '',
-      'أقصى مسافة': a.max_distance || '',
-      'انتقال خارج المنطقة': a.outside_area || '',
-      'زمن الوصول': a.arrival_time || '',
-      'وسيلة الانتقال': a.has_transport || '',
-      'خبرة رعاية منزلية': a.readiness_home_exp || '',
-      'التصرف في التدهور': a.handle_deterioration || '',
-      'الموافقة على الشروط والميثاق': (a.readiness_commitments === true || a.readiness_commitments === 'yes') ? 'موافق' : 'غير موافق',
-      'رابط الخريطة': a.home_maps_link || '',
-      'Identity Verification': s.identity_verification ?? '',
-      'Qualification': s.qualification ?? '',
-      'Experience': s.experience ?? '',
-      'Service Capability': s.service_capability ?? '',
-      'Availability': s.availability ?? '',
-      'Geographic Coverage': s.geographic_coverage ?? '',
-      'Professional Readiness': s.professional_readiness ?? '',
-      'Reliability (Initial)': s.reliability_initial ?? '',
-      'Initial Score (/100)': s.initial_score_100 ?? ''
-    };
-  }
-
-  function toCaregiverRow(r) {
-    const a = r.answers || {};
-    const s = r.scores || {};
-    return {
-      'رقم الطلب': r.id,
-      'تاريخ التقديم': r.submitted_at,
-      'حالة القبول': s.review_status || 'طلب جديد',
-      'التوصية الداخلية': s.internal_recommendation || '',
-      'الاسم بالكامل': a.full_name || '',
-      'الهاتف الأساسي': a.phone_primary || '',
-      'هاتف الطوارئ': a.phone_emergency || '',
-      'تاريخ الميلاد': a.dob || '',
-      'النوع': a.gender || '',
-      'المحافظة': a.governorate || '',
-      'المدينة / المركز': a.city_center || '',
-      'المنطقة / الحي': a.district || '',
-      'Lat': a.home_lat || '',
-      'Lng': a.home_lng || '',
-      'نوع المرافق (غير طبي)': r.provider_type_label || '',
-      'خبرة كبار السن': a.cg_elderly_exp || '',
-      'محدودي الحركة': a.cg_elderly_mobility_pts || '',
-      'المساعدة بالحركة': a.cg_elderly_transfer || '',
-      'الأنشطة اليومية والنظافة': a.cg_elderly_adl || '',
-      'الخرف / الزهايمر': a.cg_elderly_dementia || '',
-      'خبرة الأطفال': a.cg_child_exp || '',
-      'فئات أعمار الأطفال': joinVal(a.cg_child_ages),
-      'الالتزام بجدول يومي': a.cg_child_schedule || '',
-      'ذوي الاحتياجات الخاصة': a.cg_child_special || '',
-      'فئات التأهيل': a.cg_rehab_groups || '',
-      'خبرة التوحد': a.cg_rehab_autism || '',
-      'إعاقات حركية/ذهنية': a.cg_rehab_disabilities || '',
-      'تدريبات متخصصة': a.cg_rehab_training || '',
-      'تنفيذ خطة المختص': a.cg_rehab_plan || '',
-      'نظام العمل': a.work_mode || '',
-      'الأيام المتاحة': joinVal(a.available_days),
-      'الفترات المتاحة': joinVal(a.available_shifts),
-      'أقصى مسافة': a.max_distance || '',
-      'زمن الوصول': a.arrival_time || '',
-      'وسيلة الانتقال': a.has_transport || '',
-      'Identity Verification': s.identity_verification ?? '',
-      'Availability': s.availability ?? '',
-      'Geographic Coverage': s.geographic_coverage ?? '',
-      'Professional Readiness': s.professional_readiness ?? '',
-      'Reliability (Initial)': s.reliability_initial ?? '',
-      'Initial Score (/100)': s.initial_score_100 ?? ''
-    };
-  }
-
-  function toVerificationRow(r) {
-    const v = r.verification || {};
-    return {
-      'رقم الطلب': r.id,
-      'تاريخ التقديم': r.submitted_at,
-      'الاسم بالكامل': v.full_name || '',
-      'الهاتف الأساسي': v.phone_primary || '',
-      'المسار': v.track || '',
-      'صورة المؤهل مرفوعة': v.doc_degree_uploaded ? 'نعم' : 'لا',
-      'اسم ملف المؤهل': v.doc_degree_name || '',
-      'إثبات القيد/الترخيص مرفوع': v.doc_license_uploaded ? 'نعم' : 'لا',
-      'اسم ملف الترخيص': v.doc_license_name || '',
-      'بطاقة الهوية مرفوعة': v.doc_national_id_uploaded ? 'نعم' : 'لا',
-      'اسم ملف الهوية': v.doc_national_id_name || '',
-      'حالة التحقق': v.verification_status || 'قيد مراجعة البيانات',
-      'ملاحظات اللجنة': v.reviewer_notes || ''
-    };
-  }
-
-  function exportToExcel(records, filename) {
-    if (!records || records.length === 0) {
-      alert('لا توجد طلبات محفوظة للتصدير بعد.');
-      return;
-    }
-    const nurses = records.filter(r => r.track === 'nurse').map(toNurseRow);
-    const caregivers = records.filter(r => r.track === 'caregiver').map(toCaregiverRow);
-    const verifications = records.map(toVerificationRow);
-
-    if (typeof XLSX !== 'undefined') {
-      const wb = XLSX.utils.book_new();
-      const wsNurses = XLSX.utils.json_to_sheet(nurses.length ? nurses : [{ 'ملاحظة': 'لا توجد طلبات تمريض بعد' }]);
-      const wsCare = XLSX.utils.json_to_sheet(caregivers.length ? caregivers : [{ 'ملاحظة': 'لا توجد طلبات مرافقين بعد' }]);
-      const wsVer = XLSX.utils.json_to_sheet(verifications);
-      wb.Workbook = { Views: [{ RTL: true }] };
-      XLSX.utils.book_append_sheet(wb, wsNurses, 'Providers_Ops');
-      XLSX.utils.book_append_sheet(wb, wsCare, 'Caregivers_Ops');
-      XLSX.utils.book_append_sheet(wb, wsVer, 'Providers_Verification');
-      XLSX.writeFile(wb, filename);
-    } else {
-      exportToCsv(records);
-    }
-  }
-
-  function exportToCsv(records) {
-    if (!records || records.length === 0) {
-      alert('لا توجد طلبات محفوظة للتصدير بعد.');
-      return;
-    }
-    const rows = records.map(r => (r.track === 'caregiver' ? toCaregiverRow(r) : toNurseRow(r)));
-    const headers = [...new Set(rows.flatMap(Object.keys))];
-    const esc = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
-    const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows.map(r => headers.map(h => esc(r[h])).join(','))].join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `CURE_Providers_${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-  }
-
-  // ── Init & Event Bindings ──
   function init() {
     const draft = loadDraft();
     if (draft) {
@@ -1351,7 +1336,6 @@
       goNext();
     });
 
-    // Keyboard Enter shortcut (ignore inside textarea)
     document.addEventListener('keydown', e => {
       if (elStage.hidden) return;
       if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'BUTTON') {
@@ -1359,7 +1343,6 @@
         goNext();
       }
     });
-
   }
 
   init();

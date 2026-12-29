@@ -1,13 +1,11 @@
 // ═══════════════════════════════════════════════════════════════════
 //   CURE — Provider Onboarding Google Apps Script Module
-//   أضف هذا الملف داخل نفس مشروع Apps Script مع Code.gs
-//   ثم أضف داخل doPost(e) في Code.gs:
-//     if (formType === 'provider_onboarding') return saveProviderOnboarding(params);
+//   متوافق مع نموذج انضمام الممرضين الكامل (7 أقسام) + مسار المرافقين
 //
-//   ينشئ تلقائياً 3 شيتات منفصلة طبقاً لسياسة الأمان والحوكمة:
-//   1. Providers_Ops          (الممرضين + المؤشرات الـ 8 + حالة القبول — بدون مستندات)
-//   2. Caregivers_Ops         (المرافقين غير الطبيين — تقييم منفصل تماماً عن الممرضين)
-//   3. Providers_Verification (روابط المستندات الحساسة في Drive للجنة التحقق فقط)
+//   ينشئ ويحدث تلقائياً 3 شيتات منفصلة:
+//   1. Providers_Ops          (بيانات الممرضين الـ 7 أقسام + التقييم)
+//   2. Caregivers_Ops         (بيانات المرافقين غير الطبيين)
+//   3. Providers_Verification (حالة وروابط المستندات الـ 10 للجنة التحقق)
 // ═══════════════════════════════════════════════════════════════════
 
 const PROVIDER_DRIVE_FOLDER_ID = ''; // اختياري: ضع ID مجلد Drive الخاص بمستندات التحقق
@@ -25,62 +23,67 @@ function saveProviderOnboarding(params) {
     const v = rec.verification || {};
     const join = val => Array.isArray(val) ? val.join(' | ') : (val || '');
 
-    // 1. Operational Sheet (Separated: Nurses vs Caregivers)
     if (rec.track === 'caregiver') {
-      const sheet = getOrCreateSheet(book, 'Caregivers_Ops', [
+      const cgHeaders = [
         'رقم الطلب', 'تاريخ التقديم', 'حالة القبول', 'التوصية الداخلية',
-        'الاسم بالكامل', 'الهاتف الأساسي', 'هاتف الطوارئ', 'تاريخ الميلاد', 'النوع',
-        'المحافظة', 'المدينة / المركز', 'المنطقة / الحي', 'Lat', 'Lng',
+        'الاسم بالكامل', 'السن', 'النوع', 'الهاتف الأساسي', 'رقم واتساب',
+        'المحافظة', 'المدينة / المركز', 'المنطقة / الحي', 'العنوان بالتفصيل', 'وسيلة المواصلات', 'Lat', 'Lng',
         'نوع المرافق (غير طبي)',
         'خبرة كبار السن', 'محدودي الحركة', 'المساعدة بالحركة', 'الأنشطة اليومية', 'الزهايمر',
         'خبرة الأطفال', 'فئات أعمار الأطفال', 'الالتزام بجدول يومي', 'ذوي الاحتياجات الخاصة',
         'فئات التأهيل', 'خبرة التوحد', 'إعاقات حركية/ذهنية', 'تدريبات متخصصة', 'تنفيذ خطة المختص',
-        'نظام العمل', 'الأيام المتاحة', 'الفترات المتاحة', 'أقصى مسافة', 'زمن الوصول', 'وسيلة الانتقال',
+        'مدى التوافر', 'الأيام المتاحة', 'الفترات المتاحة', 'الطلبات الطارئة',
+        'تقييم الكفاءة', 'رضا المرضى', 'شكاوى سابقة', 'إلغاء من المقدم', 'إلغاء من المريض', 'المرجع المهني',
+        'كيف تعرفت على CURE', 'سبب الانضمام', 'عمل بمنصة رقمية', 'هاتف وإنترنت', 'مشاركة الموقع GPS', 'الالتزام بالسياسات', 'ملاحظات إضافية',
         'Identity Verification', 'Availability', 'Geographic Coverage', 'Professional Readiness',
         'Reliability (Initial)', 'Initial Score (/100)'
-      ]);
+      ];
+      const sheet = getOrCreateSheet(book, 'Caregivers_Ops', cgHeaders);
       sheet.appendRow([
         rec.id, rec.submitted_at, 'طلب جديد', s.internal_recommendation || '',
-        a.full_name || '', a.phone_primary || '', a.phone_emergency || '', a.dob || '', a.gender || '',
-        a.governorate || '', a.city_center || '', a.district || '', a.home_lat || '', a.home_lng || '',
+        a.full_name || '', a.age || '', a.gender || '', a.phone_primary || '', a.phone_whatsapp || '',
+        a.governorate || '', a.city_center || '', a.district || '', a.address_detail || '', a.has_transport || '', a.home_lat || '', a.home_lng || '',
         rec.provider_type_label || '',
         a.cg_elderly_exp || '', a.cg_elderly_mobility_pts || '', a.cg_elderly_transfer || '', a.cg_elderly_adl || '', a.cg_elderly_dementia || '',
         a.cg_child_exp || '', join(a.cg_child_ages), a.cg_child_schedule || '', a.cg_child_special || '',
         a.cg_rehab_groups || '', a.cg_rehab_autism || '', a.cg_rehab_disabilities || '', a.cg_rehab_training || '', a.cg_rehab_plan || '',
-        a.work_mode || '', join(a.available_days), join(a.available_shifts), a.max_distance || '', a.arrival_time || '', a.has_transport || '',
+        a.availability_frequency || '', join(a.available_days), join(a.available_shifts), a.emergency_requests || '',
+        a.self_rating_competence || '', a.patient_satisfaction_rating || '', a.prior_complaint || '', a.nurse_cancelled_before || '', a.patient_cancelled_before || '', a.professional_reference || '',
+        a.referral_source || '', a.why_join_cure || '', a.used_digital_platform || '', a.has_smartphone_internet || '', a.agree_gps_tracking || '', a.readiness_commitments || '', a.additional_notes || '',
         s.identity_verification || '', s.availability || '', s.geographic_coverage || '', s.professional_readiness || '',
         s.reliability_initial || '', s.initial_score_100 || ''
       ]);
     } else {
-      const sheet = getOrCreateSheet(book, 'Providers_Ops', [
+      const nurseHeaders = [
         'رقم الطلب', 'تاريخ التقديم', 'حالة القبول', 'التوصية الداخلية',
-        'الاسم بالكامل', 'الهاتف الأساسي', 'هاتف الطوارئ', 'تاريخ الميلاد', 'النوع',
-        'المحافظة', 'المدينة / المركز', 'المنطقة / الحي', 'العنوان التفصيلي', 'Lat', 'Lng',
-        'التصنيف', 'المؤهل الدراسي', 'مقيد بالنقابة', 'حالة الترخيص', 'سنوات الخبرة',
-        'جهات العمل السابقة', 'يعمل حالياً بجهة أخرى', 'الخدمات المتقنة', 'شهادات/دورات', 'تفاصيل الدورات',
-        'نظام العمل', 'الأيام المتاحة', 'الفترات المتاحة', 'يستقبل طوارئ', 'أقصى مسافة', 'انتقال خارج المنطقة',
-        'زمن الوصول', 'وسيلة الانتقال',
-        'خبرة رعاية منزلية', 'التصرف في التدهور', 'الموافقة على الشروط', 'رابط الخريطة',
+        'التصنيف', 'الاسم بالكامل', 'السن', 'النوع', 'الهاتف الأساسي', 'رقم واتساب',
+        'المحافظة', 'المدينة / المركز', 'المنطقة / الحي', 'العنوان بالتفصيل', 'وسيلة المواصلات', 'Lat', 'Lng', 'رابط الخريطة',
+        'المؤهل الدراسي', 'ترخيص وزارة الصحة', 'كارنيه نقابة التمريض', 'شهادات تدريب تخصصية', 'تفاصيل الشهادات التخصصية',
+        'سنوات الخبرة', 'الوضع الوظيفي الحالي', 'الأقسام السابقة', 'أسماء المستشفيات والمراكز', 'شهادات خبرة موثقة',
+        'الخبرة في التمريض المنزلي', 'مناطق التمريض المنزلي', 'مشاكل التمريض المنزلي', 'الخدمات التمريضية المتقنة', 'مستوى الخبرة بالخدمات', 'أكثر الخدمات طلباً',
+        'مدى التوافر', 'الأيام المتاحة', 'الفترات المتاحة', 'قبول الطلبات الطارئة',
+        'تقييم الكفاءة', 'رضا المرضى', 'شكاوى سابقة', 'إلغاء من الممرض', 'إلغاء من المريض', 'المرجع المهني',
+        'كيف تعرفت على CURE', 'سبب الانضمام لـ CURE', 'عمل بمنصة رقمية', 'هاتف ذكي وإنترنت', 'مشاركة الموقع GPS', 'الالتزام بسياسات CURE', 'ملاحظات إضافية',
         'Identity Verification', 'Qualification', 'Experience', 'Service Capability',
         'Availability', 'Geographic Coverage', 'Professional Readiness', 'Reliability (Initial)', 'Initial Score (/100)'
-      ]);
+      ];
+      const sheet = getOrCreateSheet(book, 'Providers_Ops', nurseHeaders);
       sheet.appendRow([
         rec.id, rec.submitted_at, 'طلب جديد', s.internal_recommendation || '',
-        a.full_name || '', a.phone_primary || '', a.phone_emergency || '', a.dob || '', a.gender || '',
-        a.governorate || '', a.city_center || '', a.district || '', a.address_detail || '', a.home_lat || '', a.home_lng || '',
-        rec.provider_type_label || '', a.education_degree || '', a.syndicate_member || '', a.license_status || '', a.years_experience || '',
-        join(a.previous_workplaces), a.currently_employed || '', join(a.nurse_services), a.has_certs || '', a.certs_detail || '',
-        a.work_mode || '', join(a.available_days), join(a.available_shifts), a.emergency_requests || '', a.max_distance || '', a.outside_area || '',
-        a.arrival_time || '', a.has_transport || '',
-        a.readiness_home_exp || '', a.handle_deterioration || '',
-        (a.readiness_commitments === true || a.readiness_commitments === 'yes') ? 'موافق' : 'غير موافق',
-        a.home_maps_link || '',
+        rec.provider_type_label || '', a.full_name || '', a.age || '', a.gender || '', a.phone_primary || '', a.phone_whatsapp || '',
+        a.governorate || '', a.city_center || '', a.district || '', a.address_detail || '', a.has_transport || '', a.home_lat || '', a.home_lng || '', a.home_maps_link || '',
+        a.education_degree || '', a.license_status || '', a.syndicate_member || '', a.has_certs || '', a.certs_detail || '',
+        a.years_experience || '', a.currently_employed || '', join(a.worked_departments), a.previous_hospital_names || '', a.has_experience_certs || '',
+        a.home_care_exp || '', join(a.home_care_areas), join(a.home_care_problems), join(a.nurse_services), a.services_skill_level || '', a.most_requested_services || '',
+        a.availability_frequency || '', join(a.available_days), join(a.available_shifts), a.emergency_requests || '',
+        a.self_rating_competence || '', a.patient_satisfaction_rating || '', a.prior_complaint || '', a.nurse_cancelled_before || '', a.patient_cancelled_before || '', a.professional_reference || '',
+        a.referral_source || '', a.why_join_cure || '', a.used_digital_platform || '', a.has_smartphone_internet || '', a.agree_gps_tracking || '', a.readiness_commitments || '', a.additional_notes || '',
         s.identity_verification || '', s.qualification || '', s.experience || '', s.service_capability || '',
         s.availability || '', s.geographic_coverage || '', s.professional_readiness || '', s.reliability_initial || '', s.initial_score_100 || ''
       ]);
     }
 
-    // 2. Save sensitive documents into private Drive folder (if configured)
+    // Upload files to Drive folder if configured
     const fileLinks = {};
     if (PROVIDER_DRIVE_FOLDER_ID && Array.isArray(rec._files_for_upload)) {
       const folder = DriveApp.getFolderById(PROVIDER_DRIVE_FOLDER_ID);
@@ -95,17 +98,34 @@ function saveProviderOnboarding(params) {
       });
     }
 
-    // 3. Separate Verification Sheet (Restricted to Verification Team)
-    const verSheet = getOrCreateSheet(book, 'Providers_Verification', [
+    // Verification Sheet (all 10 documents)
+    const verHeaders = [
       'رقم الطلب', 'تاريخ التقديم', 'الاسم بالكامل', 'الهاتف الأساسي', 'المسار',
-      'صورة المؤهل', 'رابط المؤهل', 'إثبات القيد/الترخيص', 'رابط الترخيص',
-      'بطاقة الهوية', 'رابط الهوية', 'حالة التحقق', 'ملاحظات اللجنة'
-    ]);
+      'صورة شخصية', 'رابط الصورة الشخصية',
+      'البطاقة (الأمام)', 'رابط البطاقة (الأمام)',
+      'البطاقة (الخلف)', 'رابط البطاقة (الخلف)',
+      'شهادة التخرج', 'رابط شهادة التخرج',
+      'شهادة الامتياز', 'رابط شهادة الامتياز',
+      'ترخيص مزاولة المهنة', 'رابط الترخيص',
+      'كارنيه النقابة', 'رابط الكارنيه',
+      'فيش جنائي', 'رابط الفيش الجنائي',
+      'شهادات الخبرة', 'رابط شهادات الخبرة',
+      'السيرة الذاتية CV', 'رابط CV',
+      'حالة التحقق', 'ملاحظات اللجنة'
+    ];
+    const verSheet = getOrCreateSheet(book, 'Providers_Verification', verHeaders);
     verSheet.appendRow([
       rec.id, rec.submitted_at, v.full_name || a.full_name || '', v.phone_primary || a.phone_primary || '', rec.track || '',
+      v.doc_personal_photo_uploaded ? 'نعم' : 'لا', fileLinks.doc_personal_photo || v.doc_personal_photo_name || '',
+      v.doc_national_id_front_uploaded ? 'نعم' : 'لا', fileLinks.doc_national_id_front || v.doc_national_id_front_name || '',
+      v.doc_national_id_back_uploaded ? 'نعم' : 'لا', fileLinks.doc_national_id_back || v.doc_national_id_back_name || '',
       v.doc_degree_uploaded ? 'نعم' : 'لا', fileLinks.doc_degree || v.doc_degree_name || '',
+      v.doc_internship_uploaded ? 'نعم' : 'لا', fileLinks.doc_internship || v.doc_internship_name || '',
       v.doc_license_uploaded ? 'نعم' : 'لا', fileLinks.doc_license || v.doc_license_name || '',
-      v.doc_national_id_uploaded ? 'نعم' : 'لا', fileLinks.doc_national_id || v.doc_national_id_name || '',
+      v.doc_syndicate_uploaded ? 'نعم' : 'لا', fileLinks.doc_syndicate || v.doc_syndicate_name || '',
+      v.doc_criminal_record_uploaded ? 'نعم' : 'لا', fileLinks.doc_criminal_record || v.doc_criminal_record_name || '',
+      v.doc_experience_certs_uploaded ? 'نعم' : 'لا', fileLinks.doc_experience_certs || v.doc_experience_certs_name || '',
+      v.doc_cv_uploaded ? 'نعم' : 'لا', fileLinks.doc_cv || v.doc_cv_name || '',
       'قيد مراجعة البيانات', ''
     ]);
 
@@ -123,6 +143,14 @@ function getOrCreateSheet(book, name, headers) {
     sheet.appendRow(headers);
     sheet.setFrozenRows(1);
     sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
+    return sheet;
+  }
+  // If sheet already exists, ensure any new columns are appended to Row 1 cleanly
+  const lastCol = sheet.getLastColumn();
+  const existing = lastCol > 0 ? sheet.getRange(1, 1, 1, lastCol).getValues()[0] : [];
+  const missing = headers.filter(h => existing.indexOf(h) === -1);
+  if (missing.length > 0) {
+    sheet.getRange(1, lastCol + 1, 1, missing.length).setValues([missing]).setFontWeight('bold');
   }
   return sheet;
 }
