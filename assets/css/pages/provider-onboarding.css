@@ -1150,3 +1150,140 @@
     flex-direction: column;
   }
 }
+
+/* ── Scientific Recruitment Components (v2) ───────────────── */
+.po-same-toggle {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--po-border);
+  background: var(--po-primary-50);
+  color: var(--po-primary-dark);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.po-same-toggle:hover { background: var(--po-primary-100); }
+
+.po-bars-wrap { display: flex; flex-direction: column; gap: 14px; }
+.po-bars-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  background: var(--po-primary-50);
+  border: 1px solid var(--po-primary-100);
+  border-radius: var(--po-radius-sm);
+  font-size: 12px;
+  color: var(--po-body);
+}
+.po-bars-legend strong { color: var(--po-primary-dark); margin-left: 3px; }
+.po-bars-row {
+  padding: 12px 14px;
+  border: 1px solid var(--po-border);
+  border-radius: var(--po-radius-sm);
+  background: #fff;
+}
+.po-bars-label { font-weight: 700; font-size: 14.5px; color: var(--po-ink); margin-bottom: 10px; }
+.po-bars-scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.po-bars-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 6px;
+  border: 1px solid var(--po-border);
+  border-radius: 10px;
+  background: var(--po-bg);
+  color: var(--po-body);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+}
+.po-bars-btn strong { font-size: 15px; color: var(--po-ink); }
+.po-bars-btn small { font-size: 10.5px; line-height: 1.25; }
+.po-bars-btn.selected {
+  background: var(--po-primary);
+  border-color: var(--po-primary);
+  color: #fff;
+}
+.po-bars-btn.selected strong { color: #fff; }
+
+.po-sjt-scenario {
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  border-radius: var(--po-radius-md);
+  background: linear-gradient(135deg, #f4f4ff 0%, #eef2ff 100%);
+  border-right: 4px solid var(--po-primary);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--po-ink);
+}
+
+.po-likert-wrap { display: flex; flex-direction: column; gap: 14px; }
+.po-likert-row {
+  padding: 14px;
+  border: 1px solid var(--po-border);
+  border-radius: var(--po-radius-sm);
+  background: #fff;
+}
+.po-likert-text { font-weight: 700; font-size: 14.5px; color: var(--po-ink); margin-bottom: 10px; }
+
+.po-sched-grid {
+  display: grid;
+  grid-template-columns: 96px repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+}
+.po-sched-head {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--po-primary-dark);
+  text-align: center;
+  padding: 8px 4px;
+  background: var(--po-primary-50);
+  border-radius: 8px;
+}
+.po-sched-day { font-weight: 700; font-size: 13.5px; color: var(--po-ink); padding: 6px; }
+.po-sched-cell {
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--po-border);
+  background: #fff;
+  color: var(--po-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.po-sched-cell.selected {
+  background: var(--po-success-bg);
+  border-color: var(--po-success);
+  color: var(--po-success);
+}
+
+.po-rjp-box {
+  padding: 16px 18px;
+  border-radius: var(--po-radius-md);
+  background: var(--po-warn-bg);
+  border: 1px solid var(--po-warn-border);
+  color: var(--po-warn-text);
+  margin-bottom: 12px;
+}
+.po-rjp-box h4 { margin: 0 0 8px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.po-rjp-box ul { margin: 0; padding-right: 18px; font-size: 13.5px; line-height: 1.7; }
+
+.po-ko-box { text-align: center; padding: 18px 8px; }
+.po-ko-icon { font-size: 46px; color: var(--po-danger); margin-bottom: 10px; }
+.po-ko-box h2 { margin: 0 0 10px; font-size: 21px; }
+.po-ko-box p { color: var(--po-body); font-size: 14.5px; line-height: 1.7; max-width: 480px; margin: 0 auto 12px; }
+
+@media (max-width: 640px) {
+  .po-bars-scale { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .po-sched-grid { grid-template-columns: 70px repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .po-sched-cell { padding: 8px 4px; font-size: 11.5px; }
+}

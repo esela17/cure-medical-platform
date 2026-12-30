@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="assets/css/tokens.css?v=20261019_v1_pure_purple" />
   <link rel="stylesheet" href="assets/css/base.css?v=20261019_v1_pure_purple" />
-  <link rel="stylesheet" href="assets/css/pages/provider-onboarding.css?v=20261227_v2" />
+  <link rel="stylesheet" href="assets/css/pages/provider-onboarding.css?v=20261230_v3" />
 </head>
 <body class="po-body">
 
@@ -54,7 +54,7 @@
       </a>
 
       <div class="po-header-meta">
-        <span class="po-eta-pill"><i class="far fa-clock"></i> 5–7 دقائق</span>
+        <span class="po-eta-pill"><i class="far fa-clock"></i> 12–15 دقيقة</span>
         <a href="careers.html" class="po-exit-link">العودة للوظائف</a>
       </div>
     </div>
@@ -77,13 +77,13 @@
       <h1>انضم إلى شبكة <span>كيور CURE</span> بخطوات سريعة</h1>
 
       <div class="po-pipeline">
-        <div class="po-pipe-item"><span>01</span><strong>المعلومات الشخصية</strong><small>الهوية والمواصلات</small></div>
-        <div class="po-pipe-item"><span>02</span><strong>المؤهل والأوراق</strong><small>التراخيص والنقابة</small></div>
-        <div class="po-pipe-item"><span>03</span><strong>الخبرة المهنية</strong><small>المستشفيات والأقسام</small></div>
-        <div class="po-pipe-item"><span>04</span><strong>التمريض المنزلي</strong><small>الخدمات والمناطق</small></div>
-        <div class="po-pipe-item"><span>05</span><strong>التوافر</strong><small>الأيام والفترات</small></div>
-        <div class="po-pipe-item"><span>06</span><strong>الموثوقية</strong><small>التقييم والمراجع</small></div>
-        <div class="po-pipe-item"><span>07</span><strong>الانضمام لـ CURE</strong><small>السياسات والتفعيل</small></div>
+        <div class="po-pipe-item"><span>00</span><strong>بوابة الأهلية</strong><small>تحديد المسار (A / B / C)</small></div>
+        <div class="po-pipe-item"><span>01</span><strong>الهوية والموقع</strong><small>البيانات الشخصية وGPS</small></div>
+        <div class="po-pipe-item"><span>02</span><strong>المؤهلات والخبرة</strong><small>التراخيص والسجل المهني</small></div>
+        <div class="po-pipe-item"><span>03</span><strong>المهارات (BARS)</strong><small>تقييم عملي لكل خدمة</small></div>
+        <div class="po-pipe-item"><span>04</span><strong>مواقف ميدانية</strong><small>اختبار SJT لسلامة المريض</small></div>
+        <div class="po-pipe-item"><span>05</span><strong>التغطية والتطبيق</strong><small>الكمبوندات وجدول التوافر</small></div>
+        <div class="po-pipe-item"><span>06</span><strong>المستندات</strong><small>التوثيق والموافقات</small></div>
       </div>
 
       <div class="po-resume-banner" id="poResumeBanner" hidden>
@@ -141,7 +141,9 @@
     <!-- Success / Completion Screen -->
     <section class="po-done-card" id="poDone" hidden>
       <div class="po-done-icon"><i class="fas fa-check"></i></div>
-      <h2>تم التسجيل بنجاح</h2>
+      <h2>تم استلام طلبك بنجاح</h2>
+      <p id="poDoneId" style="font-weight:700;color:#5256eb;margin:8px 0 4px;"></p>
+      <p style="color:#474a63;font-size:14px;max-width:460px;margin:0 auto;">سيقوم فريق التوظيف والجودة الطبية بمراجعة ملفك والتواصل معك عبر واتساب أو الهاتف لتحديد موعد الخطوة التالية.</p>
       <div class="po-done-actions" style="margin-top: 22px;">
         <a href="https://wa.me/201070203636" target="_blank" rel="noopener" class="po-btn-wa">
           <i class="fab fa-whatsapp"></i>
@@ -169,6 +171,6 @@
       apiUrl: '/api/provider-onboarding',
     };
   </script>
-  <script src="assets/js/provider-onboarding.js?v=20261229_v6"></script>
+  <script type="module" src="assets/js/provider-onboarding.js?v=20261230_v7"></script>
 </body>
 </html>

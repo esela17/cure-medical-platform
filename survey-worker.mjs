@@ -1,6 +1,7 @@
 import { bank, route } from './assets/js/survey-questions.js';
 import { assignment, bank as nextBank, isEmergency, pricingQuestion, route as nextRoute, supportedEpisodeRevisions } from './assets/js/survey-v2.js';
 import { validPhone } from './assets/js/survey-contact.js';
+import { SCHEMA_VERSION, sanitizeApplication, buildGasPayload } from './assets/js/provider-schema.mjs';
 
 function valid(payload) {
   if (!payload || payload.version !== 'cure-market-1' ||
@@ -75,7 +76,11 @@ export default {
     try {
       payload = JSON.parse(raw);
       if (provider) {
-        if (!payload || typeof payload.id !== 'string' || !payload.answers || typeof payload.answers !== 'object') {
+        if (payload?.version === SCHEMA_VERSION) {
+          const clean = sanitizeApplication(payload);
+          if (!clean) return Response.json({ error: 'validation' }, { status: 400 });
+          payload = buildGasPayload(clean);
+        } else if (!payload || typeof payload.id !== 'string' || !payload.answers || typeof payload.answers !== 'object') {
           return Response.json({ error: 'validation' }, { status: 400 });
         }
       } else {

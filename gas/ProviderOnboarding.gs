@@ -35,6 +35,9 @@ function saveProviderOnboarding(params) {
   lock.waitLock(15000);
   try {
     const rec = JSON.parse(params.provider_payload || '{}');
+    if (rec.version === 'cure-provider-2' && rec.id && rec.sheets) {
+      return saveProviderOnboardingV2_(_poBook(), rec);
+    }
     if (!rec.id || !rec.answers) return _poJson({ error: 'invalid_payload' });
 
     const book = _poBook();
@@ -156,13 +159,70 @@ function saveProviderOnboarding(params) {
   }
 }
 
+function saveProviderOnboardingV2_(book, rec) {
+  const fileLinks = {};
+  if (PROVIDER_DRIVE_FOLDER_ID && Array.isArray(rec.files) && rec.files.length > 0) {
+    try {
+      const root = DriveApp.getFolderById(PROVIDER_DRIVE_FOLDER_ID);
+      const sub = root.createFolder((rec.id + ' - ' + (rec.folder_label || '')).trim().slice(0, 120));
+      fileLinks.__folder = sub.getUrl();
+      rec.files.forEach(f => {
+        if (!f || !f.dataUrl) return;
+        const parts = String(f.dataUrl).split(',');
+        if (parts.length !== 2) return;
+        const bytes = Utilities.base64Decode(parts[1]);
+        const blob = Utilities.newBlob(bytes, f.mimeType || 'application/octet-stream', rec.id + '_' + f.key + '_' + f.name);
+        fileLinks[f.key] = sub.createFile(blob).getUrl();
+      });
+    } catch (driveErr) {
+      console.error('[Cure] Drive upload skipped:', driveErr);
+    }
+  }
+
+  const fileCols = rec.file_columns || {};
+  Object.keys(rec.sheets).forEach(sheetName => {
+    const pairs = rec.sheets[sheetName];
+    if (!Array.isArray(pairs) || pairs.length === 0) return;
+    if (sheetName === 'Providers_Verification') {
+      pairs.forEach(pair => {
+        Object.keys(fileLinks).forEach(fk => {
+          if (fileCols[fk] && pair[0] === fileCols[fk]) pair[1] = fileLinks[fk];
+        });
+      });
+    }
+    const headers = pairs.map(p => p[0]);
+    const sheet = getOrCreateSheet(book, sheetName, headers);
+    const allHeaders = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+    const row = new Array(allHeaders.length).fill('');
+    pairs.forEach(p => {
+      const idx = allHeaders.indexOf(p[0]);
+      if (idx !== -1) row[idx] = p[1] === undefined || p[1] === null ? '' : p[1];
+    });
+    sheet.appendRow(row);
+
+    if (sheetName === 'Providers_Pipeline' && Array.isArray(rec.pipeline_stages) && rec.pipeline_stages.length > 0) {
+      const stageCol = allHeaders.indexOf('المرحلة') + 1;
+      if (stageCol > 0) {
+        const rule = SpreadsheetApp.newDataValidation().requireValueInList(rec.pipeline_stages, true).build();
+        sheet.getRange(sheet.getLastRow(), stageCol).setDataValidation(rule);
+      }
+    }
+  });
+
+  SpreadsheetApp.flush();
+  return _poJson({ saved: rec.id, version: rec.version });
+}
+
 function getOrCreateSheet(book, name, headers) {
   let sheet = book.getSheetByName(name);
   if (!sheet) {
     sheet = book.insertSheet(name);
     sheet.appendRow(headers);
     sheet.setFrozenRows(1);
-    sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
+    sheet.getRange(1, 1, 1, headers.length)
+      .setBackground('#5256eb')
+      .setFontColor('#ffffff')
+      .setFontWeight('bold');
     return sheet;
   }
   // If sheet already exists, ensure any new columns are appended to Row 1 cleanly
@@ -170,7 +230,11 @@ function getOrCreateSheet(book, name, headers) {
   const existing = lastCol > 0 ? sheet.getRange(1, 1, 1, lastCol).getValues()[0] : [];
   const missing = headers.filter(h => existing.indexOf(h) === -1);
   if (missing.length > 0) {
-    sheet.getRange(1, lastCol + 1, 1, missing.length).setValues([missing]).setFontWeight('bold');
+    sheet.getRange(1, lastCol + 1, 1, missing.length)
+      .setValues([missing])
+      .setBackground('#5256eb')
+      .setFontColor('#ffffff')
+      .setFontWeight('bold');
   }
   return sheet;
 }
