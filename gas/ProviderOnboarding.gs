@@ -8,7 +8,7 @@
 //   3. Providers_Verification (حالة وروابط المستندات الـ 10 للجنة التحقق)
 // ═══════════════════════════════════════════════════════════════════
 
-var PROVIDER_DRIVE_FOLDER_ID = ''; // اختياري: ضع ID مجلد Drive الخاص بمستندات التحقق
+var PROVIDER_DRIVE_FOLDER_ID = '16QgGtZz9ScJXkAybAXqLpSj_h3UUjnuY'; // مجلد CURE - Provider Verification Docs على Drive
 var FALLBACK_SPREADSHEET_ID = '1SVze2npO8mwXgOpGqiYaA_EM4tru-X3p511iXhewmuw';
 
 function _poJson(obj) {
