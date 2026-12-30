@@ -8,16 +8,36 @@
 //   3. Providers_Verification (حالة وروابط المستندات الـ 10 للجنة التحقق)
 // ═══════════════════════════════════════════════════════════════════
 
-const PROVIDER_DRIVE_FOLDER_ID = ''; // اختياري: ضع ID مجلد Drive الخاص بمستندات التحقق
+var PROVIDER_DRIVE_FOLDER_ID = ''; // اختياري: ضع ID مجلد Drive الخاص بمستندات التحقق
+var FALLBACK_SPREADSHEET_ID = '1SVze2npO8mwXgOpGqiYaA_EM4tru-X3p511iXhewmuw';
+
+function _poJson(obj) {
+  if (typeof jsonResponse === 'function') return jsonResponse(obj);
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function _poBook() {
+  const id = (typeof CONFIG !== 'undefined' && CONFIG.spreadsheetId) ? CONFIG.spreadsheetId : FALLBACK_SPREADSHEET_ID;
+  return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+}
 
 function saveProviderOnboarding(params) {
+  params = (params && params.parameter) ? params.parameter : (params || {});
+  if (!params.provider_payload) {
+    return _poJson({
+      error: 'missing_provider_payload',
+      hint: 'هذه الدالة تُستدعى عبر POST من الموقع. للاختبار من المحرر، اختر دالة testSaveProviderOnboarding واضغط تشغيل.'
+    });
+  }
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
     const rec = JSON.parse(params.provider_payload || '{}');
-    if (!rec.id || !rec.answers) return jsonResponse({ error: 'invalid_payload' });
+    if (!rec.id || !rec.answers) return _poJson({ error: 'invalid_payload' });
 
-    const book = SpreadsheetApp.openById(CONFIG.spreadsheetId);
+    const book = _poBook();
     const a = rec.answers || {};
     const s = rec.scores || {};
     const v = rec.verification || {};
@@ -130,7 +150,7 @@ function saveProviderOnboarding(params) {
     ]);
 
     SpreadsheetApp.flush();
-    return jsonResponse({ saved: rec.id });
+    return _poJson({ saved: rec.id });
   } finally {
     lock.releaseLock();
   }
@@ -153,4 +173,70 @@ function getOrCreateSheet(book, name, headers) {
     sheet.getRange(1, lastCol + 1, 1, missing.length).setValues([missing]).setFontWeight('bold');
   }
   return sheet;
+}
+
+
+function testSaveProviderOnboarding() {
+  const sample = {
+    id: 'CURE-TEST01',
+    submitted_at: new Date().toISOString(),
+    track: 'nurse',
+    provider_type_label: 'ممرض / ممرضة – خبرة 4 سنوات فأكثر',
+    answers: {
+      full_name: 'اختبار تجربة النظام',
+      age: '27',
+      gender: 'ذكر',
+      phone_primary: '01070203636',
+      phone_whatsapp: '01070203636',
+      governorate: 'القاهرة',
+      city_center: 'مدينة نصر',
+      district: 'عباس العقاد',
+      address_detail: 'شارع تجريبي',
+      has_transport: 'سيارة',
+      education_degree: 'بكالوريوس تمريض',
+      license_status: 'سارٍ',
+      syndicate_member: 'نعم',
+      years_experience: 'أكثر من 5 سنوات',
+      currently_employed: 'نعم، دوام جزئي',
+      worked_departments: ['ICU – العناية المركزة', 'ER – الطوارئ'],
+      previous_hospital_names: 'مستشفى تجريبي',
+      has_experience_certs: 'نعم',
+      home_care_exp: 'نعم، بشكل مستمر',
+      home_care_areas: ['مدينة نصر', 'الشيخ زايد'],
+      nurse_services: ['تركيب المحاليل الوريدية (IV Cannulation)', 'رعاية كبار السن'],
+      availability_frequency: 'متاح يومياً',
+      available_days: ['السبت', 'الأحد'],
+      available_shifts: ['صباحاً', 'مساءً'],
+      emergency_requests: 'نعم',
+      self_rating_competence: '5 – ممتاز',
+      patient_satisfaction_rating: '5 – راضٍ جداً',
+      prior_complaint: 'لا',
+      nurse_cancelled_before: 'لا',
+      patient_cancelled_before: 'لا',
+      referral_source: 'Facebook',
+      why_join_cure: 'اختبار الربط مع جوجل شيت',
+      used_digital_platform: 'نعم',
+      has_smartphone_internet: 'نعم',
+      agree_gps_tracking: 'نعم',
+      readiness_commitments: 'نعم'
+    },
+    scores: {
+      identity_verification: 90,
+      qualification: 95,
+      experience: 100,
+      service_capability: 80,
+      availability: 90,
+      geographic_coverage: 95,
+      professional_readiness: 95,
+      reliability_initial: 100,
+      initial_score_100: 93,
+      internal_recommendation: 'طلب جديد (أولوية مراجعة عالية)'
+    },
+    verification: {
+      full_name: 'اختبار تجربة النظام',
+      phone_primary: '01070203636'
+    }
+  };
+  const res = saveProviderOnboarding({ provider_payload: JSON.stringify(sample) });
+  Logger.log(res.getContent());
 }

@@ -116,11 +116,19 @@ export default {
         body: new URLSearchParams(formFields),
         signal: AbortSignal.timeout(20000),
       });
-      const stored = await result.json();
+      const rawText = await result.text();
+      let stored = {};
+      try {
+        stored = JSON.parse(rawText);
+      } catch {
+        return Response.json({ error: 'storage_unavailable', reason: 'gas_non_json', status: result.status, isHtml: rawText.trim().startsWith('<') }, { status: 502 });
+      }
       if (result.ok && stored.saved === payload.id) return Response.json({ saved: stored.saved });
-    } catch {
-      return Response.json({ error: 'storage_unavailable' }, { status: 502 });
+      return Response.json({ error: 'storage_unavailable', reason: stored.error || 'unexpected_gas_response', status: result.status }, { status: 502 });
+    } catch (err) {
+      const msg = String(err?.message || '');
+      const reason = err?.name === 'TimeoutError' ? 'gas_timeout' : (msg.includes('URL') ? 'invalid_gas_url' : (err?.name || 'fetch_failed'));
+      return Response.json({ error: 'storage_unavailable', reason }, { status: 502 });
     }
-    return Response.json({ error: 'storage_unavailable' }, { status: 502 });
   },
 };
