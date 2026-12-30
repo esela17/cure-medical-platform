@@ -73,7 +73,6 @@ const QUESTIONS = [
     title: 'اختر المسار المناسب لك في شبكة CURE',
     hint: 'يتم تخصيص الأسئلة والمواقف الميدانية والمستندات تلقائياً حسب مسارك.',
     required: true,
-    autoAdvance: true,
     options: [
       { value: 'A', label: 'المسار A: ممرض / ممرضة مرخص', sub: 'بكالوريوس أو معهد فني تمريض + ترخيص مزاولة مهنة من وزارة الصحة', icon: 'fa-user-nurse' },
       { value: 'B', label: 'المسار B: فني / مساعد تمريض', sub: 'دبلوم تمريض أو خبرة تمريضية موثقة بدون ترخيص مزاولة كامل', icon: 'fa-stethoscope' },
@@ -688,6 +687,13 @@ function compressImageIfNeeded(file) {
   });
 }
 
+function setBgSlide(idx) {
+  const slides = document.querySelectorAll('#poBgStage .po-bg-slide');
+  if (!slides.length) return;
+  const target = ((idx % slides.length) + slides.length) % slides.length;
+  slides.forEach((s, i) => s.classList.toggle('active', i === target));
+}
+
 function renderCurrentQuestion() {
   clearError();
   const qs = activeQuestions();
@@ -697,6 +703,9 @@ function renderCurrentQuestion() {
   }
   if (currentIndex < 0) currentIndex = 0;
   const q = qs[currentIndex];
+  const stageNum = parseInt(q.stage, 10) || 0;
+  const bgIdx = stageNum <= 2 ? 0 : stageNum <= 5 ? 2 : stageNum <= 8 ? 1 : 3;
+  setBgSlide(bgIdx);
 
   elCard.classList.remove('po-anim-enter');
   void elCard.offsetWidth;
@@ -761,7 +770,6 @@ function renderCurrentQuestion() {
         saveDraft();
         grid.querySelectorAll('.po-choice').forEach(c => c.classList.remove('selected'));
         label.classList.add('selected');
-        if (q.autoAdvance) setTimeout(() => goNext(), 160);
       });
       grid.appendChild(label);
     });
@@ -1365,6 +1373,7 @@ async function finishSubmission() {
   }
 
   clearDraft();
+  setBgSlide(3);
   elStage.hidden = true;
   elStepper.hidden = true;
   elTopBar.style.width = '100%';
@@ -1404,11 +1413,10 @@ function init() {
     goNext();
   });
 
-  document.addEventListener('keydown', e => {
-    if (elStage.hidden) return;
-    if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'BUTTON') {
+  // Prevent Enter key from accidentally advancing — user must click "التالي"
+  elForm.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.type !== 'submit') {
       e.preventDefault();
-      goNext();
     }
   });
 }
