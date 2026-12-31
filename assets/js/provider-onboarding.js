@@ -1,8 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════
-   CURE — Scientific Provider Recruitment Engine (v2)
-   3 Tracks (A: Licensed Nurse, B: Assistant Nurse, C: Elderly Caregiver)
-   11-Stage Flow · Knock-outs · BARS Matrix · Randomized SJT ·
-   Integrity + Attention Check · Zones + Schedule Grid · RJP
+   CURE — Provider Recruitment Engine (v3 UX + 4-Language i18n)
+   Compact Mobile-First Cards · High-Contrast Q/A Separation ·
+   Custom Pill Pickers (no native <select>) · Scroll-to-Top ·
+   Explicit Next-Only Navigation · Track B includes Students
    ═══════════════════════════════════════════════════════════════ */
 import {
   SCHEMA_VERSION,
@@ -23,34 +23,197 @@ import {
 } from './provider-schema.mjs';
 
 const DRAFT_KEY = 'cure_provider_draft_v3';
+const LANG_KEY = 'cure_provider_lang_v1';
 
-const EGYPT_GOVS = [
-  'الفيوم', 'الجيزة', 'القاهرة', 'الإسكندرية', 'القليوبية', 'الدقهلية',
-  'الشرقية', 'الغربية', 'المنوفية', 'البحيرة', 'كفر الشيخ', 'دمياط',
-  'بورسعيد', 'الإسماعيلية', 'السويس', 'بني سويف', 'المنيا', 'أسيوط',
-  'سوهاج', 'قنا', 'الأقصر', 'أسوان', 'البحر الأحمر', 'مطروح',
-  'الوادي الجديد', 'شمال سيناء', 'جنوب سيناء',
+const PRIORITY_GOVS = ['القاهرة', 'الجيزة', 'الفيوم', 'الإسكندرية', 'القليوبية'];
+const OTHER_GOVS = [
+  'الدقهلية', 'الشرقية', 'الغربية', 'المنوفية', 'البحيرة', 'كفر الشيخ',
+  'دمياط', 'بورسعيد', 'الإسماعيلية', 'السويس', 'بني سويف', 'المنيا',
+  'أسيوط', 'سوهاج', 'قنا', 'الأقصر', 'أسوان', 'البحر الأحمر',
+  'مطروح', 'الوادي الجديد', 'شمال سيناء', 'جنوب سيناء',
 ];
 
+const I18N = {
+  ar: {
+    dir: 'rtl',
+    header_sub: 'بوابة مقدمي الخدمة',
+    back_careers: 'الوظائف',
+    intro_badge: 'كيور CURE للرعاية الطبية المنزلية',
+    intro_title: 'انضم إلى أقوى شبكة <span>رعاية منزلية</span> في مصر',
+    intro_lead: 'كيور منصة ذكية تربط الممرضين المرخصين، طلاب ومساعدي التمريض، ومرافقي كبار السن بحالات موثقة في القاهرة والجيزة وأكتوبر وزايد والفيوم — بتسعير عادل وحماية كاملة عبر التطبيق.',
+    feat1_t: 'حالات قريبة منك',
+    feat1_d: 'نرشح لك الطلبات داخل نطاقك ومناطقك فقط.',
+    feat2_t: 'دخل مرن ومضمون',
+    feat2_d: 'اختر أيامك وفتراتك واستلم مستحقاتك بانتظام.',
+    feat3_t: 'بيئة عمل آمنة وموثقة',
+    feat3_d: 'دعم فوري من غرفة العمليات وتدريب مستمر.',
+    resume_msg: 'لديك طلب غير مكتمل محفوظ على هذا الجهاز.',
+    resume_btn: 'استكمال الطلب',
+    reset_btn: 'البدء من جديد',
+    start_btn: 'ابدأ التقديم الآن',
+    intro_note: 'بطاقات قصيرة وسريعة · يتم حفظ إجاباتك تلقائياً',
+    prev_btn: 'السابق',
+    next_btn: 'التالي',
+    submit_btn: 'إرسال الطلب',
+    sending_btn: 'جارٍ إرسال الطلب...',
+    done_title: 'تم استلام طلبك بنجاح',
+    done_sub: 'سيقوم فريق التوظيف والجودة الطبية في كيور بمراجعة ملفك والتواصل معك عبر واتساب أو الهاتف خلال 48 ساعة.',
+    wa_btn: 'تواصل معنا على واتساب',
+    fb_btn: 'تابعنا على فيسبوك',
+    privacy: 'سياسة الخصوصية',
+    ref_prefix: 'رقم طلبك المرجعي:',
+    prog_start: 'بداية سريعة',
+    prog_mid: 'تقدم ممتاز!',
+    prog_near: 'قربت تخلص!',
+    prog_last: 'آخر خطوة!',
+    err_pick_one: 'من فضلك اختر إجابة واحدة ثم اضغط التالي.',
+    err_pick_multi: 'من فضلك اختر خياراً واحداً على الأقل.',
+    err_fill: 'من فضلك أكمل:',
+    err_send: 'تعذر إرسال الطلب حالياً. تأكد من الإنترنت وحاول مرة أخرى.',
+    show_more_govs: 'عرض باقي المحافظات',
+    hide_more_govs: 'إخفاء باقي المحافظات',
+  },
+  en: {
+    dir: 'ltr',
+    header_sub: 'Provider Portal',
+    back_careers: 'Careers',
+    intro_badge: 'CURE Home Healthcare Network',
+    intro_title: 'Join Egypt’s Smart <span>Home Care</span> Network',
+    intro_lead: 'CURE connects licensed nurses, nursing students & assistants, and elderly caregivers with verified cases across Cairo, Giza, 6th of October, Sheikh Zayed, and Fayoum — with fair pay and full app protection.',
+    feat1_t: 'Nearby Requests',
+    feat1_d: 'Receive visits matched to your chosen zones.',
+    feat2_t: 'Flexible, Fair Pay',
+    feat2_d: 'Choose your days & shifts with reliable payouts.',
+    feat3_t: 'Safe & Verified',
+    feat3_d: '24/7 operations support and continuous training.',
+    resume_msg: 'You have an unfinished application saved on this device.',
+    resume_btn: 'Resume Application',
+    reset_btn: 'Start Over',
+    start_btn: 'Start Application',
+    intro_note: 'Short quick cards · Your answers auto-save',
+    prev_btn: 'Back',
+    next_btn: 'Next',
+    submit_btn: 'Submit Application',
+    sending_btn: 'Submitting...',
+    done_title: 'Application Received',
+    done_sub: 'CURE’s medical recruitment team will review your profile and reach out via WhatsApp or phone within 48 hours.',
+    wa_btn: 'Chat on WhatsApp',
+    fb_btn: 'Follow on Facebook',
+    privacy: 'Privacy Policy',
+    ref_prefix: 'Reference ID:',
+    prog_start: 'Quick start',
+    prog_mid: 'Great progress!',
+    prog_near: 'Almost done!',
+    prog_last: 'Final step!',
+    err_pick_one: 'Please choose one option, then tap Next.',
+    err_pick_multi: 'Please select at least one option.',
+    err_fill: 'Please complete:',
+    err_send: 'Could not submit right now. Check your internet connection and retry.',
+    show_more_govs: 'Show other governorates',
+    hide_more_govs: 'Hide other governorates',
+  },
+  fr: {
+    dir: 'ltr',
+    header_sub: 'Portail Prestataires',
+    back_careers: 'Carrières',
+    intro_badge: 'CURE Soins Médicaux à Domicile',
+    intro_title: 'Rejoignez le réseau <span>Soins à Domicile</span> CURE',
+    intro_lead: 'CURE relie les infirmiers diplômés, étudiants/aides-soignants et accompagnateurs seniors à des demandes vérifiées au Caire, Gizeh, Octobre, Zayed et Fayoum.',
+    feat1_t: 'Visites proches',
+    feat1_d: 'Recevez uniquement des demandes dans vos zones.',
+    feat2_t: 'Revenus flexibles',
+    feat2_d: 'Choisissez vos horaires avec paiements réguliers.',
+    feat3_t: 'Sécurité & Suivi',
+    feat3_d: 'Support opérationnel et formation continue.',
+    resume_msg: 'Vous avez une candidature en cours enregistrée sur cet appareil.',
+    resume_btn: 'Reprendre',
+    reset_btn: 'Recommencer',
+    start_btn: 'Commencer maintenant',
+    intro_note: 'Cartes courtes · Sauvegarde automatique',
+    prev_btn: 'Précédent',
+    next_btn: 'Suivant',
+    submit_btn: 'Envoyer la candidature',
+    sending_btn: 'Envoi en cours...',
+    done_title: 'Candidature reçue',
+    done_sub: 'Notre équipe médicale examinera votre dossier et vous contactera sous 48h via WhatsApp ou téléphone.',
+    wa_btn: 'Contacter sur WhatsApp',
+    fb_btn: 'Suivre sur Facebook',
+    privacy: 'Confidentialité',
+    ref_prefix: 'Référence :',
+    prog_start: 'Bon début',
+    prog_mid: 'Très bien !',
+    prog_near: 'Presque fini !',
+    prog_last: 'Dernière étape !',
+    err_pick_one: 'Veuillez choisir une réponse puis cliquer sur Suivant.',
+    err_pick_multi: 'Veuillez sélectionner au moins une option.',
+    err_fill: 'Veuillez compléter :',
+    err_send: 'Échec de l’envoi. Vérifiez votre connexion et réessayez.',
+    show_more_govs: 'Afficher les autres gouvernorats',
+    hide_more_govs: 'Masquer les autres gouvernorats',
+  },
+  de: {
+    dir: 'ltr',
+    header_sub: 'Anbieter-Portal',
+    back_careers: 'Karriere',
+    intro_badge: 'CURE Häusliche Pflege & Medizin',
+    intro_title: 'Werden Sie Teil des <span>CURE Pflegenetzwerks</span>',
+    intro_lead: 'CURE verbindet examinierte Pflegekräfte, Pflegeschüler/-helfer und Seniorenbegleiter mit geprüften Einsätzen in Kairo, Gizeh, 6. Oktober, Scheich Zayed und Fayoum.',
+    feat1_t: 'Einsätze in Ihrer Nähe',
+    feat1_d: 'Anfragen passend zu Ihren gewählten Gebieten.',
+    feat2_t: 'Flexibles Einkommen',
+    feat2_d: 'Freie Schichtwahl und zuverlässige Auszahlung.',
+    feat3_t: 'Sicher & Geprüft',
+    feat3_d: 'Direkter Support und kontinuierliche Schulung.',
+    resume_msg: 'Eine unvollständige Bewerbung ist auf diesem Gerät gespeichert.',
+    resume_btn: 'Fortsetzen',
+    reset_btn: 'Neu starten',
+    start_btn: 'Jetzt bewerben',
+    intro_note: 'Kurze Karten · Automatische Speicherung',
+    prev_btn: 'Zurück',
+    next_btn: 'Weiter',
+    submit_btn: 'Bewerbung absenden',
+    sending_btn: 'Wird gesendet...',
+    done_title: 'Bewerbung eingegangen',
+    done_sub: 'Unser Recruiting-Team prüft Ihr Profil und meldet sich innerhalb von 48 Stunden per WhatsApp oder Telefon.',
+    wa_btn: 'WhatsApp-Kontakt',
+    fb_btn: 'Auf Facebook folgen',
+    privacy: 'Datenschutz',
+    ref_prefix: 'Referenznummer:',
+    prog_start: 'Schneller Start',
+    prog_mid: 'Guter Fortschritt!',
+    prog_near: 'Fast geschafft!',
+    prog_last: 'Letzter Schritt!',
+    err_pick_one: 'Bitte wählen Sie eine Antwort und klicken Sie auf Weiter.',
+    err_pick_multi: 'Bitte wählen Sie mindestens eine Option.',
+    err_fill: 'Bitte ausfüllen:',
+    err_send: 'Senden fehlgeschlagen. Bitte Internet prüfen und erneut versuchen.',
+    show_more_govs: 'Weitere Gouvernements anzeigen',
+    hide_more_govs: 'Ausblenden',
+  },
+};
+
+let currentLang = localStorage.getItem(LANG_KEY) || 'ar';
+if (!I18N[currentLang]) currentLang = 'ar';
+const t = key => I18N[currentLang]?.[key] || I18N.ar[key] || key;
+
 const STAGES_META = {
-  '00': { chip: '00 · بوابة الأهلية', short: 'الأهلية' },
-  '01': { chip: '01 · البيانات الشخصية', short: 'الهوية' },
-  '02': { chip: '02 · المسار والتخصص', short: 'المسار' },
-  '03': { chip: '03 · المؤهلات والتراخيص', short: 'المؤهلات' },
-  '04': { chip: '04 · السجل المهني', short: 'السجل المهني' },
-  '05': { chip: '05 · مصفوفة المهارات (BARS)', short: 'المهارات' },
-  '06': { chip: '06 · مواقف ميدانية (SJT)', short: 'مواقف ميدانية' },
-  '07': { chip: '07 · الالتزام والنزاهة', short: 'الموثوقية' },
-  '08': { chip: '08 · مناطق التغطية والتوافر', short: 'المناطق والتوافر' },
-  '09': { chip: '09 · جاهزية تطبيق CURE', short: 'تطبيق CURE' },
-  '10': { chip: '10 · المستندات والموافقات', short: 'المستندات' },
+  '00': { chip: 'الأهلية والمسار', short: 'المسار' },
+  '01': { chip: 'البيانات الشخصية', short: 'الهوية' },
+  '02': { chip: 'التخصص ونمط العمل', short: 'التخصص' },
+  '03': { chip: 'المؤهلات والشهادات', short: 'المؤهلات' },
+  '04': { chip: 'الخبرة والمراجع', short: 'الخبرة' },
+  '05': { chip: 'المهارات العملية', short: 'المهارات' },
+  '06': { chip: 'مواقف ميدانية', short: 'مواقف' },
+  '07': { chip: 'الالتزام والنزاهة', short: 'النزاهة' },
+  '08': { chip: 'المناطق والتوافر', short: 'التوافر' },
+  '09': { chip: 'تطبيق CURE', short: 'التطبيق' },
+  '10': { chip: 'المستندات والإرسال', short: 'المستندات' },
 };
 
 const isA = a => a.track === 'A';
 const isAB = a => a.track === 'A' || a.track === 'B';
 const isC = a => a.track === 'C';
 
-// Deterministic per-session shuffle for SJT options so order varies per applicant
 const sjtOrderCache = new Map();
 function shuffledOptions(item) {
   if (!sjtOrderCache.has(item.id)) {
@@ -64,66 +227,95 @@ function shuffledOptions(item) {
   return sjtOrderCache.get(item.id);
 }
 
+// Compact, clear, unambiguous micro-cards (2–3 fields max per screen for zero endless scrolling)
 const QUESTIONS = [
-  // ── 00: بوابة الأهلية (Knock-outs + Track) ──
+  // ── 00: المسار وبوابة الأهلية ──
   {
     id: 'track',
     stage: '00',
     type: 'single',
-    title: 'اختر المسار المناسب لك في شبكة CURE',
-    hint: 'يتم تخصيص الأسئلة والمواقف الميدانية والمستندات تلقائياً حسب مسارك.',
+    title: 'ما نوع العمل الذي تتقدم له في كيور؟',
+    hint: 'اختر المسار المناسب لك من القائمة، ثم اضغط على زر التالي بالأسفل.',
     required: true,
     options: [
-      { value: 'A', label: 'المسار A: ممرض / ممرضة مرخص', sub: 'بكالوريوس أو معهد فني تمريض + ترخيص مزاولة مهنة من وزارة الصحة', icon: 'fa-user-nurse' },
-      { value: 'B', label: 'المسار B: فني / مساعد تمريض', sub: 'دبلوم تمريض أو خبرة تمريضية موثقة بدون ترخيص مزاولة كامل', icon: 'fa-stethoscope' },
-      { value: 'C', label: 'المسار C: مرافق كبار سن (غير طبي)', sub: 'رعاية يومية، مساعدة في الحركة والنظافة والتغذية والزهايمر — بدون إجراءات طبية', icon: 'fa-person-cane' },
+      { value: 'A', label: 'ممرض / ممرضة مرخص', sub: 'معك بكالوريوس أو معهد تمريض + ترخيص مزاولة مهنة من وزارة الصحة', icon: 'fa-user-nurse' },
+      { value: 'B', label: 'فني / مساعد تمريض أو طالب تمريض', sub: 'طلاب كليات ومعاهد التمريض، أو خريجو دبلوم التمريض، أو من لا يحمل ترخيص مزاولة بعد', icon: 'fa-user-graduate' },
+      { value: 'C', label: 'مرافق كبار سن (غير طبي)', sub: 'رعاية يومية، حركة، نظافة وتغذية وزهايمر — بدون أي حقن أو إجراءات طبية', icon: 'fa-person-cane' },
     ],
   },
   {
-    id: 'eligibility_gate',
+    id: 'eligibility_1',
     stage: '00',
     type: 'group',
-    title: 'بوابة الأهلية السريعة (60 ثانية)',
-    hint: 'نتأكد من الشروط الأساسية للانضمام قبل استكمال الاستمارة حتى لا نضيع وقتك.',
+    title: 'شروط الانضمام الأساسية (1 من 2)',
+    hint: 'أجب بنعم أو لا على كل سؤال للتأكد من استيفاء شروط العمل في كيور.',
     fields: [
       { key: 'ko_age', label: 'هل عمرك 21 سنة أو أكثر؟', type: 'radio_cards', required: true, options: [{ value: 'نعم', label: 'نعم' }, { value: 'لا', label: 'لا' }] },
       { key: 'ko_id', label: 'هل معك بطاقة رقم قومي سارية؟', type: 'radio_cards', required: true, options: [{ value: 'نعم', label: 'نعم' }, { value: 'لا', label: 'لا' }] },
-      { key: 'ko_area', label: 'هل تقيم أو تستطيع العمل في إحدى مناطق CURE (الفيوم / القاهرة / الجيزة / 6 أكتوبر / الشيخ زايد)؟', type: 'radio_cards', required: true, options: [{ value: 'نعم', label: 'نعم' }, { value: 'لا', label: 'لا (قائمة انتظار التوسع)' }] },
-      { key: 'ko_phone', label: 'هل لديك هاتف ذكي (Android 9+ أو iPhone) وإنترنت دائم لتشغيل تطبيق CURE؟', type: 'radio_cards', required: true, options: [{ value: 'نعم', label: 'نعم' }, { value: 'لا', label: 'لا' }] },
-      { key: 'ko_license', label: 'هل لديك ترخيص مزاولة مهنة التمريض ساري أو قيد الاستخراج؟', type: 'radio_cards', required: true, when: isA, options: [{ value: 'ساري', label: 'ساري' }, { value: 'قيد الاستخراج', label: 'قيد الاستخراج' }, { value: 'لا', label: 'لا يوجد (تحويل تلقائي للمسار B)' }] },
-      { key: 'ko_criminal', label: 'هل تستطيع تقديم فيش جنائي حديث خلال 14 يوماً من القبول؟', type: 'radio_cards', required: true, options: [{ value: 'نعم', label: 'نعم' }, { value: 'لا', label: 'لا' }] },
+      { key: 'ko_phone', label: 'هل معك هاتف ذكي وإنترنت دائم لتشغيل تطبيق CURE؟', type: 'radio_cards', required: true, options: [{ value: 'نعم', label: 'نعم' }, { value: 'لا', label: 'لا' }] },
+    ],
+  },
+  {
+    id: 'eligibility_2',
+    stage: '00',
+    type: 'group',
+    title: 'شروط الانضمام الأساسية (2 من 2)',
+    hint: 'هذه الشروط مطلوبة لسلامة المرضى وتوزيع الطلبات القريبة منك.',
+    fields: [
+      { key: 'ko_area', label: 'هل تستطيع العمل في القاهرة أو الجيزة أو أكتوبر أو زايد أو الفيوم؟', type: 'radio_cards', required: true, options: [{ value: 'نعم', label: 'نعم' }, { value: 'لا', label: 'لا (سجّلني في قائمة الانتظار)' }] },
+      { key: 'ko_license', label: 'ما حالة ترخيص مزاولة المهنة الخاص بك؟', helper: 'لو لم تستخرج الترخيص بعد، سنحوّلك تلقائياً لمسار طلاب ومساعدي التمريض.', type: 'radio_cards', required: true, when: isA, options: [{ value: 'ساري', label: 'معي ترخيص ساري' }, { value: 'قيد الاستخراج', label: 'قيد الاستخراج حالياً' }, { value: 'لا', label: 'لا يوجد ترخيص (تحويل لمسار B)' }] },
+      { key: 'ko_criminal', label: 'هل يمكنك تقديم فيش جنائي حديث خلال 14 يوماً بعد القبول؟', type: 'radio_cards', required: true, options: [{ value: 'نعم', label: 'نعم' }, { value: 'لا', label: 'لا' }] },
     ],
   },
 
-  // ── 01: البيانات الشخصية ──
+  // ── 01: البيانات الشخصية (مقسمة لبطاقات قصيرة) ──
   {
-    id: 'personal_identity',
+    id: 'personal_name',
     stage: '01',
     type: 'group',
-    title: 'البيانات الشخصية الأساسية',
-    hint: 'أدخل الاسم وتاريخ الميلاد كما في بطاقة الرقم القومي تماماً.',
+    title: 'الاسم وتاريخ الميلاد والنوع',
+    hint: 'اكتب اسمك الرباعي تماماً كما هو مكتوب في بطاقة الرقم القومي.',
     fields: [
-      { key: 'full_name', label: 'الاسم الرباعي بالكامل', type: 'text', placeholder: 'الاسم رباعي كما في البطاقة', required: true, minLen: 6 },
+      { key: 'full_name', label: 'الاسم الرباعي بالكامل', type: 'text', placeholder: 'مثال: أحمد محمد علي حسن', required: true, minLen: 6 },
       { key: 'birth_date', label: 'تاريخ الميلاد', type: 'date', required: true },
       { key: 'gender', label: 'النوع', type: 'radio_cards', required: true, options: [{ value: 'ذكر', label: 'ذكر' }, { value: 'أنثى', label: 'أنثى' }] },
-      { key: 'phone_primary', label: 'رقم الهاتف الأساسي', type: 'tel', placeholder: '01XXXXXXXXX', required: true, pattern: /^(\+?2)?01[0125]\d{8}$/, patternMsg: 'من فضلك أدخل رقم موبايل مصري صحيح (11 رقم).' },
-      { key: 'phone_whatsapp', label: 'رقم واتساب', type: 'tel', placeholder: '01XXXXXXXXX', required: true, sameAsPhone: true, pattern: /^(\+?2)?01[0125]\d{8}$/, patternMsg: 'من فضلك أدخل رقم واتساب مصري صحيح (11 رقم).' },
-      { key: 'languages', label: 'اللغات التي تتحدث بها', type: 'chips_multi', required: true, options: [{ value: 'العربية', label: 'العربية' }, { value: 'الإنجليزية (أساسي)', label: 'الإنجليزية (أساسي)' }, { value: 'الإنجليزية (جيد/ممتاز)', label: 'الإنجليزية (جيد/ممتاز)' }, { value: 'أخرى', label: 'أخرى' }] },
     ],
   },
   {
-    id: 'personal_address',
+    id: 'personal_contact',
     stage: '01',
     type: 'group',
-    title: 'العنوان الحالي ووسيلة المواصلات',
+    title: 'أرقام التواصل واللغات',
+    hint: 'سنتواصل معك عبر واتساب أو الهاتف لتحديد موعد المقابلة.',
     fields: [
-      { key: 'governorate', label: 'المحافظة', type: 'select', required: true, options: EGYPT_GOVS },
-      { key: 'city_center', label: 'المدينة / المركز', type: 'text', placeholder: 'مثال: 6 أكتوبر / الشيخ زايد / الفيوم / التجمع الخامس', required: true },
-      { key: 'district', label: 'الحي / الكمبوند', type: 'text', placeholder: 'مثال: الحي المتميز / الحادقة / الرحاب', required: true },
-      { key: 'address_detail', label: 'العنوان بالتفصيل', type: 'text', placeholder: 'الشارع، رقم العمارة، الدور، علامة مميزة', required: true },
+      { key: 'phone_primary', label: 'رقم الموبايل الأساسي (11 رقم)', type: 'tel', placeholder: '01XXXXXXXXX', required: true, pattern: /^(\+?2)?01[0125]\d{8}$/, patternMsg: 'من فضلك اكتب رقم موبايل مصري صحيح (11 رقم).' },
+      { key: 'phone_whatsapp', label: 'رقم واتساب', helper: 'اضغط الزر أسفل الخانة إذا كان نفس رقم الموبايل.', type: 'tel', placeholder: '01XXXXXXXXX', required: true, sameAsPhone: true, pattern: /^(\+?2)?01[0125]\d{8}$/, patternMsg: 'من فضلك اكتب رقم واتساب صحيح (11 رقم).' },
+      { key: 'languages', label: 'اللغات التي تتحدثها', helper: 'يمكنك اختيار أكثر من لغة.', type: 'chips_multi', required: true, options: [{ value: 'العربية', label: 'العربية' }, { value: 'الإنجليزية (أساسي)', label: 'إنجليزي بسيط' }, { value: 'الإنجليزية (جيد/ممتاز)', label: 'إنجليزي جيد / ممتاز' }, { value: 'أخرى', label: 'لغة أخرى' }] },
+    ],
+  },
+  {
+    id: 'personal_gov',
+    stage: '01',
+    type: 'group',
+    title: 'محافظة السكن ووسيلة المواصلات',
+    hint: 'اضغط على محافظتك مباشرة من الخيارات بالأسفل.',
+    fields: [
+      { key: 'governorate', label: 'محافظة سكنك الحالية', type: 'gov_picker', required: true },
+      { key: 'city_center', label: 'المدينة أو المركز', type: 'text', placeholder: 'مثال: 6 أكتوبر / الشيخ زايد / الفيوم / مدينة نصر', required: true },
+      { key: 'district', label: 'الحي أو الكمبوند', type: 'text', placeholder: 'مثال: الحي المتميز / الحادقة / التجمع الخامس', required: true },
+    ],
+  },
+  {
+    id: 'personal_addr_transport',
+    stage: '01',
+    type: 'group',
+    title: 'تفاصيل العنوان والمواصلات',
+    hint: 'معرفة وسيلة تنقلك تساعدنا في ترشيح الزيارات المناسبة لك.',
+    fields: [
+      { key: 'address_detail', label: 'العنوان بالتفصيل', type: 'text', placeholder: 'اسم الشارع، رقم العمارة، علامة مميزة', required: true },
       {
         key: 'has_transport',
-        label: 'وسيلة المواصلات المتاحة لديك',
+        label: 'كيف تتنقل للزيارات؟',
         type: 'radio_cards',
         required: true,
         options: [
@@ -139,8 +331,8 @@ const QUESTIONS = [
     id: 'home_location',
     stage: '01',
     type: 'map',
-    title: 'تحديد موقعك على الخريطة (GPS)',
-    hint: 'يساعد خوارزمية تطبيق CURE في ترشيح أقرب الزيارات إليك وتقليل وقت الانتقال.',
+    title: 'تحديد موقعك على الخريطة (اختياري)',
+    hint: 'اضغط "تحديد موقعي" أو ضع الدبوس على الخريطة لتصلك أقرب الطلبات. يمكنك تخطي هذه الخطوة بالضغط على التالي.',
     required: false,
   },
 
@@ -151,8 +343,8 @@ const QUESTIONS = [
     when: isA,
     type: 'multi',
     maxSelect: 2,
-    title: 'اختر تخصصاتك الفرعية (بحد أقصى تخصصين)',
-    hint: 'تُستخدم لمطابقة الحالات المناسبة لخبرتك على تطبيق CURE.',
+    title: 'ما أبرز تخصصاتك التمريضية؟',
+    hint: 'اختر تخصصاً واحداً أو اثنين بحد أقصى حسب خبرتك الأقوى.',
     required: true,
     options: A_SPECIALTIES.map(s => ({ value: s, label: s })),
   },
@@ -161,12 +353,13 @@ const QUESTIONS = [
     stage: '02',
     when: isC,
     type: 'group',
-    title: 'نمط العمل وتفضيلات الرعاية (مرافق كبار سن)',
-    notice: 'تنبيه هام حول نطاق العمل: دور مرافق كبار السن في CURE غير طبي بالكامل (ممنوع إعطاء حقن أو محاليل أو تعديل جرعات أدوية).',
+    title: 'نظام العمل الذي تفضله كمرافق كبار سن',
+    hint: 'اختر كل الأنظمة المناسبة لوقتك وظروفك.',
+    notice: 'تذكير مهم: دور مرافق كبار السن غير طبي بالكامل (لا يشمل الحقن أو المحاليل أو تعديل جرعات الأدوية).',
     fields: [
       {
         key: 'c_mode',
-        label: 'أنماط العمل التي تقبلها (يمكن اختيار أكثر من نمط)',
+        label: 'نظام العمل المناسب لك (يمكن اختيار أكثر من نظام)',
         type: 'chips_multi',
         required: true,
         options: [
@@ -177,7 +370,7 @@ const QUESTIONS = [
       },
       {
         key: 'c_gender_pref',
-        label: 'أقبل رعاية:',
+        label: 'تفضل رعاية:',
         type: 'radio_cards',
         required: true,
         options: [
@@ -189,39 +382,48 @@ const QUESTIONS = [
     ],
   },
 
-  // ── 03: المؤهلات والتراخيص ──
+  // ── 03: المؤهلات والتراخيص (مقسمة) ──
   {
-    id: 'credentials_ab',
+    id: 'credentials_ab_1',
     stage: '03',
     when: isAB,
     type: 'group',
-    title: 'المؤهلات الدراسية والتراخيص القانونية',
+    title: 'المؤهل الدراسي',
+    hint: 'لو ما زلت طالباً في كلية أو معهد تمريض، اختر "طالب تمريض حالياً".',
     fields: [
       {
         key: 'edu_degree',
-        label: 'المؤهل الدراسي',
+        label: 'اختر مؤهلك الدراسي',
         type: 'radio_cards',
         required: true,
         options: [
           { value: 'بكالوريوس تمريض', label: 'بكالوريوس تمريض' },
           { value: 'معهد فني تمريض', label: 'معهد فني تمريض' },
           { value: 'دبلوم تمريض', label: 'دبلوم تمريض' },
-          { value: 'أخرى', label: 'أخرى' },
+          { value: 'أخرى', label: 'طالب تمريض حالياً / مؤهل آخر' },
         ],
       },
-      { key: 'edu_year', label: 'سنة التخرج', type: 'number', placeholder: 'مثال: 2021', required: true },
+      { key: 'edu_year', label: 'سنة التخرج (أو السنة المتوقعة للطلاب)', type: 'number', placeholder: 'مثال: 2022 أو 2026', required: true },
       { key: 'internship_done', label: 'هل أنهيت سنة الامتياز؟', type: 'radio_cards', required: true, when: isA, options: [{ value: 'نعم', label: 'نعم' }, { value: 'لا', label: 'لا' }] },
-      { key: 'license_no', label: 'رقم ترخيص مزاولة المهنة', type: 'text', placeholder: 'اكتب رقم الترخيص إن وجد', required: false, when: isA, optionalLabel: '(إن وجد)' },
-      { key: 'license_expiry', label: 'تاريخ انتهاء الترخيص', type: 'date', required: false, when: isA, optionalLabel: '(إن وجد)' },
-      { key: 'syndicate_no', label: 'رقم كارنيه نقابة التمريض', type: 'text', placeholder: 'رقم القيد بالنقابة (اختياري لمسار B)', required: false, optionalLabel: '(اختياري)' },
+    ],
+  },
+  {
+    id: 'credentials_ab_2',
+    stage: '03',
+    when: isAB,
+    type: 'group',
+    title: 'الشهادات المعتمدة وبيانات النقابة',
+    hint: 'اختر الشهادات التي حصلت عليها فعلياً (اختيار "لا يوجد" لا يمنع قبولك).',
+    fields: [
       {
         key: 'certs',
-        label: 'الشهادات المعتمدة التي تحملها',
+        label: 'الشهادات أو الدورات التي تحملها',
         type: 'chips_multi',
         required: true,
         options: ['BLS', 'ACLS', 'PALS', 'مكافحة عدوى', 'رعاية جروح', 'رعاية مسنين', 'إسعافات أولية', 'لا يوجد'].map(v => ({ value: v, label: v })),
       },
-      { key: 'cert_expiry_bls', label: 'تاريخ انتهاء شهادة BLS (إن وجدت)', type: 'date', required: false, optionalLabel: '(اختياري)' },
+      { key: 'license_no', label: 'رقم ترخيص مزاولة المهنة', type: 'text', placeholder: 'اتركه فارغاً لو غير متاح الآن', required: false, when: isA, optionalLabel: '(اختياري الآن)' },
+      { key: 'syndicate_no', label: 'رقم كارنيه النقابة', type: 'text', placeholder: 'اتركه فارغاً لو غير متاح الآن', required: false, optionalLabel: '(اختياري الآن)' },
     ],
   },
   {
@@ -229,331 +431,209 @@ const QUESTIONS = [
     stage: '03',
     when: isC,
     type: 'group',
-    title: 'التدريبات والشهادات (اختياري لكنه يرفع تقييمك)',
+    title: 'الدورات والتدريبات (اختياري)',
+    hint: 'أي تدريب سابق في رعاية كبار السن أو الإسعافات الأولية يرفع أولوية قبولك.',
     fields: [
       {
         key: 'certs',
-        label: 'هل حصلت على أي دورات أو شهادات في الرعاية؟',
+        label: 'اختر الدورات التي حصلت عليها',
         type: 'chips_multi',
         required: true,
         options: ['رعاية مسنين', 'إسعافات أولية', 'BLS', 'مكافحة عدوى', 'رعاية مرضى الزهايمر', 'لا يوجد'].map(v => ({ value: v, label: v })),
       },
-      { key: 'training_detail', label: 'اذكر جهة التدريب ومدته (إن وجد)', type: 'textarea', placeholder: 'اسم المركز / المستشفى / مدة التدريب', required: false, optionalLabel: '(اختياري)' },
+      { key: 'training_detail', label: 'اسم الجهة التي تدربت بها (اختياري)', type: 'text', placeholder: 'مثال: الهلال الأحمر / مركز رعاية...', required: false, optionalLabel: '(اختياري)' },
     ],
   },
 
-  // ── 04: السجل المهني القابل للتحقق ──
+  // ── 04: الخبرة والمراجع (مقسمة) ──
   {
     id: 'experience_summary',
     stage: '04',
     type: 'group',
-    title: 'ملخص الخبرة العملية والرعاية المنزلية',
+    title: 'خبرتك العملية الحالية',
+    hint: 'اختر الإجابة الأقرب لوضعك الفعلي الآن.',
     fields: [
       {
         key: 'exp_total',
-        label: 'إجمالي سنوات الخبرة العملية',
+        label: 'إجمالي سنوات خبرتك العملية',
         type: 'radio_cards',
         required: true,
         options: ['أقل من سنة', '1-3 سنوات', '3-5 سنوات', '5-10 سنوات', 'أكثر من 10 سنوات'].map(v => ({ value: v, label: v })),
       },
       {
         key: 'current_status',
-        label: 'الوضع الوظيفي الحالي',
+        label: 'وضعك الوظيفي الآن',
         type: 'radio_cards',
         required: true,
         options: [
-          { value: 'دوام كامل', label: 'أعمل دوام كامل في مستشفى / مركز' },
+          { value: 'دوام كامل', label: 'أعمل دوام كامل (مستشفى / مركز)' },
           { value: 'دوام جزئي', label: 'أعمل دوام جزئي' },
-          { value: 'متفرغ', label: 'متفرغ للعمل الحر / الرعاية المنزلية' },
+          { value: 'متفرغ', label: 'متفرغ للرعاية المنزلية / طالب' },
         ],
       },
       {
         key: 'home_care_months',
-        label: 'الخبرة الفعلية في الرعاية المنزلية',
+        label: 'مدة عملك السابق في الرعاية المنزلية',
         type: 'radio_cards',
         required: true,
         options: ['لا يوجد', 'أقل من 6 شهور', '6-24 شهر', 'أكثر من سنتين'].map(v => ({ value: v, label: v })),
       },
-      {
-        key: 'home_care_channel',
-        label: 'كيف كنت تحصل على حالات الرعاية المنزلية سابقاً؟',
-        type: 'chips_multi',
-        required: false,
-        optionalLabel: '(إن وجدت)',
-        options: ['معارف وترشيحات', 'مراكز ومكاتب تمريض', 'تطبيقات ومنصات', 'سوشيال ميديا', 'لم أعمل رعاية منزلية بعد'].map(v => ({ value: v, label: v })),
-      },
-      {
-        key: 'elderly_cases',
-        label: 'كم عدد حالات كبار السن التي قمت برعايتها فعلياً؟',
-        type: 'radio_cards',
-        required: true,
-        when: isC,
-        options: ['0', '1-3', '4-10', 'أكثر من 10'].map(v => ({ value: v, label: v })),
-      },
-      {
-        key: 'dementia_exp',
-        label: 'هل سبق لك رعاية مريض زهايمر أو خرف؟',
-        type: 'radio_cards',
-        required: true,
-        when: isC,
-        options: ['نعم، أكثر من 3 شهور', 'نعم، أقل من 3 شهور', 'لا'].map(v => ({ value: v, label: v })),
-      },
     ],
   },
   {
-    id: 'job_history',
+    id: 'caregiver_exp_detail',
+    stage: '04',
+    when: isC,
+    type: 'group',
+    title: 'خبرتك مع كبار السن والزهايمر',
+    hint: 'هذه المعلومات تساعدنا في ترشيح الحالات المناسبة لخبرتك فقط.',
+    fields: [
+      { key: 'elderly_cases', label: 'كم عدد حالات كبار السن التي رعيتها من قبل؟', type: 'radio_cards', required: true, options: ['0', '1-3', '4-10', 'أكثر من 10'].map(v => ({ value: v, label: v })) },
+      { key: 'dementia_exp', label: 'هل سبق لك رعاية مريض زهايمر أو ضعف ذاكرة؟', type: 'radio_cards', required: true, options: ['نعم، أكثر من 3 شهور', 'نعم، أقل من 3 شهور', 'لا'].map(v => ({ value: v, label: v })) },
+    ],
+  },
+  {
+    id: 'job_history_1',
     stage: '04',
     type: 'group',
-    title: 'آخر جهتين عمل (سجل قابل للتحقق)',
-    hint: 'اذكر آخر مستشفى / مركز / أسرة عملت معها. هذا يساعد لجنة القبول في تسريع التقييم.',
+    title: 'آخر مكان عملت أو تدربت به (اختياري)',
+    hint: 'اذكر اسم آخر مستشفى أو مركز أو أسرة عملت معها لتسريع مراجعة ملفك.',
     fields: [
-      { key: 'job1_org', label: 'جهة العمل الأحدث (اسم المستشفى / المركز / المكتب)', type: 'text', placeholder: 'مثال: مستشفى دار الفؤاد / مركز رعاية / عمل حر', required: false, optionalLabel: '(موصى به)' },
-      { key: 'job1_dept', label: 'القسم / نوع الرعاية (جهة 1)', type: 'text', placeholder: 'مثال: ICU / طوارئ / باطنة / رعاية مسن مقيم', required: false },
-      { key: 'job1_title', label: 'المسمى الوظيفي (جهة 1)', type: 'text', placeholder: 'مثال: ممرض عناية مركزة / مرافق كبار سن', required: false },
-      { key: 'job1_from', label: 'من (شهر/سنة)', type: 'month', required: false },
-      { key: 'job1_to', label: 'إلى (شهر/سنة — اتركه فارغاً لو ما زلت تعمل)', type: 'month', required: false },
-      {
-        key: 'job1_leave',
-        label: 'سبب ترك العمل (جهة 1)',
-        type: 'select',
-        required: false,
-        options: ['ما زلت أعمل بها', 'انتهاء عقد', 'فرصة أفضل', 'ظروف شخصية', 'إنهاء من الجهة'],
-      },
-      { key: 'job2_org', label: 'جهة العمل السابقة لها (اختياري)', type: 'text', placeholder: 'اسم الجهة الثانية إن وجدت', required: false, optionalLabel: '(اختياري)' },
-      { key: 'job2_dept', label: 'القسم / نوع الرعاية (جهة 2)', type: 'text', placeholder: 'القسم أو طبيعة الحالات', required: false },
-      { key: 'job2_title', label: 'المسمى الوظيفي (جهة 2)', type: 'text', required: false },
-      { key: 'job2_from', label: 'من (جهة 2)', type: 'month', required: false },
-      { key: 'job2_to', label: 'إلى (جهة 2)', type: 'month', required: false },
-      {
-        key: 'job2_leave',
-        label: 'سبب ترك العمل (جهة 2)',
-        type: 'select',
-        required: false,
-        options: ['انتهاء عقد', 'فرصة أفضل', 'ظروف شخصية', 'إنهاء من الجهة'],
-      },
+      { key: 'job1_org', label: 'اسم المستشفى أو المركز أو الجهة', type: 'text', placeholder: 'مثال: مستشفى دار الفؤاد / مستشفى الفيوم الجامعي', required: false, optionalLabel: '(موصى به)' },
+      { key: 'job1_dept', label: 'القسم أو نوع الحالات', type: 'text', placeholder: 'مثال: طوارئ / عناية مركزة / رعاية مسنين', required: false },
+      { key: 'job1_title', label: 'دورك الوظيفي هناك', type: 'text', placeholder: 'مثال: ممرض / طالب امتياز / مرافق', required: false },
     ],
   },
   {
     id: 'references',
     stage: '04',
     type: 'group',
-    title: 'المراجع المهنية (Professional References)',
-    hint: 'إضافة مشرف أو مدير سابق ترفع موثوقية ملفك وتسرّع القبول.',
+    title: 'مرجع مهني للتأكيد (اختياري)',
+    hint: 'إضافة مشرف أو رئيس تمريض أو أسرة سابقة ترفع ثقة لجنة القبول في ملفك.',
     fields: [
-      { key: 'ref1_name', label: 'المرجع الأول — الاسم', type: 'text', placeholder: 'اسم المشرف / رئيسة التمريض / فرد من الأسرة', required: false, optionalLabel: '(موصى به)' },
-      { key: 'ref1_relation', label: 'صلة العمل (مرجع 1)', type: 'text', placeholder: 'مثال: مشرف قسم الطوارئ / ابن الحالة', required: false },
-      { key: 'ref1_phone', label: 'رقم هاتف المرجع الأول', type: 'tel', placeholder: '01XXXXXXXXX', required: false },
-      { key: 'ref2_name', label: 'المرجع الثاني — الاسم (اختياري)', type: 'text', required: false, optionalLabel: '(اختياري)' },
-      { key: 'ref2_relation', label: 'صلة العمل (مرجع 2)', type: 'text', required: false },
-      { key: 'ref2_phone', label: 'رقم هاتف المرجع الثاني', type: 'tel', placeholder: '01XXXXXXXXX', required: false },
+      { key: 'ref1_name', label: 'اسم الشخص المرجعي', type: 'text', placeholder: 'اسم المشرف أو رئيس القسم', required: false, optionalLabel: '(اختياري)' },
+      { key: 'ref1_phone', label: 'رقم هاتفه', type: 'tel', placeholder: '01XXXXXXXXX', required: false, optionalLabel: '(اختياري)' },
       {
         key: 'ref_consent',
-        label: 'هل توافق على أن يتواصل فريق التحقق في CURE مع المراجع المذكورة؟',
+        label: 'هل توافق على تواصل فريق كيور مع المرجع إذا ذكرته؟',
         type: 'radio_cards',
         required: true,
-        options: [{ value: 'نعم', label: 'نعم، أوافق' }, { value: 'لا يوجد مراجع حالياً', label: 'لا يوجد مراجع حالياً' }],
+        options: [{ value: 'نعم', label: 'نعم، أوافق' }, { value: 'لا يوجد مراجع حالياً', label: 'لا يوجد مرجع حالياً' }],
       },
     ],
   },
 
-  // ── 05: مصفوفة المهارات (BARS) ──
+  // ── 05: مصفوفة المهارات BARS (مقسمة لبطاقات قصيرة بحد أقصى 5 مهارات في البطاقة) ──
   {
-    id: 'skills_bars',
+    id: '__bars_placeholder',
     stage: '05',
-    type: 'bars',
-    title: 'مصفوفة المهارات العملية (BARS)',
-    hint: 'اختر المستوى الذي يصف خبرتك الفعلية في آخر 12 شهراً بدقة. المهارات بمستوى 3 أو 4 تُرشَّح تلقائياً لملفك على تطبيق CURE بعد الاختبار العملي.',
-    required: true,
+    type: 'bars_split',
   },
 
-  // ── 06: مواقف ميدانية (SJT) — dynamically expanded per track ──
+  // ── 06: مواقف ميدانية SJT ──
   {
     id: '__sjt_placeholder',
     stage: '06',
     type: 'sjt_group',
   },
 
-  // ── 07: الالتزام والموثوقية والنزاهة ──
+  // ── 07: الالتزام والنزاهة ──
   {
     id: 'reliability_behavior',
     stage: '07',
     type: 'group',
-    title: 'سجل الالتزام والانضباط',
+    title: 'الالتزام بالمواعيد وسجل العمل',
+    hint: 'أجب بصراحة؛ نعتمد على الموثوقية والوضوح في بناء فريق كيور.',
     fields: [
-      {
-        key: 'missed_shifts_12m',
-        label: 'كم مرة غبت عن شيفت أو زيارة بدون إشعار مسبق في آخر 12 شهراً؟',
-        type: 'radio_cards',
-        required: true,
-        options: ['0', '1-2', '3-5', 'أكثر من 5'].map(v => ({ value: v, label: v })),
-      },
-      {
-        key: 'cancel_after_accept',
-        label: 'كم مرة ألغيت طلباً بعد تأكيد قبولك له في آخر 3 شهور؟',
-        type: 'radio_cards',
-        required: true,
-        options: ['0', 'مرة واحدة', '2-3 مرات', 'أكثر من 3'].map(v => ({ value: v, label: v })),
-      },
-      {
-        key: 'complaints',
-        label: 'هل سبق أن تلقيت شكوى رسمية من مريض أو جهة عمل؟',
-        type: 'radio_cards',
-        required: true,
-        options: ['لا', 'نعم، وتم حلها', 'نعم، ولم تُحل'].map(v => ({ value: v, label: v })),
-      },
+      { key: 'missed_shifts_12m', label: 'كم مرة تغيّبت عن عمل مؤكد بدون إشعار مسبق خلال آخر سنة؟', type: 'radio_cards', required: true, options: ['0', '1-2', '3-5', 'أكثر من 5'].map(v => ({ value: v, label: v })) },
+      { key: 'cancel_after_accept', label: 'كم مرة ألغيت زيارة بعد موافقتك عليها خلال آخر 3 شهور؟', type: 'radio_cards', required: true, options: ['0', 'مرة واحدة', '2-3 مرات', 'أكثر من 3'].map(v => ({ value: v, label: v })) },
+      { key: 'complaints', label: 'هل قُدّمت ضدك شكوى رسمية من مريض أو جهة عمل من قبل؟', type: 'radio_cards', required: true, options: ['لا', 'نعم، وتم حلها', 'نعم، ولم تُحل'].map(v => ({ value: v, label: v })) },
     ],
   },
   {
     id: 'integrity_matrix',
     stage: '07',
     type: 'likert',
-    title: 'مقياس النزاهة المهنية',
-    hint: 'اقرأ كل عبارة بعناية واختر مدى موافقتك عليها.',
+    title: 'مبادئ العمل والسلامة',
+    hint: 'اقرأ كل جملة واختر مدى موافقتك عليها بضغطة واحدة.',
     required: true,
   },
 
-  // ── 08: مناطق التغطية والتوافر ──
+  // ── 08: مناطق التغطية والتوافر (مقسمة) ──
   {
-    id: 'coverage_zones',
+    id: 'coverage_zones_1',
     stage: '08',
     type: 'group',
-    title: 'مناطق التغطية والكمبوندات',
-    hint: 'اختر كل المناطق التي تستطيع الوصول إليها بسهولة (اختر منطقة واحدة على الأقل).',
+    title: 'مناطق العمل التي تستطيع الوصول إليها',
+    hint: 'اضغط على كل المناطق والكمبوندات القريبة منك (اختر منطقة واحدة على الأقل).',
     fields: [
       { key: 'zones_giza', label: 'الجيزة و6 أكتوبر والشيخ زايد والكمبوندات', type: 'chips_multi', required: false, options: ZONES.zones_giza.map(v => ({ value: v, label: v })) },
-      { key: 'zones_cairo', label: 'القاهرة والتجمع والمدن الجديدة والكمبوندات', type: 'chips_multi', required: false, options: ZONES.zones_cairo.map(v => ({ value: v, label: v })) },
+      { key: 'zones_cairo', label: 'القاهرة والتجمع والمدن الجديدة', type: 'chips_multi', required: false, options: ZONES.zones_cairo.map(v => ({ value: v, label: v })) },
       { key: 'zones_fayoum', label: 'الفيوم ومراكزها', type: 'chips_multi', required: false, options: ZONES.zones_fayoum.map(v => ({ value: v, label: v })) },
-      {
-        key: 'max_radius',
-        label: 'أقصى مسافة تقبل الانتقال إليها للزيارة الواحدة',
-        type: 'radio_cards',
-        required: true,
-        options: ['5 كم', '10 كم', '20 كم', '30+ كم'].map(v => ({ value: v, label: v })),
-      },
     ],
   },
   {
     id: 'availability_schedule',
     stage: '08',
     type: 'schedule',
-    title: 'جدول التوافر الأسبوعي',
-    hint: 'اضغط على الفترات التي تكون متاحاً فيها لاستقبال الطلبات (فترة واحدة على الأقل).',
+    title: 'أيامك وفتراتك المتاحة في الأسبوع',
+    hint: 'اضغط على الخانات التي تكون متاحاً فيها (اختر فترة واحدة على الأقل).',
     required: true,
   },
   {
     id: 'availability_extra',
     stage: '08',
     type: 'group',
-    title: 'الساعات المتاحة والطلبات العاجلة ودراسة السوق',
+    title: 'تفاصيل التوافر وسرعة البدء',
+    hint: 'اختر الخيارات التي تناسب وقتك الفعلي.',
     fields: [
-      {
-        key: 'emergency',
-        label: 'هل تقبل الطلبات العاجلة (الوصول خلال 60 دقيقة)؟',
-        type: 'radio_cards',
-        required: true,
-        options: ['دائماً', 'حسب المكان والتوقيت', 'لا'].map(v => ({ value: v, label: v })),
-      },
-      {
-        key: 'weekly_hours',
-        label: 'عدد الساعات المتوقع عملها أسبوعياً مع CURE',
-        type: 'radio_cards',
-        required: true,
-        options: ['أقل من 10', '10-20', '20-40', 'أكثر من 40'].map(v => ({ value: v, label: v })),
-      },
-      {
-        key: 'start_date',
-        label: 'متى تستطيع البدء؟',
-        type: 'radio_cards',
-        required: true,
-        options: ['فوراً', 'خلال أسبوع', 'خلال أسبوعين', 'خلال شهر'].map(v => ({ value: v, label: v })),
-      },
-      {
-        key: 'expected_rate',
-        label: 'السعر المتوقع للزيارة أو الشيفت (للتحليل فقط — لا يؤثر على تقييمك)',
-        type: 'select',
-        required: false,
-        optionalLabel: '(اختياري)',
-        options: ['أقل من 250 ج/زيارة', '250 - 400 ج/زيارة', '400 - 600 ج/زيارة', '600 - 900 ج/شيفت 12 ساعة', 'أكثر من 900 ج/شيفت'],
-      },
-      {
-        key: 'home_care_problems',
-        label: 'ما أكثر المشاكل التي تواجهك في الرعاية المنزلية؟ (لدراسة السوق — اختياري)',
-        type: 'chips_multi',
-        required: false,
-        optionalLabel: '(اختياري)',
-        options: ['عدم مناسبة السعر', 'صعوبة التفاوض مع الأسرة', 'صعوبة الوصول لطلبات', 'بُعد المسافة', 'إلغاء الطلب بعد الاتفاق', 'تأخر الدفع'].map(v => ({ value: v, label: v })),
-      },
+      { key: 'max_radius', label: 'أقصى مسافة تقبل السفر لها للزيارة الواحدة', type: 'radio_cards', required: true, options: ['5 كم', '10 كم', '20 كم', '30+ كم'].map(v => ({ value: v, label: v })) },
+      { key: 'emergency', label: 'هل تقبل الزيارات العاجلة (الوصول خلال ساعة)؟', type: 'radio_cards', required: true, options: ['دائماً', 'حسب المكان والتوقيت', 'لا'].map(v => ({ value: v, label: v })) },
+      { key: 'weekly_hours', label: 'عدد الساعات المتاحة لديك أسبوعياً', type: 'radio_cards', required: true, options: ['أقل من 10', '10-20', '20-40', 'أكثر من 40'].map(v => ({ value: v, label: v })) },
+      { key: 'start_date', label: 'متى يمكنك البدء مع كيور؟', type: 'radio_cards', required: true, options: ['فوراً', 'خلال أسبوع', 'خلال أسبوعين', 'خلال شهر'].map(v => ({ value: v, label: v })) },
     ],
   },
 
-  // ── 09: الجاهزية لتطبيق CURE ──
+  // ── 09: جاهزية تطبيق CURE (مقسمة لبطاقتين قصيرتين) ──
   {
-    id: 'cure_app_readiness',
+    id: 'cure_app_1',
     stage: '09',
     type: 'group',
-    title: 'الجاهزية للعمل عبر تطبيق CURE',
-    hint: 'تُدار جميع الزيارات والتوثيق والمستحقات داخل تطبيق مقدمي الخدمة الخاص بـ CURE.',
+    title: 'العمل عبر تطبيق CURE (1 من 2)',
+    hint: 'جميع الزيارات وتأكيد المواعيد تُدار بسهولة من تطبيق مقدمي الخدمة.',
     fields: [
-      {
-        key: 'app_gps',
-        label: 'هل تقبل تسجيل الوصول والانصراف بالموقع الجغرافي (GPS) داخل التطبيق أثناء الزيارة فقط؟',
-        type: 'radio_cards',
-        required: true,
-        options: [{ value: 'نعم', label: 'نعم، أوافق' }, { value: 'لا', label: 'لا أوافق' }],
-      },
-      {
-        key: 'app_response',
-        label: 'هل تلتزم بالرد على الطلب خلال 3 دقائق عندما تكون في وضع (متاح) على التطبيق؟',
-        type: 'radio_cards',
-        required: true,
-        options: [{ value: 'نعم', label: 'نعم' }, { value: 'غالباً', label: 'غالباً' }, { value: 'لا', label: 'لا' }],
-      },
-      {
-        key: 'app_notes',
-        label: 'هل تقبل كتابة ملاحظات الزيارة إلكترونياً داخل التطبيق (القراءات + صورة الجرح بموافقة المريض)؟',
-        type: 'radio_cards',
-        required: true,
-        options: [{ value: 'نعم', label: 'نعم' }, { value: 'أحتاج تدريباً', label: 'أحتاج تدريباً بسيطاً' }, { value: 'لا', label: 'لا' }],
-      },
-      {
-        key: 'payout_method',
-        label: 'الطريقة المفضلة لاستلام مستحقاتك من CURE',
-        type: 'radio_cards',
-        required: true,
-        options: ['محفظة إلكترونية (فودافون كاش / اتصالات / أورنج)', 'حساب بنكي', 'إنستاباي (InstaPay)'].map(v => ({ value: v, label: v })),
-      },
-      {
-        key: 'used_apps',
-        label: 'هل استخدمت تطبيقات عمل مشابهة من قبل؟',
-        type: 'radio_cards',
-        required: true,
-        options: [{ value: 'نعم', label: 'نعم' }, { value: 'لا', label: 'لا' }],
-      },
-      { key: 'used_apps_name', label: 'اذكر اسم التطبيق إن وجد', type: 'text', placeholder: 'اختياري', required: false, optionalLabel: '(اختياري)' },
-      {
-        key: 'app_ratings',
-        label: 'هل تقبل أن يقيّمك المرضى بعد كل زيارة وأن يؤثر التقييم على أولوية ظهور الطلبات لك؟',
-        type: 'radio_cards',
-        required: true,
-        options: [{ value: 'نعم', label: 'نعم، أوافق' }, { value: 'لا', label: 'لا أوافق' }],
-      },
+      { key: 'app_gps', label: 'هل توافق على تسجيل بداية ونهاية الزيارة بالموقع (GPS) داخل التطبيق؟', helper: 'يُستخدم الموقع أثناء الزيارة فقط لحماية المريض ومقدم الخدمة.', type: 'radio_cards', required: true, options: [{ value: 'نعم', label: 'نعم، أوافق' }, { value: 'لا', label: 'لا أوافق' }] },
+      { key: 'app_response', label: 'عندما تكون (متاح) على التطبيق، هل يمكنك الرد على الطلب خلال 3 دقائق؟', type: 'radio_cards', required: true, options: [{ value: 'نعم', label: 'نعم' }, { value: 'غالباً', label: 'غالباً' }, { value: 'لا', label: 'لا' }] },
+      { key: 'app_notes', label: 'هل يمكنك كتابة ملخص قصير للزيارة داخل التطبيق؟', type: 'radio_cards', required: true, options: [{ value: 'نعم', label: 'نعم' }, { value: 'أحتاج تدريباً', label: 'أحتاج تدريباً بسيطاً' }, { value: 'لا', label: 'لا' }] },
+    ],
+  },
+  {
+    id: 'cure_app_2',
+    stage: '09',
+    type: 'group',
+    title: 'استلام المستحقات والتقييم (2 من 2)',
+    hint: 'اختر وسيلة استلام أرباحك المفضلة.',
+    fields: [
+      { key: 'payout_method', label: 'كيف تفضل استلام مستحقاتك؟', type: 'radio_cards', required: true, options: ['محفظة إلكترونية (فودافون كاش / اتصالات / أورنج)', 'إنستاباي (InstaPay)', 'حساب بنكي'].map(v => ({ value: v, label: v })) },
+      { key: 'app_ratings', label: 'هل توافق على نظام تقييم المرضى بعد كل زيارة لتحسين جودة الخدمة؟', type: 'radio_cards', required: true, options: [{ value: 'نعم', label: 'نعم، أوافق' }, { value: 'لا', label: 'لا أوافق' }] },
+      { key: 'expected_rate', label: 'الأجر المتوقع للزيارة أو الشيفت (للتحليل فقط — اختياري)', type: 'chips_multi', singleChip: true, required: false, optionalLabel: '(اختياري)', options: ['أقل من 250 ج/زيارة', '250 - 400 ج/زيارة', '400 - 600 ج/زيارة', '600 - 900 ج/شيفت', 'أكثر من 900 ج/شيفت'].map(v => ({ value: v, label: v })) },
     ],
   },
 
-  // ── 10: المستندات + RJP + الموافقات ──
+  // ── 10: المستندات والموافقات ──
   {
     id: 'documents_upload',
     stage: '10',
     type: 'uploads',
-    title: 'رفع المستندات المطلوبة لمسارك',
-    hint: 'تُحفظ المستندات في مجلد مؤمّن على Google Drive للتحقق من الهوية والمؤهلات فقط. (الحد الأقصى 6MB للملف).',
+    title: 'ارفع مستنداتك المتاحة الآن',
+    hint: 'اضغط على أي مستند لاختيار صورة واضحة من هاتفك (يمكن استكمال الأوراق غير الجاهزة لاحقاً في المقابلة).',
   },
   {
     id: 'rjp_and_consents',
     stage: '10',
     type: 'rjp_consents',
-    title: 'معاينة واقعية للعمل في CURE والموافقات النهائية',
-    hint: 'اقرأ المعاينة التالية بوضوح قبل إرسال طلبك.',
+    title: 'الخطوة الأخيرة: الموافقة وإرسال الطلب',
+    hint: 'اقرأ النقاط السريعة التالية وضع علامة صح للموافقة ثم اضغط إرسال الطلب.',
   },
 ];
 
@@ -572,6 +652,7 @@ const elStepper = $('poStepper');
 const elTopBar = $('poTopBarFill');
 const elCard = $('poCard');
 const elStageChip = $('poStageChip');
+const elProgressMsg = $('poProgressMsg');
 const elQCounter = $('poQCounter');
 const elNotice = $('poNotice');
 const elQTitle = $('poQTitle');
@@ -583,11 +664,48 @@ const elNextBtn = $('poNextBtn');
 const elNextLabel = $('poNextLabel');
 const elForm = $('poForm');
 
+function applyLanguage(lang) {
+  if (!I18N[lang]) return;
+  currentLang = lang;
+  localStorage.setItem(LANG_KEY, lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = I18N[lang].dir;
+
+  document.querySelectorAll('#poLangSwitcher .po-lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = t(key);
+    if (key === 'intro_title') el.innerHTML = val;
+    else el.textContent = val;
+  });
+
+  if (!elStage.hidden) renderCurrentQuestion();
+}
+
 function activeQuestions() {
   const list = [];
   for (const q of QUESTIONS) {
     if (q.when && !q.when(answers)) continue;
-    if (q.type === 'sjt_group') {
+    if (q.type === 'bars_split') {
+      const allSkills = skillsFor(answers);
+      const chunkSize = 5;
+      const totalChunks = Math.max(1, Math.ceil(allSkills.length / chunkSize));
+      for (let i = 0; i < allSkills.length; i += chunkSize) {
+        const part = Math.floor(i / chunkSize) + 1;
+        list.push({
+          id: `skills_bars_${part}`,
+          stage: '05',
+          type: 'bars',
+          skillsSlice: allSkills.slice(i, i + chunkSize),
+          title: totalChunks > 1 ? `تقييم مهاراتك العملية (${part} من ${totalChunks})` : 'تقييم مهاراتك العملية',
+          hint: 'لكل مهارة، اضغط على الرقم من 0 إلى 4 الذي يصف خبرتك الفعلية في آخر سنة.',
+          required: true,
+        });
+      }
+    } else if (q.type === 'sjt_group') {
       const items = sjtFor(answers);
       items.forEach((item, idx) => {
         list.push({
@@ -595,10 +713,8 @@ function activeQuestions() {
           stage: '06',
           type: 'sjt',
           sjtItem: item,
-          sjtIndex: idx + 1,
-          sjtTotal: items.length,
-          title: `موقف ميداني (${idx + 1} من ${items.length}): ${item.short}`,
-          hint: 'اختر التصرف المهني الأنسب وفق معايير سلامة المريض وبروتوكول CURE.',
+          title: `موقف عملي (${idx + 1} من ${items.length}): ${item.short}`,
+          hint: 'اقرأ الموقف واختر التصرف الأصح لسلامة المريض، ثم اضغط التالي.',
           required: true,
         });
       });
@@ -641,6 +757,17 @@ function clearError() {
   elError.textContent = '';
 }
 
+function setBgSlide(idx) {
+  const slides = document.querySelectorAll('#poBgStage .po-bg-slide');
+  if (!slides.length) return;
+  const target = ((idx % slides.length) + slides.length) % slides.length;
+  slides.forEach((s, i) => s.classList.toggle('active', i === target));
+}
+
+function scrollPageTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function renderStepper(qs, currentQ) {
   const stageOrder = [];
   qs.forEach(q => {
@@ -650,7 +777,7 @@ function renderStepper(qs, currentQ) {
   elStepper.innerHTML = stageOrder.map((st, idx) => {
     const meta = STAGES_META[st] || { short: st };
     const cls = idx < curStageIdx ? 'done' : idx === curStageIdx ? 'active' : '';
-    return `<div class="po-step-pill ${cls}"><span>${st}</span> ${meta.short}</div>`;
+    return `<div class="po-step-pill ${cls}">${meta.short}</div>`;
   }).join('');
   elStepper.hidden = false;
 }
@@ -687,13 +814,6 @@ function compressImageIfNeeded(file) {
   });
 }
 
-function setBgSlide(idx) {
-  const slides = document.querySelectorAll('#poBgStage .po-bg-slide');
-  if (!slides.length) return;
-  const target = ((idx % slides.length) + slides.length) % slides.length;
-  slides.forEach((s, i) => s.classList.toggle('active', i === target));
-}
-
 function renderCurrentQuestion() {
   clearError();
   const qs = activeQuestions();
@@ -715,10 +835,19 @@ function renderCurrentQuestion() {
   elTopBar.style.width = `${pct}%`;
   renderStepper(qs, q);
   elStageChip.textContent = STAGES_META[q.stage]?.chip || q.stage;
-  elQCounter.textContent = `${currentIndex + 1} / ${qs.length}`;
+  elQCounter.textContent = `${pct}%`;
+
+  const remaining = qs.length - (currentIndex + 1);
+  if (elProgressMsg) {
+    if (remaining === 0) elProgressMsg.textContent = t('prog_last');
+    else if (pct >= 70) elProgressMsg.textContent = t('prog_near');
+    else if (pct >= 30) elProgressMsg.textContent = t('prog_mid');
+    else elProgressMsg.textContent = t('prog_start');
+  }
+
   elQTitle.textContent = q.title;
   if (q.hint) {
-    elQHint.textContent = q.hint;
+    elQHint.innerHTML = `<i class="fas fa-circle-info"></i> <span>${q.hint}</span>`;
     elQHint.hidden = false;
   } else {
     elQHint.hidden = true;
@@ -726,7 +855,7 @@ function renderCurrentQuestion() {
 
   let noticeText = q.notice || '';
   if (answers.track_switched === 'yes' && q.stage === '03') {
-    noticeText = 'تم تحويل مسارك تلقائياً إلى المسار B (فني / مساعد تمريض) لعدم توفر ترخيص مزاولة مهنة حالياً.';
+    noticeText = 'تم تحويل مسارك تلقائياً إلى مسار (فني / مساعد أو طالب تمريض) لعدم توفر ترخيص مزاولة مهنة حالياً.';
   }
   if (noticeText) {
     elNotice.innerHTML = `<i class="fas fa-triangle-exclamation"></i><span>${noticeText}</span>`;
@@ -736,7 +865,7 @@ function renderCurrentQuestion() {
   }
 
   elBackBtn.style.visibility = currentIndex === 0 ? 'hidden' : 'visible';
-  elNextLabel.textContent = currentIndex === qs.length - 1 ? 'إرسال الطلب' : 'التالي';
+  elNextLabel.textContent = currentIndex === qs.length - 1 ? t('submit_btn') : t('next_btn');
 
   if (q.type !== 'map' && mapInstance) {
     mapInstance.remove();
@@ -768,6 +897,7 @@ function renderCurrentQuestion() {
         }
         answers[q.id] = opt.value;
         saveDraft();
+        clearError();
         grid.querySelectorAll('.po-choice').forEach(c => c.classList.remove('selected'));
         label.classList.add('selected');
       });
@@ -776,15 +906,15 @@ function renderCurrentQuestion() {
     elInputArea.appendChild(grid);
   } else if (q.type === 'multi') {
     const wrap = document.createElement('div');
-    wrap.className = q.options.length > 5 ? 'po-choices po-grid-2' : 'po-chips';
+    wrap.className = 'po-choices po-grid-2';
     const cur = Array.isArray(answers[q.id]) ? answers[q.id] : [];
     q.options.forEach(opt => {
       const checked = cur.includes(opt.value);
       const label = document.createElement('label');
-      label.className = q.options.length > 5 ? `po-choice${checked ? ' selected' : ''}` : 'po-chip';
+      label.className = `po-choice${checked ? ' selected' : ''}`;
       label.innerHTML = `
         <input type="checkbox" name="${q.id}" value="${opt.value}" ${checked ? 'checked' : ''} />
-        ${q.options.length > 5 ? `<span class="po-choice-text"><strong>${opt.label}</strong></span>` : `<span>${opt.label}</span>`}
+        <span class="po-choice-text"><strong>${opt.label}</strong></span>
       `;
       label.querySelector('input').addEventListener('change', e => {
         const set = new Set(Array.isArray(answers[q.id]) ? answers[q.id] : []);
@@ -814,15 +944,49 @@ function renderCurrentQuestion() {
       const box = document.createElement('div');
       box.className = 'po-field';
       const optText = f.optionalLabel ? ` <span class="po-opt">${f.optionalLabel}</span>` : '';
-      box.innerHTML = `<label for="fld_${f.key}">${f.label}${optText}</label>`;
+      const helperHtml = f.helper ? `<div class="po-field-helper">${f.helper}</div>` : '';
+      box.innerHTML = `<div class="po-field-q"><label for="fld_${f.key}">${f.label}${optText}</label>${helperHtml}</div><div class="po-field-a"></div>`;
+      const aSlot = box.querySelector('.po-field-a');
 
-      if (f.type === 'select') {
-        const sel = document.createElement('select');
-        sel.id = `fld_${f.key}`;
-        sel.className = 'po-select';
-        sel.innerHTML = `<option value="">— اختر —</option>` + f.options.map(o => `<option value="${o}" ${answers[f.key] === o ? 'selected' : ''}>${o}</option>`).join('');
-        sel.addEventListener('change', () => { answers[f.key] = sel.value; saveDraft(); });
-        box.appendChild(sel);
+      if (f.type === 'gov_picker') {
+        const pWrap = document.createElement('div');
+        pWrap.className = 'po-gov-picker';
+        const makeChip = gov => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `po-gov-btn${answers[f.key] === gov ? ' selected' : ''}`;
+          btn.textContent = gov;
+          btn.addEventListener('click', () => {
+            answers[f.key] = gov;
+            pWrap.querySelectorAll('.po-gov-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            clearError();
+            saveDraft();
+          });
+          return btn;
+        };
+        const topRow = document.createElement('div');
+        topRow.className = 'po-gov-row';
+        PRIORITY_GOVS.forEach(g => topRow.appendChild(makeChip(g)));
+        pWrap.appendChild(topRow);
+
+        const moreRow = document.createElement('div');
+        moreRow.className = 'po-gov-row po-gov-more';
+        const showInitially = OTHER_GOVS.includes(answers[f.key]);
+        moreRow.hidden = !showInitially;
+        OTHER_GOVS.forEach(g => moreRow.appendChild(makeChip(g)));
+
+        const toggleMore = document.createElement('button');
+        toggleMore.type = 'button';
+        toggleMore.className = 'po-same-toggle';
+        toggleMore.textContent = showInitially ? t('hide_more_govs') : t('show_more_govs');
+        toggleMore.addEventListener('click', () => {
+          moreRow.hidden = !moreRow.hidden;
+          toggleMore.textContent = moreRow.hidden ? t('show_more_govs') : t('hide_more_govs');
+        });
+        pWrap.appendChild(toggleMore);
+        pWrap.appendChild(moreRow);
+        aSlot.appendChild(pWrap);
       } else if (f.type === 'textarea') {
         const ta = document.createElement('textarea');
         ta.id = `fld_${f.key}`;
@@ -830,7 +994,7 @@ function renderCurrentQuestion() {
         ta.placeholder = f.placeholder || '';
         ta.value = answers[f.key] || '';
         ta.addEventListener('input', () => { answers[f.key] = ta.value; saveDraft(); });
-        box.appendChild(ta);
+        aSlot.appendChild(ta);
       } else if (f.type === 'radio_cards') {
         const rwrap = document.createElement('div');
         rwrap.className = f.options.length <= 3 ? 'po-chips' : 'po-choices';
@@ -841,6 +1005,7 @@ function renderCurrentQuestion() {
           lbl.innerHTML = `<input type="radio" name="fld_${f.key}" value="${opt.value}" ${checked ? 'checked' : ''} /><span>${opt.label}</span>`;
           lbl.querySelector('input').addEventListener('change', () => {
             answers[f.key] = opt.value;
+            clearError();
             if (f.options.length > 3) {
               rwrap.querySelectorAll('.po-choice').forEach(c => c.classList.remove('selected'));
               lbl.classList.add('selected');
@@ -849,25 +1014,30 @@ function renderCurrentQuestion() {
           });
           rwrap.appendChild(lbl);
         });
-        box.appendChild(rwrap);
+        aSlot.appendChild(rwrap);
       } else if (f.type === 'chips_multi') {
         const cwrap = document.createElement('div');
         cwrap.className = 'po-chips';
-        const cur = Array.isArray(answers[f.key]) ? answers[f.key] : [];
+        const cur = f.singleChip ? [answers[f.key]] : (Array.isArray(answers[f.key]) ? answers[f.key] : []);
         f.options.forEach(opt => {
           const checked = cur.includes(opt.value);
           const lbl = document.createElement('label');
           lbl.className = 'po-chip';
-          lbl.innerHTML = `<input type="checkbox" name="fld_${f.key}" value="${opt.value}" ${checked ? 'checked' : ''} /><span>${opt.label}</span>`;
+          lbl.innerHTML = `<input type="${f.singleChip ? 'radio' : 'checkbox'}" name="fld_${f.key}" value="${opt.value}" ${checked ? 'checked' : ''} /><span>${opt.label}</span>`;
           lbl.querySelector('input').addEventListener('change', e => {
-            const s = new Set(Array.isArray(answers[f.key]) ? answers[f.key] : []);
-            if (e.target.checked) s.add(opt.value); else s.delete(opt.value);
-            answers[f.key] = [...s];
+            if (f.singleChip) {
+              answers[f.key] = opt.value;
+            } else {
+              const s = new Set(Array.isArray(answers[f.key]) ? answers[f.key] : []);
+              if (e.target.checked) s.add(opt.value); else s.delete(opt.value);
+              answers[f.key] = [...s];
+            }
+            clearError();
             saveDraft();
           });
           cwrap.appendChild(lbl);
         });
-        box.appendChild(cwrap);
+        aSlot.appendChild(cwrap);
       } else {
         const inp = document.createElement('input');
         inp.id = `fld_${f.key}`;
@@ -878,13 +1048,13 @@ function renderCurrentQuestion() {
         if (f.type === 'tel') inp.dir = 'ltr';
         if (f.key === 'edu_year') { inp.min = '1970'; inp.max = '2030'; }
         inp.addEventListener('input', () => { answers[f.key] = inp.value; saveDraft(); });
-        box.appendChild(inp);
+        aSlot.appendChild(inp);
 
         if (f.sameAsPhone) {
           const toggle = document.createElement('button');
           toggle.type = 'button';
           toggle.className = 'po-same-toggle';
-          toggle.innerHTML = '<i class="fab fa-whatsapp"></i> نفس رقم الهاتف الأساسي';
+          toggle.innerHTML = '<i class="fab fa-whatsapp"></i> نفس رقم الموبايل الأساسي';
           toggle.addEventListener('click', () => {
             if (answers.phone_primary) {
               inp.value = answers.phone_primary;
@@ -892,14 +1062,14 @@ function renderCurrentQuestion() {
               saveDraft();
             }
           });
-          box.appendChild(toggle);
+          aSlot.appendChild(toggle);
         }
       }
       grp.appendChild(box);
     });
     elInputArea.appendChild(grp);
   } else if (q.type === 'bars') {
-    const skills = skillsFor(answers);
+    const skills = q.skillsSlice || skillsFor(answers);
     if (!answers.skills || typeof answers.skills !== 'object') answers.skills = {};
     const wrap = document.createElement('div');
     wrap.className = 'po-bars-wrap';
@@ -920,7 +1090,6 @@ function renderCurrentQuestion() {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = `po-bars-btn${active ? ' selected' : ''}`;
-        b.title = l.t;
         b.innerHTML = `<strong>${l.v}</strong><small>${l.t}</small>`;
         b.addEventListener('click', () => {
           answers.skills[sk.code] = l.v;
@@ -954,6 +1123,7 @@ function renderCurrentQuestion() {
       `;
       label.querySelector('input').addEventListener('change', () => {
         answers[item.id] = opt.k;
+        clearError();
         saveDraft();
         grid.querySelectorAll('.po-choice').forEach(c => c.classList.remove('selected'));
         label.classList.add('selected');
@@ -1031,33 +1201,12 @@ function renderCurrentQuestion() {
     wrap.innerHTML = `
       <div class="po-map-toolbar">
         <button type="button" class="po-btn-ghost" id="poGpsBtn"><i class="fas fa-location-crosshairs"></i> تحديد موقعي الحالي</button>
-        <span style="font-size:12.5px;color:#6e728c;">أو اضغط على الخريطة لوضع الدبوس</span>
+        <span class="po-field-helper">أو اضغط على الخريطة لوضع الدبوس</span>
       </div>
       <div id="poMap"></div>
       <div class="po-coords-readout${hasCoords ? ' saved' : ''}" id="poCoordsReadout">${hasCoords ? `✓ تم حفظ الموقع: ${answers.home_lat} , ${answers.home_lng}` : 'اضغط على الخريطة أو استخدم الزر بالأعلى لتحديد موقعك'}</div>
-      <div class="po-map-fallback">
-        <label for="fld_home_maps_link">أو الصق رابط موقعك من خرائط جوجل (اختياري)</label>
-        <input type="url" id="fld_home_maps_link" class="po-input" dir="ltr" placeholder="https://maps.google.com/?q=..." value="${answers.home_maps_link || ''}" />
-      </div>
     `;
     elInputArea.appendChild(wrap);
-    const linkInput = $('fld_home_maps_link');
-    if (linkInput) {
-      linkInput.addEventListener('input', () => {
-        answers.home_maps_link = linkInput.value.trim();
-        const m = answers.home_maps_link.match(/(-?\d+\.\d+)[,\s]+(-?\d+\.\d+)/);
-        if (m) {
-          answers.home_lat = Number(m[1]).toFixed(6);
-          answers.home_lng = Number(m[2]).toFixed(6);
-          const ro = $('poCoordsReadout');
-          if (ro) {
-            ro.classList.add('saved');
-            ro.textContent = `✓ تم استخراج وحفظ الموقع: ${answers.home_lat} , ${answers.home_lng}`;
-          }
-        }
-        saveDraft();
-      });
-    }
     initMapPicker();
   } else if (q.type === 'uploads') {
     const list = docsFor(answers.track);
@@ -1067,7 +1216,7 @@ function renderCurrentQuestion() {
       const existing = docs[u.key];
       const lbl = document.createElement('label');
       lbl.className = `po-upload-box${existing ? ' has-file' : ''}`;
-      const reqBadge = u.required ? ' <span style="color:#c62839;font-size:12px;">(مطلوب)</span>' : '';
+      const reqBadge = u.required ? ' <span style="color:#c62839;font-size:12px;">(مهم)</span>' : '';
       lbl.innerHTML = `
         <div class="po-upload-info">
           <span class="po-upload-icon"><i class="fas ${existing ? 'fa-check' : u.icon}"></i></span>
@@ -1083,7 +1232,7 @@ function renderCurrentQuestion() {
         const file = e.target.files?.[0];
         if (!file) return;
         if (file.size > 6 * 1024 * 1024) {
-          showError('حجم الملف يتجاوز 6 ميجابايت، يرجى اختيار ملف أصغر.');
+          showError('حجم الملف أكبر من 6 ميجابايت، اختر ملفاً أصغر.');
           return;
         }
         clearError();
@@ -1095,7 +1244,7 @@ function renderCurrentQuestion() {
           document.getElementById(`sub_${u.key}`).textContent = `تم اختيار: ${processed.name} (${Math.round(processed.size / 1024)} KB)`;
           document.getElementById(`bdg_${u.key}`).textContent = 'تم الرفع ✓';
         } catch {
-          showError('تعذر قراءة الملف، يرجى المحاولة بملف آخر.');
+          showError('تعذر قراءة الملف، جرب ملفاً آخر.');
         }
       });
       grid.appendChild(lbl);
@@ -1106,21 +1255,20 @@ function renderCurrentQuestion() {
     wrap.className = 'po-field-group';
     wrap.innerHTML = `
       <div class="po-rjp-box">
-        <h4><i class="fas fa-circle-info"></i> ماذا يعني العمل كمقدم خدمة معتمد في CURE؟</h4>
+        <h4><i class="fas fa-circle-info"></i> طبيعة العمل في كيور (قبل الإرسال)</h4>
         <ul>
-          <li>العمل بنظام زيارات أو شيفتات في مناطق مختلفة داخل نطاقك الجغرافي عبر تطبيق CURE.</li>
-          <li>يخضع كل متقدم لمقابلة منظمة واختبار عملي قصير قبل تفعيل حسابه على التطبيق.</li>
-          <li>تخضع أول 5 زيارات لمتابعة جودة وتقييم مباشر من المرضى، ويؤثر التقييم على أولوية الطلبات.</li>
-          <li>الالتزام الكامل بحدود نطاق العمل وسلامة المريض وتسجيل الوصول بالـ GPS شرط أساسي للاستمرار.</li>
+          <li>زيارات أو شيفتات داخل مناطقك عبر تطبيق CURE.</li>
+          <li>مقابلة قصيرة وتقييم عملي قبل تفعيل الحساب.</li>
+          <li>متابعة جودة وتقييم مباشر خلال أول 5 زيارات.</li>
         </ul>
       </div>
     `;
     const consentOptions = [
-      'أقر بأن جميع البيانات والمستندات المقدمة صحيحة بالكامل.',
-      'أوافق على سياسة الخصوصية ومعالجة بياناتي لأغراض التوظيف والتشغيل.',
-      'ألتزم بميثاق سلامة المريض وحدود نطاق العمل المحددة لمساري.',
-      'أوافق على سياسة قبول وإلغاء الطلبات وتقييم الجودة في تطبيق CURE.',
-      'أوافق على التحقق من التراخيص والمراجع المهنية وتقديم الفيش الجنائي.',
+      'أقر بأن جميع البيانات والمستندات التي قدمتها صحيحة.',
+      'أوافق على سياسة الخصوصية ومعالجة بياناتي للتوظيف.',
+      'ألتزم بسلامة المريض وحدود دوري المهني في مساري.',
+      'أوافق على سياسة قبول وإلغاء الطلبات وتقييم الجودة.',
+      'أوافق على التحقق من التراخيص والمراجع والفيش الجنائي.',
     ];
     const cur = new Set(Array.isArray(answers.consents) ? answers.consents : []);
     const cBox = document.createElement('div');
@@ -1141,30 +1289,19 @@ function renderCurrentQuestion() {
     });
     wrap.appendChild(cBox);
 
-    const extra = document.createElement('div');
-    extra.className = 'po-field-group';
-    extra.innerHTML = `
-      <div class="po-field">
-        <label for="fld_referral_source">كيف تعرفت على CURE؟</label>
-        <select id="fld_referral_source" class="po-select">
-          <option value="">— اختر —</option>
-          ${['Facebook', 'Instagram', 'ترشيح من صديق', 'إعلان توظيف', 'بحث جوجل', 'أخرى'].map(o => `<option value="${o}" ${answers.referral_source === o ? 'selected' : ''}>${o}</option>`).join('')}
-        </select>
-      </div>
-      <div class="po-field">
-        <label for="fld_why_join_cure">لماذا ترغب في الانضمام إلى CURE؟ <span class="po-opt">(اختياري)</span></label>
-        <textarea id="fld_why_join_cure" class="po-textarea" placeholder="اكتب دافعك باختصار...">${answers.why_join_cure || ''}</textarea>
-      </div>
-      <div class="po-field">
-        <label for="fld_additional_notes">ملاحظات إضافية <span class="po-opt">(اختياري)</span></label>
-        <textarea id="fld_additional_notes" class="po-textarea" placeholder="أي ملاحظات تود مشاركتها مع لجنة القبول...">${answers.additional_notes || ''}</textarea>
-      </div>
-    `;
-    wrap.appendChild(extra);
+    const refBox = document.createElement('div');
+    refBox.className = 'po-field';
+    refBox.innerHTML = `<div class="po-field-q"><label>كيف تعرفت على كيور؟ <span class="po-opt">(اختياري)</span></label></div><div class="po-field-a"><div class="po-chips"></div></div>`;
+    const chipsSlot = refBox.querySelector('.po-chips');
+    ['Facebook', 'Instagram', 'ترشيح من صديق', 'إعلان توظيف', 'بحث جوجل', 'أخرى'].forEach(src => {
+      const lbl = document.createElement('label');
+      lbl.className = 'po-chip';
+      lbl.innerHTML = `<input type="radio" name="fld_referral_source" value="${src}" ${answers.referral_source === src ? 'checked' : ''} /><span>${src}</span>`;
+      lbl.querySelector('input').addEventListener('change', () => { answers.referral_source = src; saveDraft(); });
+      chipsSlot.appendChild(lbl);
+    });
+    wrap.appendChild(refBox);
     elInputArea.appendChild(wrap);
-    $('fld_referral_source').addEventListener('change', e => { answers.referral_source = e.target.value; saveDraft(); });
-    $('fld_why_join_cure').addEventListener('input', e => { answers.why_join_cure = e.target.value; saveDraft(); });
-    $('fld_additional_notes').addEventListener('input', e => { answers.additional_notes = e.target.value; saveDraft(); });
   }
 }
 
@@ -1174,7 +1311,7 @@ function initMapPicker() {
   const readout = $('poCoordsReadout');
 
   if (typeof L === 'undefined') {
-    if (readout) readout.textContent = 'تعذر تحميل الخريطة — يمكنك لصق رابط خرائط جوجل بالأسفل أو المتابعة';
+    if (readout) readout.textContent = 'يمكنك المتابعة بالضغط على التالي.';
     return;
   }
 
@@ -1185,14 +1322,11 @@ function initMapPicker() {
       mapInstance = L.map(mapEl, { zoomControl: true }).setView([defaultLat, defaultLng], answers.home_lat ? 14 : 10);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(mapInstance);
       setTimeout(() => { if (mapInstance) mapInstance.invalidateSize(); }, 250);
-      setTimeout(() => { if (mapInstance) mapInstance.invalidateSize(); }, 600);
 
       function setPin(lat, lng) {
         answers.home_lat = Number(lat).toFixed(6);
         answers.home_lng = Number(lng).toFixed(6);
         answers.home_maps_link = `https://www.google.com/maps?q=${answers.home_lat},${answers.home_lng}`;
-        const linkInp = $('fld_home_maps_link');
-        if (linkInp) linkInp.value = answers.home_maps_link;
         if (mapMarker) mapMarker.setLatLng([lat, lng]);
         else mapMarker = L.marker([lat, lng], { draggable: true }).addTo(mapInstance).on('dragend', ev => {
           const p = ev.target.getLatLng();
@@ -1213,11 +1347,11 @@ function initMapPicker() {
       if (gpsBtn) {
         gpsBtn.addEventListener('click', () => {
           if (!navigator.geolocation) {
-            showError('المتصفح لا يدعم GPS — اضغط على الخريطة أو الصق رابط خرائط جوجل بالأسفل.');
+            showError('المتصفح لا يدعم GPS — اضغط على الخريطة أو اضغط التالي.');
             return;
           }
           gpsBtn.disabled = true;
-          gpsBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جارٍ تحديد الموقع...';
+          gpsBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جارٍ التحديد...';
           navigator.geolocation.getCurrentPosition(pos => {
             gpsBtn.disabled = false;
             gpsBtn.innerHTML = '<i class="fas fa-check"></i> تم تحديد موقعك';
@@ -1227,35 +1361,35 @@ function initMapPicker() {
           }, () => {
             gpsBtn.disabled = false;
             gpsBtn.innerHTML = '<i class="fas fa-location-crosshairs"></i> إعادة المحاولة';
-            showError('تعذر الوصول للـ GPS — اضغط على الخريطة أو الصق رابط جوجل بالأسفل.');
+            showError('تعذر الوصول للـ GPS — اضغط على الخريطة أو اضغط التالي.');
           }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 });
         });
       }
     } catch {
-      if (readout) readout.textContent = 'يمكنك لصق رابط خرائط جوجل بالأسفل أو المتابعة';
+      if (readout) readout.textContent = 'يمكنك المتابعة بالضغط على التالي.';
     }
   }, 80);
 }
 
 function validateCurrent(q) {
   if (q.type === 'single' || q.type === 'sjt') {
-    if (q.required && !answers[q.id]) return 'من فضلك اختر إجابة واحدة للمتابعة.';
+    if (q.required && !answers[q.id]) return t('err_pick_one');
   } else if (q.type === 'multi') {
     const val = Array.isArray(answers[q.id]) ? answers[q.id] : [];
-    if (q.required && val.length === 0) return 'من فضلك اختر خياراً واحداً على الأقل.';
+    if (q.required && val.length === 0) return t('err_pick_multi');
   } else if (q.type === 'bars') {
-    const skills = skillsFor(answers);
+    const skills = q.skillsSlice || skillsFor(answers);
     const missing = skills.find(s => answers.skills?.[s.code] === undefined);
-    if (missing) return `من فضلك قيّم مهارة: ${missing.label}`;
+    if (missing) return `${t('err_fill')} ${missing.label}`;
   } else if (q.type === 'likert') {
     const missing = INTEGRITY.find(i => !answers[i.key]);
-    if (missing) return 'من فضلك أجب عن جميع عبارات النزاهة المهنية.';
+    if (missing) return 'من فضلك أجب عن جميع الجمل قبل الضغط على التالي.';
   } else if (q.type === 'schedule') {
     if (!Array.isArray(answers.schedule) || answers.schedule.length === 0) return 'من فضلك اختر فترة واحدة على الأقل في جدول التوافر.';
   } else if (q.type === 'rjp_consents') {
-    if (!Array.isArray(answers.consents) || answers.consents.length < 5) return 'من فضلك وافق على جميع البنود الخمسة قبل إرسال الطلب.';
+    if (!Array.isArray(answers.consents) || answers.consents.length < 5) return 'من فضلك ضع علامة صح على جميع بنود الموافقة الخمسة.';
   } else if (q.type === 'group') {
-    if (q.id === 'coverage_zones' && zonesCount(answers) === 0 && answers.ko_area !== 'لا') {
+    if (q.id === 'coverage_zones_1' && zonesCount(answers) === 0 && answers.ko_area !== 'لا') {
       return 'من فضلك اختر منطقة تغطية واحدة على الأقل.';
     }
     for (const f of q.fields) {
@@ -1263,7 +1397,7 @@ function validateCurrent(q) {
       const v = answers[f.key];
       const isArr = Array.isArray(v);
       const empty = isArr ? v.length === 0 : !String(v || '').trim();
-      if (f.required && empty) return `من فضلك استكمل حقل: ${f.label}`;
+      if (f.required && empty) return `${t('err_fill')} ${f.label}`;
       if (!empty && f.minLen && String(v).trim().length < f.minLen) return `حقل "${f.label}" قصير جداً.`;
       if (!empty && f.pattern && !f.pattern.test(String(v).replace(/\s+/g, ''))) return f.patternMsg || `قيمة غير صحيحة في: ${f.label}`;
     }
@@ -1282,17 +1416,16 @@ function goNext() {
   }
   clearError();
 
-  // Auto-switch Track A → B if no license
-  if (q.id === 'eligibility_gate' && answers.track === 'A' && answers.ko_license === 'لا') {
+  if (q.id === 'eligibility_2' && answers.track === 'A' && answers.ko_license === 'لا') {
     answers.track = 'B';
     answers.track_switched = 'yes';
   }
 
-  // Immediate Knock-out screen right after eligibility gate (saves applicant time)
-  if (q.id === 'eligibility_gate') {
+  if (q.id === 'eligibility_1' || q.id === 'eligibility_2') {
     const koReason = knockout(answers);
     if (koReason) {
       showKnockoutScreen(koReason);
+      scrollPageTop();
       return;
     }
   }
@@ -1300,15 +1433,16 @@ function goNext() {
   currentIndex += 1;
   saveDraft();
   renderCurrentQuestion();
+  scrollPageTop();
 }
 
 function showKnockoutScreen(reason) {
   elCard.innerHTML = `
     <div class="po-ko-box">
       <div class="po-ko-icon"><i class="fas fa-circle-xmark"></i></div>
-      <h2>نعتذر، لم تتوفر شروط الأهلية الأساسية حالياً</h2>
+      <h2>لم تتوفر الشروط الأساسية حالياً</h2>
       <p><strong>السبب:</strong> ${reason}</p>
-      <p>تتطلب سياسة سلامة المرضى والتشغيل في CURE استيفاء الشروط الأساسية قبل بدء التقييم. يمكنك تعديل إجابتك إذا أخطأت، أو التقديم مجدداً عند استيفاء الشرط.</p>
+      <p>يمكنك العودة لتعديل إجابتك إذا أخطأت بالضغط، أو التقديم مرة أخرى عند استيفاء الشرط.</p>
       <div class="po-card-actions" style="justify-content:center;">
         <button type="button" class="po-btn-primary" id="poKoBackBtn">العودة لتعديل الإجابات</button>
       </div>
@@ -1324,6 +1458,7 @@ function goBack() {
     currentIndex -= 1;
     saveDraft();
     renderCurrentQuestion();
+    scrollPageTop();
   }
 }
 
@@ -1348,7 +1483,7 @@ function buildPayload() {
 
 async function finishSubmission() {
   elNextBtn.disabled = true;
-  elNextLabel.textContent = 'جارٍ إرسال الطلب...';
+  elNextLabel.textContent = t('sending_btn');
   clearError();
   const record = buildPayload();
 
@@ -1364,11 +1499,11 @@ async function finishSubmission() {
       throw new Error(data.error || 'server_error');
     }
     const idEl = $('poDoneId');
-    if (idEl) idEl.textContent = `رقم طلبك المرجعي: ${data.saved}`;
+    if (idEl) idEl.textContent = `${t('ref_prefix')} ${data.saved}`;
   } catch {
     elNextBtn.disabled = false;
-    elNextLabel.textContent = 'إرسال الطلب';
-    showError('تعذر إرسال البيانات إلى جوجل شيت حالياً. من فضلك تأكد من الاتصال بالإنترنت وحاول مرة أخرى.');
+    elNextLabel.textContent = t('submit_btn');
+    showError(t('err_send'));
     return;
   }
 
@@ -1379,9 +1514,15 @@ async function finishSubmission() {
   elTopBar.style.width = '100%';
   elDone.hidden = false;
   elNextBtn.disabled = false;
+  scrollPageTop();
 }
 
 function init() {
+  document.querySelectorAll('#poLangSwitcher .po-lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+  });
+  applyLanguage(currentLang);
+
   const draft = loadDraft();
   if (draft) {
     $('poResumeBanner').hidden = false;
@@ -1391,6 +1532,7 @@ function init() {
       elIntro.hidden = true;
       elStage.hidden = false;
       renderCurrentQuestion();
+      scrollPageTop();
     });
     $('poResetDraftBtn').addEventListener('click', () => {
       clearDraft();
@@ -1405,6 +1547,7 @@ function init() {
     elIntro.hidden = true;
     elStage.hidden = false;
     renderCurrentQuestion();
+    scrollPageTop();
   });
 
   elBackBtn.addEventListener('click', goBack);
@@ -1413,7 +1556,7 @@ function init() {
     goNext();
   });
 
-  // Prevent Enter key from accidentally advancing — user must click "التالي"
+  // Strict Next-only: block Enter from advancing accidentally
   elForm.addEventListener('keydown', e => {
     if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.type !== 'submit') {
       e.preventDefault();

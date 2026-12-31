@@ -9,7 +9,7 @@ export const SCHEMA_VERSION = 'cure-provider-2';
 
 export const TRACKS = {
   A: { label: 'ممرض/ة مرخص', sheet: 'Providers_Ops' },
-  B: { label: 'فني / مساعد تمريض', sheet: 'Providers_Ops' },
+  B: { label: 'فني / مساعد أو طالب تمريض', sheet: 'Providers_Ops' },
   C: { label: 'مرافق كبار سن (غير طبي)', sheet: 'Caregivers_Ops' },
 };
 

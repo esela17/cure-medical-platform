@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تسجيل وتقييم مقدمي الخدمة | كيور CURE — Provider Onboarding</title>
-  <meta name="description" content="انضم إلى شبكة كيور CURE كممرض مرخص أو مرافق رعاية غير طبي. نموذج تقديم ذكي وسريع بنظام الكاردز خلال 5–7 دقائق." />
+  <title>انضم لشبكة كيور CURE | تسجيل مقدمي الخدمة</title>
+  <meta name="description" content="انضم إلى شبكة كيور CURE كممرض مرخص أو طالب/مساعد تمريض أو مرافق كبار سن. تقديم سريع ومباشر عبر بطاقات قصيرة." />
   <meta name="robots" content="noindex" />
   <link rel="icon" type="image/png" href="assets/images/icon.png" />
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
@@ -38,11 +38,11 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="assets/css/tokens.css?v=20261019_v1_pure_purple" />
   <link rel="stylesheet" href="assets/css/base.css?v=20261019_v1_pure_purple" />
-  <link rel="stylesheet" href="assets/css/pages/provider-onboarding.css?v=20261231_v7" />
+  <link rel="stylesheet" href="assets/css/pages/provider-onboarding.css?v=20261231_v8" />
 </head>
 <body class="po-body po-glass-theme">
 
-  <!-- Full-Bleed Rotating Background + Tinted Blur Overlay -->
+  <!-- Sharp Full-Bleed Rotating Background + Subtle CURE Optical Wash -->
   <div class="po-bg-stage" id="poBgStage" aria-hidden="true">
     <div class="po-bg-slide active" style="background-image: url('assets/hero/Compassionate%20Care%20in%20Purple%20and%20Green.png');"></div>
     <div class="po-bg-slide" style="background-image: url('assets/images/cure-north-coast-app.webp');"></div>
@@ -51,20 +51,26 @@
     <div class="po-bg-tint"></div>
   </div>
 
-  <!-- Minimal Distraction-Free Header -->
+  <!-- Minimal Translucent Header -->
   <header class="po-header">
     <div class="po-header-inner">
       <a href="index.html" class="po-logo" aria-label="العودة للرئيسية">
         <img src="assets/images/icon.png" alt="CURE" width="36" height="36" />
         <div>
           <strong>CURE</strong>
-          <span>Provider Onboarding</span>
+          <span data-i18n="header_sub">بوابة مقدمي الخدمة</span>
         </div>
       </a>
 
       <div class="po-header-meta">
-        <span class="po-eta-pill"><i class="far fa-clock"></i> 12–15 دقيقة</span>
-        <a href="careers.html" class="po-exit-link">العودة للوظائف</a>
+        <!-- Language Switcher (Top Left in RTL) -->
+        <div class="po-lang-switcher" id="poLangSwitcher" role="group" aria-label="Language">
+          <button type="button" class="po-lang-btn active" data-lang="ar">عربي</button>
+          <button type="button" class="po-lang-btn" data-lang="en">EN</button>
+          <button type="button" class="po-lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="po-lang-btn" data-lang="de">DE</button>
+        </div>
+        <a href="careers.html" class="po-exit-link" data-i18n="back_careers">الوظائف</a>
       </div>
     </div>
     <!-- Top Hairline Progress -->
@@ -74,112 +80,126 @@
   </header>
 
   <main class="po-main">
-    <!-- Stage Stepper -->
+    <!-- Compact Stage Stepper -->
     <nav class="po-stepper" id="poStepper" aria-label="مراحل التقديم" hidden></nav>
 
-    <!-- Intro Welcome Card (shown before start) -->
-    <section class="po-intro-card" id="poIntro">
+    <!-- Airy Glass Intro: About CURE -->
+    <section class="po-intro-card po-intro-airy" id="poIntro">
       <div class="po-intro-badge">
-        <i class="fas fa-shield-halved"></i>
-        <span>نظام القبول والتقييم — Provider Intelligence</span>
+        <i class="fas fa-heart-pulse"></i>
+        <span data-i18n="intro_badge">كيور CURE للرعاية الطبية المنزلية</span>
       </div>
-      <h1>انضم إلى شبكة <span>كيور CURE</span> بخطوات سريعة</h1>
+      <h1 data-i18n="intro_title">انضم إلى أقوى شبكة <span>رعاية منزلية</span> في مصر</h1>
+      <p class="po-intro-lead" data-i18n="intro_lead">
+        كيور هي منصة ذكية تربط الممرضين المرخصين، طلاب ومساعدي التمريض، ومرافقي كبار السن بحالات موثقة في القاهرة والجيزة وأكتوبر وزايد والفيوم — بتسعير عادل وحماية كاملة عبر التطبيق.
+      </p>
 
-      <div class="po-pipeline">
-        <div class="po-pipe-item"><span>00</span><strong>بوابة الأهلية</strong><small>تحديد المسار (A / B / C)</small></div>
-        <div class="po-pipe-item"><span>01</span><strong>الهوية والموقع</strong><small>البيانات الشخصية وGPS</small></div>
-        <div class="po-pipe-item"><span>02</span><strong>المؤهلات والخبرة</strong><small>التراخيص والسجل المهني</small></div>
-        <div class="po-pipe-item"><span>03</span><strong>المهارات (BARS)</strong><small>تقييم عملي لكل خدمة</small></div>
-        <div class="po-pipe-item"><span>04</span><strong>مواقف ميدانية</strong><small>اختبار SJT لسلامة المريض</small></div>
-        <div class="po-pipe-item"><span>05</span><strong>التغطية والتطبيق</strong><small>الكمبوندات وجدول التوافر</small></div>
-        <div class="po-pipe-item"><span>06</span><strong>المستندات</strong><small>التوثيق والموافقات</small></div>
+      <div class="po-about-grid">
+        <div class="po-about-item">
+          <span class="po-about-ico"><i class="fas fa-location-dot"></i></span>
+          <div>
+            <strong data-i18n="feat1_t">حالات قريبة منك</strong>
+            <small data-i18n="feat1_d">نرشح لك الطلبات داخل نطاقك ومناطقك فقط.</small>
+          </div>
+        </div>
+        <div class="po-about-item">
+          <span class="po-about-ico"><i class="fas fa-wallet"></i></span>
+          <div>
+            <strong data-i18n="feat2_t">دخل مرن ومضمون</strong>
+            <small data-i18n="feat2_d">اختر أيامك وفتراتك واستلم مستحقاتك بانتظام.</small>
+          </div>
+        </div>
+        <div class="po-about-item">
+          <span class="po-about-ico"><i class="fas fa-shield-halved"></i></span>
+          <div>
+            <strong data-i18n="feat3_t">بيئة عمل آمنة وموثقة</strong>
+            <small data-i18n="feat3_d">دعم فوري من غرفة العمليات وتدريب مستمر.</small>
+          </div>
+        </div>
       </div>
 
       <div class="po-resume-banner" id="poResumeBanner" hidden>
-        <span><i class="fas fa-rotate-left"></i> لديك مسودة تقديم غير مكتملة محفوظة على هذا الجهاز.</span>
+        <span data-i18n="resume_msg"><i class="fas fa-rotate-left"></i> لديك طلب غير مكتمل محفوظ على هذا الجهاز.</span>
         <div class="po-resume-actions">
-          <button type="button" class="po-btn-primary" id="poResumeBtn">استكمال المسودة</button>
-          <button type="button" class="po-btn-ghost" id="poResetDraftBtn">البدء من جديد</button>
+          <button type="button" class="po-btn-primary" id="poResumeBtn" data-i18n="resume_btn">استكمال الطلب</button>
+          <button type="button" class="po-btn-ghost" id="poResetDraftBtn" data-i18n="reset_btn">البدء من جديد</button>
         </div>
       </div>
 
       <div class="po-intro-cta">
         <button type="button" class="po-btn-primary po-btn-lg" id="poStartBtn">
-          <span>ابدأ التقديم الآن</span>
+          <span data-i18n="start_btn">ابدأ التقديم الآن</span>
           <i class="fas fa-arrow-left"></i>
         </button>
+        <span class="po-intro-note" data-i18n="intro_note">بطاقات قصيرة وسريعة · يتم حفظ إجاباتك تلقائياً</span>
       </div>
     </section>
 
-    <!-- Active Quick-Card Stage -->
+    <!-- Active Card Stage -->
     <section class="po-stage" id="poStage" hidden aria-live="polite">
       <div class="po-card" id="poCard">
-        <div class="po-card-head">
-          <span class="po-stage-chip" id="poStageChip">01 · Identity</span>
-          <span class="po-q-counter" id="poQCounter">1 / 10</span>
+        <!-- Question Zone Header -->
+        <div class="po-q-zone">
+          <div class="po-card-head">
+            <span class="po-stage-chip" id="poStageChip">00 · الأهلية</span>
+            <span class="po-progress-msg" id="poProgressMsg">بداية موفقة</span>
+            <span class="po-q-counter" id="poQCounter">1 / 10</span>
+          </div>
+
+          <div class="po-notice" id="poNotice" hidden></div>
+
+          <h2 class="po-question-title" id="poQTitle"></h2>
+          <p class="po-helper-line" id="poQHint" hidden></p>
         </div>
 
-        <!-- Optional Dynamic Warning / Caregiver Notice -->
-        <div class="po-notice" id="poNotice" hidden></div>
-
-        <h2 class="po-question-title" id="poQTitle"></h2>
-        <p class="po-question-hint" id="poQHint" hidden></p>
-
-        <form id="poForm" novalidate>
+        <!-- Answer Zone -->
+        <form id="poForm" novalidate class="po-a-zone">
           <div class="po-input-area" id="poInputArea"></div>
           <p class="po-error" id="poError" role="alert" hidden></p>
 
           <div class="po-card-actions">
             <button type="button" class="po-btn-ghost" id="poBackBtn">
               <i class="fas fa-arrow-right"></i>
-              <span>السابق</span>
+              <span data-i18n="prev_btn">السابق</span>
             </button>
             <button type="submit" class="po-btn-primary" id="poNextBtn">
-              <span id="poNextLabel">التالي</span>
+              <span id="poNextLabel" data-i18n="next_btn">التالي</span>
               <i class="fas fa-arrow-left"></i>
             </button>
           </div>
         </form>
-
-        <div class="po-keyboard-tip">
-          يتم حفظ إجاباتك تلقائياً · اضغط <strong>التالي</strong> للمتابعة
-        </div>
       </div>
     </section>
 
-    <!-- Success / Completion Screen -->
+    <!-- Success Screen -->
     <section class="po-done-card" id="poDone" hidden>
       <div class="po-done-icon"><i class="fas fa-check"></i></div>
-      <h2>تم استلام طلبك بنجاح</h2>
-      <p id="poDoneId" style="font-weight:800;color:#5256eb;margin:8px 0 4px;"></p>
-      <p style="color:#474a63;font-size:14.5px;font-weight:600;max-width:460px;margin:0 auto;">سيقوم فريق التوظيف والجودة الطبية بمراجعة ملفك والتواصل معك عبر واتساب أو الهاتف لتحديد موعد الخطوة التالية.</p>
+      <h2 data-i18n="done_title">تم استلام طلبك بنجاح</h2>
+      <p id="poDoneId" class="po-done-ref"></p>
+      <p class="po-done-sub" data-i18n="done_sub">سيقوم فريق التوظيف والجودة الطبية في كيور بمراجعة ملفك والتواصل معك عبر واتساب أو الهاتف خلال 48 ساعة.</p>
       <div class="po-done-actions" style="margin-top: 22px;">
         <a href="https://wa.me/201070203636" target="_blank" rel="noopener" class="po-btn-wa">
           <i class="fab fa-whatsapp"></i>
-          <span>تواصل معنا على واتساب</span>
+          <span data-i18n="wa_btn">تواصل معنا على واتساب</span>
         </a>
         <a href="https://www.facebook.com/profile.php?id=61565639451844" target="_blank" rel="noopener" class="po-btn-primary" style="background: #1877F2;">
           <i class="fab fa-facebook-f"></i>
-          <span>تابعنا على فيسبوك</span>
+          <span data-i18n="fb_btn">تابعنا على فيسبوك</span>
         </a>
       </div>
     </section>
   </main>
 
   <footer class="po-footer">
-    <p>© 2026 منصة كيور CURE — نظام قبول وتقييم مقدمي الخدمة · جميع البيانات مشفرة ومحمية وفق <a href="privacy.html">سياسة الخصوصية</a>.</p>
+    <p>© 2026 CURE · <a href="privacy.html" data-i18n="privacy">سياسة الخصوصية</a></p>
   </footer>
 
-  <!-- Libraries: Leaflet for Map Pin + SheetJS for Real .xlsx Export -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-
-  <!-- Uses the same Cloudflare Worker + Google Apps Script secrets as the Survey -->
   <script>
     window.CURE_PROVIDER_CONFIG = {
       apiUrl: '/api/provider-onboarding',
     };
   </script>
-  <script type="module" src="assets/js/provider-onboarding.js?v=20261230_v8"></script>
+  <script type="module" src="assets/js/provider-onboarding.js?v=20261231_v9"></script>
 </body>
 </html>
