@@ -1820,3 +1820,76 @@
   }
   .po-lang-btn { padding: 4px 7px; font-size: 11px; }
 }
+
+/* ── Strict Sharp Corporate Geometry (0px Radius) + Distinct Navy Header ── */
+.po-glass-theme *,
+.po-glass-theme *::before,
+.po-glass-theme *::after {
+  border-radius: 0 !important;
+}
+
+/* Distinct Deep Corporate Navy Header (Separated from Questions) */
+.po-glass-theme .po-header {
+  background: #141336;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 3px solid var(--po-primary);
+  box-shadow: 0 8px 24px rgba(10, 9, 32, 0.28);
+}
+.po-glass-theme .po-logo { color: #ffffff; }
+.po-glass-theme .po-logo strong { color: #ffffff; font-weight: 900; letter-spacing: 0.8px; }
+.po-glass-theme .po-logo span { color: #a8adff; font-weight: 700; }
+.po-glass-theme .po-exit-link {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 6px 12px;
+  font-weight: 800;
+}
+.po-glass-theme .po-exit-link:hover {
+  background: var(--po-primary);
+  border-color: var(--po-primary);
+  color: #ffffff;
+}
+.po-glass-theme .po-topbar-progress {
+  background: rgba(255, 255, 255, 0.16);
+  height: 4px;
+}
+.po-glass-theme .po-lang-switcher {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: none;
+  padding: 2px;
+}
+.po-glass-theme .po-lang-btn {
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 800;
+}
+.po-glass-theme .po-lang-btn:hover { color: #ffffff; }
+.po-glass-theme .po-lang-btn.active {
+  background: var(--po-primary);
+  color: #ffffff;
+}
+
+/* Validation Error Highlight + Horizontal Shake Animation */
+@keyframes poShake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-8px); }
+  36% { transform: translateX(8px); }
+  54% { transform: translateX(-6px); }
+  72% { transform: translateX(6px); }
+  88% { transform: translateX(-3px); }
+}
+.po-shake {
+  animation: poShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+.po-field-error {
+  border-color: #d92d20 !important;
+  box-shadow: 0 0 0 3px rgba(217, 45, 32, 0.22) !important;
+}
+.po-field-error .po-field-q {
+  background: #fff1f0 !important;
+  border-bottom-color: #f4b4af !important;
+}
+.po-field-error .po-field-q label {
+  color: #b42318 !important;
+}

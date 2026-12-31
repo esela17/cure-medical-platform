@@ -21,6 +21,7 @@ import {
   knockout,
   evaluate,
 } from './provider-schema.mjs';
+import { tr } from './provider-i18n.mjs';
 
 const DRAFT_KEY = 'cure_provider_draft_v3';
 const LANG_KEY = 'cure_provider_lang_v1';
@@ -195,6 +196,7 @@ const I18N = {
 let currentLang = localStorage.getItem(LANG_KEY) || 'ar';
 if (!I18N[currentLang]) currentLang = 'ar';
 const t = key => I18N[currentLang]?.[key] || I18N.ar[key] || key;
+const L = txt => tr(txt, currentLang);
 
 const STAGES_META = {
   '00': { chip: 'الأهلية والمسار', short: 'المسار' },
@@ -746,15 +748,30 @@ function clearDraft() {
   localStorage.removeItem(DRAFT_KEY);
 }
 
-function showError(msg) {
+function showError(msg, targetEl) {
   elError.textContent = msg;
   elError.hidden = false;
-  elError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  document.querySelectorAll('.po-field-error, .po-shake').forEach(el => {
+    el.classList.remove('po-field-error', 'po-shake');
+  });
+  const focusTarget = targetEl || elCard;
+  if (focusTarget) {
+    focusTarget.classList.add('po-field-error');
+    void focusTarget.offsetWidth;
+    focusTarget.classList.add('po-shake');
+    focusTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const firstInput = focusTarget.querySelector('input[type="text"], input[type="tel"], input[type="date"], input[type="number"], textarea');
+    if (firstInput) setTimeout(() => firstInput.focus({ preventScroll: true }), 260);
+    setTimeout(() => focusTarget.classList.remove('po-shake'), 600);
+  }
 }
 
 function clearError() {
   elError.hidden = true;
   elError.textContent = '';
+  document.querySelectorAll('.po-field-error, .po-shake').forEach(el => {
+    el.classList.remove('po-field-error', 'po-shake');
+  });
 }
 
 function setBgSlide(idx) {
@@ -777,7 +794,7 @@ function renderStepper(qs, currentQ) {
   elStepper.innerHTML = stageOrder.map((st, idx) => {
     const meta = STAGES_META[st] || { short: st };
     const cls = idx < curStageIdx ? 'done' : idx === curStageIdx ? 'active' : '';
-    return `<div class="po-step-pill ${cls}">${meta.short}</div>`;
+    return `<div class="po-step-pill ${cls}">${L(meta.short)}</div>`;
   }).join('');
   elStepper.hidden = false;
 }
@@ -834,7 +851,7 @@ function renderCurrentQuestion() {
   const pct = Math.round(((currentIndex + 1) / qs.length) * 100);
   elTopBar.style.width = `${pct}%`;
   renderStepper(qs, q);
-  elStageChip.textContent = STAGES_META[q.stage]?.chip || q.stage;
+  elStageChip.textContent = L(STAGES_META[q.stage]?.chip || q.stage);
   elQCounter.textContent = `${pct}%`;
 
   const remaining = qs.length - (currentIndex + 1);
@@ -845,9 +862,9 @@ function renderCurrentQuestion() {
     else elProgressMsg.textContent = t('prog_start');
   }
 
-  elQTitle.textContent = q.title;
+  elQTitle.textContent = L(q.title);
   if (q.hint) {
-    elQHint.innerHTML = `<i class="fas fa-circle-info"></i> <span>${q.hint}</span>`;
+    elQHint.innerHTML = `<i class="fas fa-circle-info"></i> <span>${L(q.hint)}</span>`;
     elQHint.hidden = false;
   } else {
     elQHint.hidden = true;
@@ -886,8 +903,8 @@ function renderCurrentQuestion() {
         <input type="radio" name="${q.id}" value="${opt.value}" ${checked ? 'checked' : ''} />
         ${opt.icon ? `<span class="po-choice-icon"><i class="fas ${opt.icon}"></i></span>` : ''}
         <span class="po-choice-text">
-          <strong>${opt.label}</strong>
-          ${opt.sub ? `<small>${opt.sub}</small>` : ''}
+          <strong>${L(opt.label)}</strong>
+          ${opt.sub ? `<small>${L(opt.sub)}</small>` : ''}
         </span>
       `;
       label.querySelector('input').addEventListener('change', () => {
@@ -943,9 +960,10 @@ function renderCurrentQuestion() {
       if (f.when && !f.when(answers)) return;
       const box = document.createElement('div');
       box.className = 'po-field';
-      const optText = f.optionalLabel ? ` <span class="po-opt">${f.optionalLabel}</span>` : '';
-      const helperHtml = f.helper ? `<div class="po-field-helper">${f.helper}</div>` : '';
-      box.innerHTML = `<div class="po-field-q"><label for="fld_${f.key}">${f.label}${optText}</label>${helperHtml}</div><div class="po-field-a"></div>`;
+      box.dataset.fieldKey = f.key;
+      const optText = f.optionalLabel ? ` <span class="po-opt">${L(f.optionalLabel)}</span>` : '';
+      const helperHtml = f.helper ? `<div class="po-field-helper">${L(f.helper)}</div>` : '';
+      box.innerHTML = `<div class="po-field-q"><label for="fld_${f.key}">${L(f.label)}${optText}</label>${helperHtml}</div><div class="po-field-a"></div>`;
       const aSlot = box.querySelector('.po-field-a');
 
       if (f.type === 'gov_picker') {
@@ -1002,7 +1020,7 @@ function renderCurrentQuestion() {
           const checked = answers[f.key] === opt.value;
           const lbl = document.createElement('label');
           lbl.className = f.options.length <= 3 ? 'po-chip' : `po-choice${checked ? ' selected' : ''}`;
-          lbl.innerHTML = `<input type="radio" name="fld_${f.key}" value="${opt.value}" ${checked ? 'checked' : ''} /><span>${opt.label}</span>`;
+          lbl.innerHTML = `<input type="radio" name="fld_${f.key}" value="${opt.value}" ${checked ? 'checked' : ''} /><span>${L(opt.label)}</span>`;
           lbl.querySelector('input').addEventListener('change', () => {
             answers[f.key] = opt.value;
             clearError();
@@ -1023,7 +1041,7 @@ function renderCurrentQuestion() {
           const checked = cur.includes(opt.value);
           const lbl = document.createElement('label');
           lbl.className = 'po-chip';
-          lbl.innerHTML = `<input type="${f.singleChip ? 'radio' : 'checkbox'}" name="fld_${f.key}" value="${opt.value}" ${checked ? 'checked' : ''} /><span>${opt.label}</span>`;
+          lbl.innerHTML = `<input type="${f.singleChip ? 'radio' : 'checkbox'}" name="fld_${f.key}" value="${opt.value}" ${checked ? 'checked' : ''} /><span>${L(opt.label)}</span>`;
           lbl.querySelector('input').addEventListener('change', e => {
             if (f.singleChip) {
               answers[f.key] = opt.value;
@@ -1054,7 +1072,7 @@ function renderCurrentQuestion() {
           const toggle = document.createElement('button');
           toggle.type = 'button';
           toggle.className = 'po-same-toggle';
-          toggle.innerHTML = '<i class="fab fa-whatsapp"></i> نفس رقم الموبايل الأساسي';
+          toggle.innerHTML = `<i class="fab fa-whatsapp"></i> ${L('نفس رقم الموبايل الأساسي')}`;
           toggle.addEventListener('click', () => {
             if (answers.phone_primary) {
               inp.value = answers.phone_primary;
@@ -1075,14 +1093,15 @@ function renderCurrentQuestion() {
     wrap.className = 'po-bars-wrap';
     wrap.innerHTML = `
       <div class="po-bars-legend">
-        ${LEVELS.map(l => `<span><strong>${l.v}</strong> ${l.t}</span>`).join('')}
+        ${LEVELS.map(l => `<span><strong>${l.v}</strong> ${L(l.t)}</span>`).join('')}
       </div>
     `;
     skills.forEach(sk => {
       const row = document.createElement('div');
       row.className = 'po-bars-row';
+      row.dataset.skillCode = sk.code;
       const curVal = answers.skills[sk.code];
-      row.innerHTML = `<div class="po-bars-label">${sk.label}</div>`;
+      row.innerHTML = `<div class="po-bars-label">${L(sk.label)}</div>`;
       const btns = document.createElement('div');
       btns.className = 'po-bars-scale';
       LEVELS.forEach(l => {
@@ -1090,7 +1109,7 @@ function renderCurrentQuestion() {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = `po-bars-btn${active ? ' selected' : ''}`;
-        b.innerHTML = `<strong>${l.v}</strong><small>${l.t}</small>`;
+        b.innerHTML = `<strong>${l.v}</strong><small>${L(l.t)}</small>`;
         b.addEventListener('click', () => {
           answers.skills[sk.code] = l.v;
           btns.querySelectorAll('.po-bars-btn').forEach(x => x.classList.remove('selected'));
@@ -1137,14 +1156,15 @@ function renderCurrentQuestion() {
     INTEGRITY.forEach(item => {
       const row = document.createElement('div');
       row.className = 'po-likert-row';
-      row.innerHTML = `<div class="po-likert-text">${item.text}</div>`;
+      row.dataset.likertKey = item.key;
+      row.innerHTML = `<div class="po-likert-text">${L(item.text)}</div>`;
       const chips = document.createElement('div');
       chips.className = 'po-chips';
       LIKERT.forEach(opt => {
         const checked = answers[item.key] === opt;
         const lbl = document.createElement('label');
         lbl.className = 'po-chip';
-        lbl.innerHTML = `<input type="radio" name="${item.key}" value="${opt}" ${checked ? 'checked' : ''} /><span>${opt}</span>`;
+        lbl.innerHTML = `<input type="radio" name="${item.key}" value="${opt}" ${checked ? 'checked' : ''} /><span>${L(opt)}</span>`;
         lbl.querySelector('input').addEventListener('change', () => {
           answers[item.key] = opt;
           clearError();
@@ -1161,13 +1181,13 @@ function renderCurrentQuestion() {
     const tbl = document.createElement('div');
     tbl.className = 'po-sched-grid';
     tbl.innerHTML = `
-      <div class="po-sched-head">اليوم</div>
-      ${SHIFTS.map(s => `<div class="po-sched-head">${s}</div>`).join('')}
+      <div class="po-sched-head">${L('اليوم')}</div>
+      ${SHIFTS.map(s => `<div class="po-sched-head">${L(s)}</div>`).join('')}
     `;
     DAYS.forEach(day => {
       const dayEl = document.createElement('div');
       dayEl.className = 'po-sched-day';
-      dayEl.textContent = day;
+      dayEl.textContent = L(day);
       tbl.appendChild(dayEl);
       SHIFTS.forEach(shift => {
         const slot = `${day} - ${shift}`;
@@ -1175,7 +1195,7 @@ function renderCurrentQuestion() {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `po-sched-cell${active ? ' selected' : ''}`;
-        btn.textContent = active ? 'متاح ✓' : '—';
+        btn.textContent = active ? L('متاح ✓') : '—';
         btn.addEventListener('click', () => {
           if (cur.has(slot)) {
             cur.delete(slot);
@@ -1184,7 +1204,7 @@ function renderCurrentQuestion() {
           } else {
             cur.add(slot);
             btn.classList.add('selected');
-            btn.textContent = 'متاح ✓';
+            btn.textContent = L('متاح ✓');
           }
           answers.schedule = [...cur];
           clearError();
@@ -1373,33 +1393,40 @@ function initMapPicker() {
 
 function validateCurrent(q) {
   if (q.type === 'single' || q.type === 'sjt') {
-    if (q.required && !answers[q.id]) return t('err_pick_one');
+    if (q.required && !answers[q.id]) return { msg: t('err_pick_one'), targetEl: elInputArea };
   } else if (q.type === 'multi') {
     const val = Array.isArray(answers[q.id]) ? answers[q.id] : [];
-    if (q.required && val.length === 0) return t('err_pick_multi');
+    if (q.required && val.length === 0) return { msg: t('err_pick_multi'), targetEl: elInputArea };
   } else if (q.type === 'bars') {
     const skills = q.skillsSlice || skillsFor(answers);
     const missing = skills.find(s => answers.skills?.[s.code] === undefined);
-    if (missing) return `${t('err_fill')} ${missing.label}`;
+    if (missing) {
+      const rowEl = elInputArea.querySelector(`[data-skill-code="${missing.code}"]`);
+      return { msg: `${t('err_fill')} ${L(missing.label)}`, targetEl: rowEl || elInputArea };
+    }
   } else if (q.type === 'likert') {
     const missing = INTEGRITY.find(i => !answers[i.key]);
-    if (missing) return 'من فضلك أجب عن جميع الجمل قبل الضغط على التالي.';
+    if (missing) {
+      const rowEl = elInputArea.querySelector(`[data-likert-key="${missing.key}"]`);
+      return { msg: t('err_pick_one'), targetEl: rowEl || elInputArea };
+    }
   } else if (q.type === 'schedule') {
-    if (!Array.isArray(answers.schedule) || answers.schedule.length === 0) return 'من فضلك اختر فترة واحدة على الأقل في جدول التوافر.';
+    if (!Array.isArray(answers.schedule) || answers.schedule.length === 0) return { msg: t('err_pick_multi'), targetEl: elInputArea };
   } else if (q.type === 'rjp_consents') {
-    if (!Array.isArray(answers.consents) || answers.consents.length < 5) return 'من فضلك ضع علامة صح على جميع بنود الموافقة الخمسة.';
+    if (!Array.isArray(answers.consents) || answers.consents.length < 5) return { msg: t('err_pick_multi'), targetEl: elInputArea };
   } else if (q.type === 'group') {
     if (q.id === 'coverage_zones_1' && zonesCount(answers) === 0 && answers.ko_area !== 'لا') {
-      return 'من فضلك اختر منطقة تغطية واحدة على الأقل.';
+      return { msg: t('err_pick_multi'), targetEl: elInputArea };
     }
     for (const f of q.fields) {
       if (f.when && !f.when(answers)) continue;
       const v = answers[f.key];
       const isArr = Array.isArray(v);
       const empty = isArr ? v.length === 0 : !String(v || '').trim();
-      if (f.required && empty) return `${t('err_fill')} ${f.label}`;
-      if (!empty && f.minLen && String(v).trim().length < f.minLen) return `حقل "${f.label}" قصير جداً.`;
-      if (!empty && f.pattern && !f.pattern.test(String(v).replace(/\s+/g, ''))) return f.patternMsg || `قيمة غير صحيحة في: ${f.label}`;
+      const fieldEl = elInputArea.querySelector(`[data-field-key="${f.key}"]`);
+      if (f.required && empty) return { msg: `${t('err_fill')} ${L(f.label)}`, targetEl: fieldEl };
+      if (!empty && f.minLen && String(v).trim().length < f.minLen) return { msg: `${L(f.label)} — short`, targetEl: fieldEl };
+      if (!empty && f.pattern && !f.pattern.test(String(v).replace(/\s+/g, ''))) return { msg: f.patternMsg || L(f.label), targetEl: fieldEl };
     }
   }
   return null;
@@ -1411,7 +1438,7 @@ function goNext() {
   if (!q) return;
   const err = validateCurrent(q);
   if (err) {
-    showError(err);
+    showError(err.msg, err.targetEl);
     return;
   }
   clearError();
