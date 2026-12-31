@@ -237,7 +237,7 @@ const QUESTIONS = [
     stage: '00',
     type: 'single',
     title: 'ما نوع العمل الذي تتقدم له في كيور؟',
-    hint: 'اختر المسار المناسب لك من القائمة، ثم اضغط على زر التالي بالأسفل.',
+    hint: 'اختر مسارك ثم اضغط التالي.',
     required: true,
     options: [
       { value: 'A', label: 'ممرض / ممرضة مرخص', sub: 'معك بكالوريوس أو معهد تمريض + ترخيص مزاولة مهنة من وزارة الصحة', icon: 'fa-user-nurse' },
@@ -250,7 +250,7 @@ const QUESTIONS = [
     stage: '00',
     type: 'group',
     title: 'شروط الانضمام الأساسية (1 من 2)',
-    hint: 'أجب بنعم أو لا على كل سؤال للتأكد من استيفاء شروط العمل في كيور.',
+    hint: 'تأكيد السن والهوية والهاتف الذكي.',
     fields: [
       { key: 'ko_age', label: 'هل عمرك 21 سنة أو أكثر؟', type: 'radio_cards', required: true, options: [{ value: 'نعم', label: 'نعم' }, { value: 'لا', label: 'لا' }] },
       { key: 'ko_id', label: 'هل معك بطاقة رقم قومي سارية؟', type: 'radio_cards', required: true, options: [{ value: 'نعم', label: 'نعم' }, { value: 'لا', label: 'لا' }] },
@@ -262,7 +262,7 @@ const QUESTIONS = [
     stage: '00',
     type: 'group',
     title: 'شروط الانضمام الأساسية (2 من 2)',
-    hint: 'هذه الشروط مطلوبة لسلامة المرضى وتوزيع الطلبات القريبة منك.',
+    hint: 'تأكيد نطاق العمل والترخيص والفيش.',
     fields: [
       { key: 'ko_area', label: 'هل تستطيع العمل في القاهرة أو الجيزة أو أكتوبر أو زايد أو الفيوم؟', type: 'radio_cards', required: true, options: [{ value: 'نعم', label: 'نعم' }, { value: 'لا', label: 'لا (سجّلني في قائمة الانتظار)' }] },
       { key: 'ko_license', label: 'ما حالة ترخيص مزاولة المهنة الخاص بك؟', helper: 'لو لم تستخرج الترخيص بعد، سنحوّلك تلقائياً لمسار طلاب ومساعدي التمريض.', type: 'radio_cards', required: true, when: isA, options: [{ value: 'ساري', label: 'معي ترخيص ساري' }, { value: 'قيد الاستخراج', label: 'قيد الاستخراج حالياً' }, { value: 'لا', label: 'لا يوجد ترخيص (تحويل لمسار B)' }] },
@@ -276,7 +276,7 @@ const QUESTIONS = [
     stage: '01',
     type: 'group',
     title: 'الاسم وتاريخ الميلاد والنوع',
-    hint: 'اكتب اسمك الرباعي تماماً كما هو مكتوب في بطاقة الرقم القومي.',
+    hint: 'البيانات المطابقة لبطاقة الرقم القومي.',
     fields: [
       { key: 'full_name', label: 'الاسم الرباعي بالكامل', type: 'text', placeholder: 'مثال: أحمد محمد علي حسن', required: true, minLen: 6 },
       { key: 'birth_date', label: 'تاريخ الميلاد', type: 'date', required: true },
@@ -288,7 +288,7 @@ const QUESTIONS = [
     stage: '01',
     type: 'group',
     title: 'أرقام التواصل واللغات',
-    hint: 'سنتواصل معك عبر واتساب أو الهاتف لتحديد موعد المقابلة.',
+    hint: 'للتواصل السريع وتحديد موعد المقابلة.',
     fields: [
       { key: 'phone_primary', label: 'رقم الموبايل الأساسي (11 رقم)', type: 'tel', placeholder: '01XXXXXXXXX', required: true, pattern: /^(\+?2)?01[0125]\d{8}$/, patternMsg: 'من فضلك اكتب رقم موبايل مصري صحيح (11 رقم).' },
       { key: 'phone_whatsapp', label: 'رقم واتساب', helper: 'اضغط الزر أسفل الخانة إذا كان نفس رقم الموبايل.', type: 'tel', placeholder: '01XXXXXXXXX', required: true, sameAsPhone: true, pattern: /^(\+?2)?01[0125]\d{8}$/, patternMsg: 'من فضلك اكتب رقم واتساب صحيح (11 رقم).' },
@@ -299,8 +299,8 @@ const QUESTIONS = [
     id: 'personal_gov',
     stage: '01',
     type: 'group',
-    title: 'محافظة السكن ووسيلة المواصلات',
-    hint: 'اضغط على محافظتك مباشرة من الخيارات بالأسفل.',
+    title: 'محافظة السكن والمنطقة',
+    hint: 'اختر محافظتك واكتب المدينة والحي.',
     fields: [
       { key: 'governorate', label: 'محافظة سكنك الحالية', type: 'gov_picker', required: true },
       { key: 'city_center', label: 'المدينة أو المركز', type: 'text', placeholder: 'مثال: 6 أكتوبر / الشيخ زايد / الفيوم / مدينة نصر', required: true },
@@ -311,8 +311,8 @@ const QUESTIONS = [
     id: 'personal_addr_transport',
     stage: '01',
     type: 'group',
-    title: 'تفاصيل العنوان والمواصلات',
-    hint: 'معرفة وسيلة تنقلك تساعدنا في ترشيح الزيارات المناسبة لك.',
+    title: 'العنوان ووسيلة المواصلات',
+    hint: 'لمطابقة أقرب الزيارات لمنطقتك.',
     fields: [
       { key: 'address_detail', label: 'العنوان بالتفصيل', type: 'text', placeholder: 'اسم الشارع، رقم العمارة، علامة مميزة', required: true },
       {
@@ -333,8 +333,8 @@ const QUESTIONS = [
     id: 'home_location',
     stage: '01',
     type: 'map',
-    title: 'تحديد موقعك على الخريطة (اختياري)',
-    hint: 'اضغط "تحديد موقعي" أو ضع الدبوس على الخريطة لتصلك أقرب الطلبات. يمكنك تخطي هذه الخطوة بالضغط على التالي.',
+    title: 'موقعك على الخريطة (اختياري)',
+    hint: 'حدد موقعك أو اضغط التالي للتخطي.',
     required: false,
   },
 
@@ -627,8 +627,8 @@ const QUESTIONS = [
     id: 'documents_upload',
     stage: '10',
     type: 'uploads',
-    title: 'ارفع مستنداتك المتاحة الآن',
-    hint: 'اضغط على أي مستند لاختيار صورة واضحة من هاتفك (يمكن استكمال الأوراق غير الجاهزة لاحقاً في المقابلة).',
+    title: 'ارفع المستندات الأساسية',
+    hint: 'المطلوب أساساً: صورة شخصية والبطاقة، ويمكنك إضافة مستندات أخرى بالأسفل.',
   },
   {
     id: 'rjp_and_consents',
@@ -1229,30 +1229,35 @@ function renderCurrentQuestion() {
     elInputArea.appendChild(wrap);
     initMapPicker();
   } else if (q.type === 'uploads') {
-    const list = docsFor(answers.track);
+    const allDocs = docsFor(answers.track);
+    const coreKeys = ['doc_personal_photo', 'doc_national_id_front', 'doc_national_id_back'];
+    if (!Array.isArray(answers._added_extra_docs)) answers._added_extra_docs = [];
+
     const grid = document.createElement('div');
     grid.className = 'po-upload-grid';
-    list.forEach(u => {
+
+    const renderDocBox = u => {
       const existing = docs[u.key];
       const lbl = document.createElement('label');
       lbl.className = `po-upload-box${existing ? ' has-file' : ''}`;
-      const reqBadge = u.required ? ' <span style="color:#c62839;font-size:12px;">(مهم)</span>' : '';
+      lbl.dataset.docKey = u.key;
+      const reqBadge = coreKeys.includes(u.key) ? ' <span style="color:#c62839;font-size:12px;">(أساسي)</span>' : '';
       lbl.innerHTML = `
         <div class="po-upload-info">
           <span class="po-upload-icon"><i class="fas ${existing ? 'fa-check' : u.icon}"></i></span>
           <div>
-            <strong>${u.label}${reqBadge}</strong>
+            <strong>${L(u.label)}${reqBadge}</strong>
             <small id="sub_${u.key}">${existing ? `تم اختيار: ${existing.name} (${Math.round(existing.size / 1024)} KB)` : 'صورة واضحة أو PDF (حتى 6MB)'}</small>
           </div>
         </div>
-        <span class="po-upload-badge" id="bdg_${u.key}">${existing ? 'تم الرفع ✓' : 'اختر ملف'}</span>
+        <span class="po-upload-badge" id="bdg_${u.key}">${existing ? L('تم الرفع ✓') : L('اختر ملف')}</span>
         <input type="file" accept="image/*,.pdf" />
       `;
       lbl.querySelector('input').addEventListener('change', async e => {
         const file = e.target.files?.[0];
         if (!file) return;
         if (file.size > 6 * 1024 * 1024) {
-          showError('حجم الملف أكبر من 6 ميجابايت، اختر ملفاً أصغر.');
+          showError('حجم الملف أكبر من 6 ميجابايت، اختر ملفاً أصغر.', lbl);
           return;
         }
         clearError();
@@ -1262,14 +1267,43 @@ function renderCurrentQuestion() {
           lbl.classList.add('has-file');
           lbl.querySelector('.po-upload-icon').innerHTML = '<i class="fas fa-check"></i>';
           document.getElementById(`sub_${u.key}`).textContent = `تم اختيار: ${processed.name} (${Math.round(processed.size / 1024)} KB)`;
-          document.getElementById(`bdg_${u.key}`).textContent = 'تم الرفع ✓';
+          document.getElementById(`bdg_${u.key}`).textContent = L('تم الرفع ✓');
         } catch {
-          showError('تعذر قراءة الملف، جرب ملفاً آخر.');
+          showError('تعذر قراءة الملف، جرب ملفاً آخر.', lbl);
         }
       });
-      grid.appendChild(lbl);
-    });
+      return lbl;
+    };
+
+    const visibleDocs = allDocs.filter(u => coreKeys.includes(u.key) || answers._added_extra_docs.includes(u.key) || docs[u.key]);
+    visibleDocs.forEach(u => grid.appendChild(renderDocBox(u)));
     elInputArea.appendChild(grid);
+
+    const extraDocs = allDocs.filter(u => !coreKeys.includes(u.key));
+    if (extraDocs.length > 0) {
+      const extraWrap = document.createElement('div');
+      extraWrap.className = 'po-extra-docs-wrap';
+      extraWrap.innerHTML = `<div class="po-extra-docs-title"><i class="fas fa-plus-circle"></i> إضافة مستندات أخرى (اختياري — اضغط على المستند لإظهار خانة رفعه):</div><div class="po-extra-docs-bar"></div>`;
+      const bar = extraWrap.querySelector('.po-extra-docs-bar');
+      extraDocs.forEach(u => {
+        const isShown = answers._added_extra_docs.includes(u.key) || Boolean(docs[u.key]);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `po-extra-doc-btn${isShown ? ' added' : ''}`;
+        btn.textContent = (isShown ? '✓ ' : '+ ') + L(u.label);
+        btn.addEventListener('click', () => {
+          if (!answers._added_extra_docs.includes(u.key)) {
+            answers._added_extra_docs.push(u.key);
+            grid.appendChild(renderDocBox(u));
+            btn.classList.add('added');
+            btn.textContent = '✓ ' + L(u.label);
+            saveDraft();
+          }
+        });
+        bar.appendChild(btn);
+      });
+      elInputArea.appendChild(extraWrap);
+    }
   } else if (q.type === 'rjp_consents') {
     const wrap = document.createElement('div');
     wrap.className = 'po-field-group';

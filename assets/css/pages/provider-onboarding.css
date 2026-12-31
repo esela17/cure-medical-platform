@@ -1828,46 +1828,126 @@
   border-radius: 0 !important;
 }
 
-/* Distinct Deep Corporate Navy Header (Separated from Questions) */
+/* Distinct CURE Primary-Key Header (#5256eb) */
 .po-glass-theme .po-header {
-  background: #141336;
+  background: var(--po-primary);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  border-bottom: 3px solid var(--po-primary);
-  box-shadow: 0 8px 24px rgba(10, 9, 32, 0.28);
+  border-bottom: 3px solid var(--po-primary-dark);
+  box-shadow: 0 8px 24px rgba(82, 86, 235, 0.28);
 }
 .po-glass-theme .po-logo { color: #ffffff; }
-.po-glass-theme .po-logo strong { color: #ffffff; font-weight: 900; letter-spacing: 0.8px; }
-.po-glass-theme .po-logo span { color: #a8adff; font-weight: 700; }
+.po-glass-theme .po-logo strong { color: #ffffff; font-weight: 900; letter-spacing: 0.6px; }
+.po-glass-theme .po-logo span { color: #e4e6ff; font-weight: 800; }
 .po-glass-theme .po-exit-link {
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  padding: 6px 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  padding: 6px 14px;
   font-weight: 800;
 }
 .po-glass-theme .po-exit-link:hover {
-  background: var(--po-primary);
-  border-color: var(--po-primary);
-  color: #ffffff;
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--po-primary);
 }
 .po-glass-theme .po-topbar-progress {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.25);
   height: 4px;
 }
+.po-glass-theme .po-topbar-fill {
+  background: #ffffff;
+}
 .po-glass-theme .po-lang-switcher {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
   box-shadow: none;
   padding: 2px;
 }
 .po-glass-theme .po-lang-btn {
-  color: rgba(255, 255, 255, 0.82);
+  color: #ffffff;
   font-weight: 800;
 }
-.po-glass-theme .po-lang-btn:hover { color: #ffffff; }
+.po-glass-theme .po-lang-btn:hover { background: rgba(255, 255, 255, 0.2); }
 .po-glass-theme .po-lang-btn.active {
+  background: #ffffff;
+  color: var(--po-primary);
+}
+
+/* Primary-Key Section Header Slab (.po-q-zone) with High-Contrast White Text */
+.po-glass-theme .po-q-zone {
+  background: var(--po-primary);
+  border: none;
+  border-inline-start: 6px solid #26298f;
+  padding: 18px 20px;
+  box-shadow: 0 10px 28px rgba(82, 86, 235, 0.28);
+}
+.po-glass-theme .po-q-zone .po-stage-chip {
+  background: #ffffff;
+  color: var(--po-primary);
+  font-weight: 900;
+}
+.po-glass-theme .po-q-zone .po-q-counter {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-weight: 900;
+}
+.po-glass-theme .po-q-zone .po-progress-msg {
+  background: #d8fbe8;
+  color: #095232;
+  font-weight: 900;
+}
+.po-glass-theme .po-q-zone .po-question-title {
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 22px;
+  margin: 4px 0 6px;
+}
+.po-glass-theme .po-q-zone .po-helper-line {
+  border-top: 1px dashed rgba(255, 255, 255, 0.38);
+  color: #eef0ff;
+  font-weight: 700;
+  font-size: 14px;
+}
+.po-glass-theme .po-q-zone .po-helper-line i {
+  color: #ffffff;
+}
+
+/* Dynamic Extra Documents Picker */
+.po-extra-docs-wrap {
+  background: #ffffff;
+  border: 1.5px solid rgba(82, 86, 235, 0.22);
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+.po-extra-docs-title {
+  font-weight: 900;
+  font-size: 14px;
+  color: #0b0a1a;
+  margin-bottom: 8px;
+}
+.po-extra-docs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.po-extra-doc-btn {
+  padding: 8px 12px;
+  background: #f3f4ff;
+  border: 1.5px solid rgba(82, 86, 235, 0.3);
+  color: var(--po-primary-dark);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.po-extra-doc-btn:hover {
   background: var(--po-primary);
   color: #ffffff;
+}
+.po-extra-doc-btn.added {
+  background: #e6faef;
+  border-color: #168757;
+  color: #0b5233;
 }
 
 /* Validation Error Highlight + Horizontal Shake Animation */
