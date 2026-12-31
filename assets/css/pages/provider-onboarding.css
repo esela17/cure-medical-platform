@@ -1288,23 +1288,24 @@
   .po-sched-cell { padding: 8px 4px; font-size: 11.5px; }
 }
 
-/* ── Apple iOS Liquid Glass + CURE Primary-Key Theme ──────── */
+/* ── True Apple Liquid Glass (visionOS / iOS 26 Optics) ───── */
 .po-bg-stage {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  background: #e9ebff;
+  background: #d8dcff;
 }
 .po-bg-slide {
   position: absolute;
-  inset: -12px;
+  inset: 0;
   background-size: cover;
   background-position: center;
   opacity: 0;
   transform: scale(1.03);
-  filter: blur(2px) saturate(1.18) contrast(1.04);
-  transition: opacity 1.05s ease, transform 1.35s ease;
+  /* Razor-sharp wallpaper so the glass widget's own blur creates real optical refraction */
+  filter: saturate(1.15) contrast(1.05);
+  transition: opacity 1.1s ease, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .po-bg-slide.active {
   opacity: 1;
@@ -1313,94 +1314,146 @@
 .po-bg-tint {
   position: absolute;
   inset: 0;
+  /* Subtle CURE primary-purple optical wash — NO opaque fog */
   background:
-    radial-gradient(circle at 15% 15%, rgba(82, 86, 235, 0.22) 0%, transparent 50%),
-    radial-gradient(circle at 85% 85%, rgba(109, 115, 255, 0.18) 0%, transparent 52%),
-    linear-gradient(150deg, rgba(82, 86, 235, 0.16) 0%, rgba(255, 255, 255, 0.14) 50%, rgba(236, 238, 255, 0.28) 100%);
+    radial-gradient(circle at 18% 12%, rgba(82, 86, 235, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 82% 88%, rgba(109, 115, 255, 0.20) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(82, 86, 235, 0.10) 100%);
 }
 
 .po-body.po-glass-theme {
   background: transparent;
-  color: var(--po-ink);
+  color: #0d0c1d;
   font-weight: 600;
 }
 
-/* Header — iOS Translucent Vibrancy Bar */
+/* Header — True Translucent iOS Glass Bar */
 .po-glass-theme .po-header {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.44) 100%);
-  backdrop-filter: blur(28px) saturate(200%);
-  -webkit-backdrop-filter: blur(28px) saturate(200%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.62);
-  box-shadow: 0 4px 24px rgba(18, 17, 36, 0.06), inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(24px) saturate(200%) brightness(1.08);
+  -webkit-backdrop-filter: blur(24px) saturate(200%) brightness(1.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow: 0 8px 32px rgba(15, 14, 42, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.35);
 }
-.po-glass-theme .po-logo { color: var(--po-ink); }
+.po-glass-theme .po-logo { color: #0d0c1d; }
 .po-glass-theme .po-logo strong { font-weight: 900; color: var(--po-primary); }
-.po-glass-theme .po-logo span { color: var(--po-ink); opacity: 0.72; font-weight: 700; }
+.po-glass-theme .po-logo span { color: #1f213d; font-weight: 800; }
 .po-glass-theme .po-eta-pill {
-  background: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.36);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
   color: var(--po-primary-dark);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   font-weight: 800;
 }
-.po-glass-theme .po-exit-link { color: var(--po-ink); font-weight: 800; }
+.po-glass-theme .po-exit-link { color: #0d0c1d; font-weight: 800; }
 .po-glass-theme .po-exit-link:hover { color: var(--po-primary); }
-.po-glass-theme .po-topbar-progress { background: rgba(82, 86, 235, 0.14); height: 4px; }
+.po-glass-theme .po-topbar-progress { background: rgba(255, 255, 255, 0.28); height: 4px; }
 
-/* Stepper — Frosted iOS Pills */
+/* Stepper — Floating Liquid Glass Capsules */
 .po-glass-theme .po-step-pill {
-  background: rgba(255, 255, 255, 0.48);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.68);
-  box-shadow: 0 4px 14px rgba(18, 17, 36, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  color: var(--po-ink);
-  font-weight: 700;
+  background: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(22px) saturate(190%) brightness(1.08);
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow: 0 6px 20px rgba(15, 14, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  color: #0d0c1d;
+  font-weight: 800;
 }
 .po-glass-theme .po-step-pill.active {
-  background: linear-gradient(135deg, rgba(82, 86, 235, 0.92) 0%, rgba(109, 115, 255, 0.92) 100%);
-  border-color: rgba(255, 255, 255, 0.55);
+  background: linear-gradient(135deg, rgba(82, 86, 235, 0.88) 0%, rgba(109, 115, 255, 0.84) 100%);
+  border-color: rgba(255, 255, 255, 0.65);
   color: #ffffff;
   font-weight: 800;
-  box-shadow: 0 8px 22px rgba(82, 86, 235, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: 0 10px 26px rgba(82, 86, 235, 0.36), inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
 }
 .po-glass-theme .po-step-pill.done {
-  background: rgba(237, 251, 244, 0.72);
-  border-color: rgba(22, 135, 87, 0.42);
-  color: var(--po-success);
+  background: rgba(22, 135, 87, 0.24);
+  backdrop-filter: blur(18px) saturate(180%);
+  border-color: rgba(255, 255, 255, 0.62);
+  color: #0b5233;
   font-weight: 800;
 }
 
-/* Main Floating iPhone Liquid Glass Widget */
+/* Main Floating Apple Liquid Glass Lens */
 .po-glass-theme .po-intro-card,
 .po-glass-theme .po-card,
 .po-glass-theme .po-done-card {
   position: relative;
-  border-radius: 28px;
+  overflow: hidden;
+  border-radius: 32px;
+  /* True low-alpha optical glass — wallpaper refracts through */
   background: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.60) 0%,
-    rgba(255, 255, 255, 0.38) 52%,
-    rgba(246, 247, 255, 0.48) 100%
+    145deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.18) 48%,
+    rgba(240, 242, 255, 0.28) 100%
   );
-  backdrop-filter: blur(38px) saturate(210%) brightness(1.06);
-  -webkit-backdrop-filter: blur(38px) saturate(210%) brightness(1.06);
-  border: 1px solid rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(22px) saturate(200%) brightness(1.12) contrast(1.04);
+  -webkit-backdrop-filter: blur(22px) saturate(200%) brightness(1.12) contrast(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   box-shadow:
-    0 28px 64px rgba(18, 17, 48, 0.16),
-    0 6px 20px rgba(82, 86, 235, 0.08),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.38),
-    inset 1px 0 0 rgba(255, 255, 255, 0.55);
-  color: var(--po-ink);
+    0 32px 72px rgba(14, 13, 44, 0.22),
+    0 8px 24px rgba(82, 86, 235, 0.10),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1.5px 2px rgba(82, 86, 235, 0.14),
+    inset 1.5px 0 1px rgba(255, 255, 255, 0.60),
+    inset -1px 0 1px rgba(255, 255, 255, 0.28);
+  color: #0d0c1d;
 }
 
-/* Bold Corporate Hierarchy & High Contrast */
+/* Directional Specular Bevel Rim (Apple Liquid Glass Edge Highlight) */
+.po-glass-theme .po-intro-card::before,
+.po-glass-theme .po-card::before,
+.po-glass-theme .po-done-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.22) 32%,
+    rgba(109, 115, 255, 0.14) 64%,
+    rgba(255, 255, 255, 0.78) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Subtle Top Optical Sheen Across Curved Glass */
+.po-glass-theme .po-intro-card::after,
+.po-glass-theme .po-card::after,
+.po-glass-theme .po-done-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 6%;
+  right: 6%;
+  height: 44%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 100%);
+  border-radius: 0 0 50% 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.po-glass-theme .po-intro-card > *,
+.po-glass-theme .po-card > *,
+.po-glass-theme .po-done-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Bold Corporate Typography with Optical Legibility Halo */
 .po-glass-theme .po-intro-badge {
-  background: rgba(255, 255, 255, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   color: var(--po-primary-dark);
   font-weight: 800;
 }
@@ -1408,114 +1461,117 @@
 .po-glass-theme .po-question-title,
 .po-glass-theme .po-done-card h2,
 .po-glass-theme .po-ko-box h2 {
-  color: var(--po-ink);
+  color: #0d0c1d;
   font-weight: 900;
   letter-spacing: -0.01em;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  text-shadow: 0 1px 14px rgba(255, 255, 255, 0.75);
 }
 .po-glass-theme .po-intro-card h1 span { color: var(--po-primary); }
 .po-glass-theme .po-question-hint {
-  color: #262842;
+  color: #181a33;
   font-weight: 700;
   line-height: 1.65;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.65);
 }
 .po-glass-theme .po-q-counter {
   color: var(--po-primary-dark);
   font-weight: 800;
-  background: rgba(255, 255, 255, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.76);
   padding: 4px 12px;
   border-radius: 999px;
 }
 .po-glass-theme .po-stage-chip {
-  background: linear-gradient(135deg, var(--po-primary) 0%, var(--po-primary-bright) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 4px 14px rgba(82, 86, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  background: linear-gradient(135deg, rgba(82, 86, 235, 0.92) 0%, rgba(109, 115, 255, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow: 0 6px 18px rgba(82, 86, 235, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.5);
   color: #ffffff;
   font-weight: 800;
   padding: 6px 14px;
 }
-.po-glass-theme .po-keyboard-tip { color: #2f3250; font-weight: 700; }
+.po-glass-theme .po-keyboard-tip { color: #1b1d38; font-weight: 700; }
 
-/* Intro Pipeline Grid — Nested Glass Tiles */
+/* Intro Pipeline Grid — Translucent Liquid Sub-Tiles */
 .po-glass-theme .po-pipe-item {
-  background: rgba(255, 255, 255, 0.48);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  box-shadow: 0 6px 18px rgba(18, 17, 36, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow: 0 8px 20px rgba(15, 14, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  border-radius: 20px;
   text-align: right;
 }
 .po-glass-theme .po-pipe-item span { color: var(--po-primary); font-weight: 900; }
-.po-glass-theme .po-pipe-item strong { color: var(--po-ink); font-weight: 800; }
-.po-glass-theme .po-pipe-item small { color: #363958; font-weight: 700; }
+.po-glass-theme .po-pipe-item strong { color: #0d0c1d; font-weight: 800; }
+.po-glass-theme .po-pipe-item small { color: #262845; font-weight: 700; }
 
 .po-glass-theme .po-resume-banner {
-  background: rgba(255, 255, 255, 0.56);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  color: var(--po-ink);
-  font-weight: 700;
+  background: rgba(255, 255, 255, 0.40);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  color: #0d0c1d;
+  font-weight: 800;
 }
 
-/* Field Grouping — Frosted Nested Glass Containers */
+/* Field Grouping — Layered Translucent Glass Pods */
 .po-glass-theme .po-field-group { gap: 14px; }
 .po-glass-theme .po-field {
-  background: rgba(255, 255, 255, 0.44);
-  border: 1px solid rgba(255, 255, 255, 0.68);
+  background: rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.56);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
-  border-radius: 18px;
+  border-radius: 20px;
   padding: 14px 16px;
 }
 .po-glass-theme .po-field label {
-  color: var(--po-ink);
+  color: #0d0c1d;
   font-weight: 800;
   font-size: 14.5px;
   margin-bottom: 8px;
   display: block;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.65);
 }
-.po-glass-theme .po-opt { color: #4a4d6b; font-weight: 700; font-size: 12.5px; }
+.po-glass-theme .po-opt { color: #2f3252; font-weight: 700; font-size: 12.5px; }
 
 .po-glass-theme .po-input,
 .po-glass-theme .po-select,
 .po-glass-theme .po-textarea {
-  background: rgba(255, 255, 255, 0.68);
+  background: rgba(255, 255, 255, 0.52);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.86);
-  box-shadow: inset 0 1px 2px rgba(18, 17, 36, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 1px 2px rgba(15, 14, 42, 0.06);
   border-radius: 14px;
-  color: var(--po-ink);
+  color: #0d0c1d;
   font-weight: 700;
 }
 .po-glass-theme .po-input::placeholder,
-.po-glass-theme .po-textarea::placeholder { color: #676b88; font-weight: 600; }
+.po-glass-theme .po-textarea::placeholder { color: #4d5170; font-weight: 600; }
 .po-glass-theme .po-input:focus,
 .po-glass-theme .po-select:focus,
 .po-glass-theme .po-textarea:focus {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.78);
   border-color: var(--po-primary);
-  box-shadow: 0 0 0 4px rgba(82, 86, 235, 0.18);
+  box-shadow: 0 0 0 4px rgba(82, 86, 235, 0.22);
 }
 
-/* Choices & Chips — iOS Glass Interactive Cards */
+/* Choices & Chips — Tactile iOS Glass Buttons */
 .po-glass-theme .po-choice {
-  background: rgba(255, 255, 255, 0.50);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  box-shadow: 0 4px 14px rgba(18, 17, 36, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.88);
-  border-radius: 18px;
-  color: var(--po-ink);
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.64);
+  box-shadow: 0 6px 18px rgba(15, 14, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  border-radius: 20px;
+  color: #0d0c1d;
 }
 .po-glass-theme .po-choice:hover {
-  background: rgba(255, 255, 255, 0.72);
-  border-color: rgba(82, 86, 235, 0.55);
+  background: rgba(255, 255, 255, 0.52);
+  border-color: rgba(255, 255, 255, 0.92);
+  transform: translateY(-1px);
 }
 .po-glass-theme .po-choice.selected {
-  background: rgba(82, 86, 235, 0.14);
+  background: rgba(82, 86, 235, 0.20);
   border: 1.5px solid var(--po-primary);
-  box-shadow: 0 8px 22px rgba(82, 86, 235, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  box-shadow: 0 10px 26px rgba(82, 86, 235, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.78);
 }
 .po-glass-theme .po-choice-icon {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.56);
   border: 1px solid rgba(255, 255, 255, 0.85);
   color: var(--po-primary);
 }
@@ -1524,153 +1580,154 @@
   border-color: transparent;
   color: #ffffff;
 }
-.po-glass-theme .po-choice-text strong { color: var(--po-ink); font-weight: 800; }
-.po-glass-theme .po-choice-text small { color: #363958; font-weight: 600; }
+.po-glass-theme .po-choice-text strong { color: #0d0c1d; font-weight: 800; }
+.po-glass-theme .po-choice-text small { color: #242642; font-weight: 700; }
 
 .po-glass-theme .po-chip {
-  background: rgba(255, 255, 255, 0.54);
-  border: 1px solid rgba(255, 255, 255, 0.76);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  color: var(--po-ink);
-  font-weight: 700;
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  color: #0d0c1d;
+  font-weight: 800;
 }
 .po-glass-theme .po-chip:has(input:checked) {
-  background: linear-gradient(135deg, var(--po-primary) 0%, var(--po-primary-bright) 100%);
-  border-color: rgba(255, 255, 255, 0.45);
+  background: linear-gradient(135deg, rgba(82, 86, 235, 0.92) 0%, rgba(109, 115, 255, 0.88) 100%);
+  border-color: rgba(255, 255, 255, 0.6);
   color: #ffffff;
-  font-weight: 800;
-  box-shadow: 0 6px 16px rgba(82, 86, 235, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  box-shadow: 0 6px 18px rgba(82, 86, 235, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.48);
 }
 
 /* BARS, SJT, Likert, Schedule, Uploads */
 .po-glass-theme .po-bars-legend {
-  background: rgba(255, 255, 255, 0.54);
-  border: 1px solid rgba(255, 255, 255, 0.76);
-  color: var(--po-ink);
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  color: #0d0c1d;
   font-weight: 700;
 }
 .po-glass-theme .po-sjt-scenario {
-  background: rgba(255, 255, 255, 0.58);
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.76);
   border-right: 4px solid var(--po-primary);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  color: var(--po-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  color: #0d0c1d;
   font-weight: 800;
 }
 .po-glass-theme .po-bars-row,
 .po-glass-theme .po-likert-row,
 .po-glass-theme .po-upload-box {
-  background: rgba(255, 255, 255, 0.48);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  border-radius: 18px;
-  color: var(--po-ink);
+  background: rgba(255, 255, 255, 0.30);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84);
+  border-radius: 20px;
+  color: #0d0c1d;
 }
 .po-glass-theme .po-bars-label,
 .po-glass-theme .po-likert-text,
-.po-glass-theme .po-upload-info strong { color: var(--po-ink); font-weight: 800; }
-.po-glass-theme .po-upload-info small { color: #363958; font-weight: 600; }
+.po-glass-theme .po-upload-info strong { color: #0d0c1d; font-weight: 800; }
+.po-glass-theme .po-upload-info small { color: #242642; font-weight: 700; }
 .po-glass-theme .po-bars-btn {
-  background: rgba(255, 255, 255, 0.56);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  color: #2f3250;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  color: #1f213d;
   font-weight: 700;
 }
 .po-glass-theme .po-bars-btn strong { color: var(--po-primary-dark); font-weight: 900; }
 .po-glass-theme .po-bars-btn.selected {
-  background: linear-gradient(135deg, var(--po-primary) 0%, var(--po-primary-bright) 100%);
-  border-color: rgba(255, 255, 255, 0.45);
+  background: linear-gradient(135deg, rgba(82, 86, 235, 0.92) 0%, rgba(109, 115, 255, 0.88) 100%);
+  border-color: rgba(255, 255, 255, 0.58);
   color: #ffffff;
-  box-shadow: 0 6px 16px rgba(82, 86, 235, 0.30);
+  box-shadow: 0 6px 18px rgba(82, 86, 235, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .po-glass-theme .po-bars-btn.selected strong { color: #ffffff; }
 
 .po-glass-theme .po-sched-head {
-  background: linear-gradient(135deg, var(--po-primary) 0%, var(--po-primary-bright) 100%);
+  background: linear-gradient(135deg, rgba(82, 86, 235, 0.90) 0%, rgba(109, 115, 255, 0.86) 100%);
   color: #ffffff;
   font-weight: 800;
   border-radius: 12px;
 }
-.po-glass-theme .po-sched-day { color: var(--po-ink); font-weight: 800; }
+.po-glass-theme .po-sched-day { color: #0d0c1d; font-weight: 800; }
 .po-glass-theme .po-sched-cell {
-  background: rgba(255, 255, 255, 0.54);
-  border: 1px solid rgba(255, 255, 255, 0.76);
-  color: #4a4d6b;
+  background: rgba(255, 255, 255, 0.40);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  color: #2f3252;
   font-weight: 700;
 }
 .po-glass-theme .po-sched-cell.selected {
-  background: rgba(22, 135, 87, 0.18);
+  background: rgba(22, 135, 87, 0.24);
   border: 1.5px solid var(--po-success);
-  color: #0e6b43;
+  color: #0b5233;
   font-weight: 800;
 }
 
 .po-glass-theme .po-rjp-box {
-  background: rgba(255, 249, 230, 0.68);
-  border: 1px solid rgba(233, 185, 87, 0.65);
-  color: #5c3d00;
+  background: rgba(255, 248, 224, 0.52);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(233, 185, 87, 0.72);
+  color: #4f3400;
   font-weight: 700;
 }
 .po-glass-theme .po-same-toggle {
-  background: rgba(255, 255, 255, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.78);
   color: var(--po-primary-dark);
   font-weight: 800;
 }
 
-/* Primary & Secondary Buttons — iOS Pill Glass & Primary CTA */
+/* Buttons — Apple Liquid Capsule & CURE Primary Glass CTA */
 .po-glass-theme .po-btn-ghost {
-  background: rgba(255, 255, 255, 0.58);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  color: var(--po-primary-dark);
+  background: rgba(255, 255, 255, 0.40);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  box-shadow: 0 6px 18px rgba(15, 14, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  color: #0d0c1d;
   font-weight: 800;
 }
 .po-glass-theme .po-btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.62);
 }
 .po-glass-theme .po-btn-primary {
-  background: linear-gradient(135deg, var(--po-primary) 0%, var(--po-primary-dark) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(135deg, rgba(82, 86, 235, 0.94) 0%, rgba(56, 60, 184, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.38);
   color: #ffffff;
   font-weight: 800;
-  box-shadow: 0 12px 26px rgba(82, 86, 235, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: 0 14px 30px rgba(82, 86, 235, 0.38), inset 0 1.5px 0 rgba(255, 255, 255, 0.48);
 }
 .po-glass-theme .po-btn-primary:hover {
-  background: linear-gradient(135deg, var(--po-primary-bright) 0%, var(--po-primary) 100%);
+  background: linear-gradient(135deg, rgba(109, 115, 255, 0.96) 0%, rgba(82, 86, 235, 0.96) 100%);
   transform: translateY(-1px);
 }
 .po-glass-theme .po-coords-readout {
-  background: rgba(255, 255, 255, 0.58);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  color: var(--po-ink);
-  font-weight: 700;
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.74);
+  color: #0d0c1d;
+  font-weight: 800;
 }
 .po-glass-theme .po-footer {
-  background: rgba(255, 255, 255, 0.48);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  color: var(--po-ink);
-  font-weight: 700;
-  border-top: 1px solid rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  color: #0d0c1d;
+  font-weight: 800;
+  border-top: 1px solid rgba(255, 255, 255, 0.52);
 }
-.po-glass-theme .po-footer a { color: var(--po-primary); font-weight: 800; }
+.po-glass-theme .po-footer a { color: var(--po-primary); font-weight: 900; }
 
 @media (max-width: 720px) {
   .po-glass-theme .po-intro-card,
   .po-glass-theme .po-card,
   .po-glass-theme .po-done-card {
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.42) 100%);
-    backdrop-filter: blur(34px) saturate(200%);
-    -webkit-backdrop-filter: blur(34px) saturate(200%);
-    border: 1px solid rgba(255, 255, 255, 0.72);
-    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.40) 0%, rgba(255, 255, 255, 0.22) 100%);
+    backdrop-filter: blur(22px) saturate(200%) brightness(1.1);
+    -webkit-backdrop-filter: blur(22px) saturate(200%) brightness(1.1);
+    border-radius: 26px;
     padding: 18px 14px 22px;
   }
   .po-glass-theme .po-card-actions {
-    background: rgba(255, 255, 255, 0.68);
-    backdrop-filter: blur(24px) saturate(190%);
-    border-top: 1px solid rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.36);
+    backdrop-filter: blur(24px) saturate(200%);
+    -webkit-backdrop-filter: blur(24px) saturate(200%);
+    border-top: 1px solid rgba(255, 255, 255, 0.62);
   }
 }
