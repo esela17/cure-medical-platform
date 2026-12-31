@@ -161,6 +161,7 @@ function saveProviderOnboarding(params) {
 
 function saveProviderOnboardingV2_(book, rec) {
   const fileLinks = {};
+  let driveError = '';
   if (PROVIDER_DRIVE_FOLDER_ID && Array.isArray(rec.files) && rec.files.length > 0) {
     try {
       const root = DriveApp.getFolderById(PROVIDER_DRIVE_FOLDER_ID);
@@ -175,7 +176,9 @@ function saveProviderOnboardingV2_(book, rec) {
         fileLinks[f.key] = sub.createFile(blob).getUrl();
       });
     } catch (driveErr) {
-      console.error('[Cure] Drive upload skipped:', driveErr);
+      driveError = String(driveErr && driveErr.message ? driveErr.message : driveErr);
+      fileLinks.__folder = 'Drive Error: ' + driveError;
+      console.error('[Cure] Drive upload failed:', driveError);
     }
   }
 
